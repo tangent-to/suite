@@ -4,7 +4,7 @@ title: "recipe"
 
 > **recipe**(`options`): [`Recipe`](../classes/Recipe.md)
 
-Defined in: [ml/recipe.js:71](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/recipe.js#L71)
+Defined in: [ml/recipe.js:71](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/recipe.js#L71)
 
 Create a preprocessing recipe
 

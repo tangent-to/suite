@@ -2,7 +2,7 @@
 title: "CompositionalImputer"
 ---
 
-Defined in: [mva/composition.js:519](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L519)
+Defined in: [mva/composition.js:571](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L571)
 
 Fit/transform wrapper around [imputeMissing](../functions/imputeMissing.md) for leakage-free
 cross-validation. `fit()` learns the CLR mean of a training composition
@@ -27,7 +27,7 @@ const testZ  = imp.transform(testComp);  // completed with train-only stats
 
 > **new CompositionalImputer**(`opts?`): `CompositionalImputer`
 
-Defined in: [mva/composition.js:525](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L525)
+Defined in: [mva/composition.js:577](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L577)
 
 #### Parameters
 
@@ -55,7 +55,7 @@ Convergence tolerance for the training fit.
 
 > **D**: `any`
 
-Defined in: [mva/composition.js:553](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L553)
+Defined in: [mva/composition.js:605](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L605)
 
 ***
 
@@ -63,7 +63,7 @@ Defined in: [mva/composition.js:553](https://github.com/tangent-to/ds/blob/09615
 
 > **fitted**: `boolean`
 
-Defined in: [mva/composition.js:528](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L528)
+Defined in: [mva/composition.js:580](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L580)
 
 ***
 
@@ -71,7 +71,7 @@ Defined in: [mva/composition.js:528](https://github.com/tangent-to/ds/blob/09615
 
 > **maxIter**: `number`
 
-Defined in: [mva/composition.js:526](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L526)
+Defined in: [mva/composition.js:578](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L578)
 
 ***
 
@@ -79,7 +79,7 @@ Defined in: [mva/composition.js:526](https://github.com/tangent-to/ds/blob/09615
 
 > **meanClr**: `any`[]
 
-Defined in: [mva/composition.js:552](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L552)
+Defined in: [mva/composition.js:604](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L604)
 
 ***
 
@@ -87,7 +87,7 @@ Defined in: [mva/composition.js:552](https://github.com/tangent-to/ds/blob/09615
 
 > **tol**: `number`
 
-Defined in: [mva/composition.js:527](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L527)
+Defined in: [mva/composition.js:579](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L579)
 
 ## Methods
 
@@ -95,7 +95,7 @@ Defined in: [mva/composition.js:527](https://github.com/tangent-to/ds/blob/09615
 
 > **fit**(`mat`): `CompositionalImputer`
 
-Defined in: [mva/composition.js:541](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L541)
+Defined in: [mva/composition.js:593](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L593)
 
 Learn the CLR mean of the (imputed) training composition.
 
@@ -119,7 +119,7 @@ this
 
 > **fitTransform**(`mat`): `number`[][]
 
-Defined in: [mva/composition.js:595](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L595)
+Defined in: [mva/composition.js:647](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L647)
 
 Convenience: fit then transform the same matrix.
 
@@ -143,7 +143,7 @@ Strictly-positive completed composition
 
 > **transform**(`mat`): `number`[][]
 
-Defined in: [mva/composition.js:563](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L563)
+Defined in: [mva/composition.js:615](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L615)
 
 Complete each row of `mat` toward the learned CLR mean.
 

@@ -4,7 +4,7 @@ title: "default"
 
 > **default**: `object`
 
-Defined in: [index.js:24](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/index.js#L24)
+Defined in: [index.js:24](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/index.js#L24)
 
 Default export bundling every namespace (core, stats, ml, mva, plot) under
 one object for convenient single-import usage.

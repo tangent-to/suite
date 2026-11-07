@@ -4,7 +4,7 @@ title: "hingeLoss"
 
 > **hingeLoss**(`yTrue`, `yPred`): `number`
 
-Defined in: [ml/loss.js:100](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/loss.js#L100)
+Defined in: [ml/loss.js:100](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/loss.js#L100)
 
 Hinge Loss (for SVM)
 

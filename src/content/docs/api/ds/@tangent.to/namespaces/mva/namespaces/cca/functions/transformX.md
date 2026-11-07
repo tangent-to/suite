@@ -4,7 +4,7 @@ title: "transformX"
 
 > **transformX**(`model`, `X`, `options?`): `any`[]
 
-Defined in: [mva/cca.js:211](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/cca.js#L211)
+Defined in: [mva/cca.js:211](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/cca.js#L211)
 
 Project new X data onto the fitted X canonical variates
 

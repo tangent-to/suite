@@ -4,7 +4,7 @@ title: "stddev"
 
 > **stddev**(`arr`, `sample?`, `options?`): `number`
 
-Defined in: [core/math.js:141](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/core/math.js#L141)
+Defined in: [core/math.js:141](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/math.js#L141)
 
 Standard deviation of array
 

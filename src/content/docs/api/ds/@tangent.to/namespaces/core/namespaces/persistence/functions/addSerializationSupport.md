@@ -4,7 +4,7 @@ title: "addSerializationSupport"
 
 > **addSerializationSupport**(`EstimatorClass`, `toJSONFn`): `void`
 
-Defined in: [core/persistence.js:113](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/core/persistence.js#L113)
+Defined in: [core/persistence.js:113](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/persistence.js#L113)
 
 Add toJSON method to an estimator class prototype
 This allows models to define their own serialization logic

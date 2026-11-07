@@ -4,7 +4,7 @@ title: "ordiplot"
 
 > **ordiplot**(`result`, `options?`): `any`
 
-Defined in: [plot/ordiplot.js:79](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/plot/ordiplot.js#L79)
+Defined in: [plot/ordiplot.js:79](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/ordiplot.js#L79)
 
 Generate unified ordination plot configuration
 Works with PCA, LDA, and RDA results

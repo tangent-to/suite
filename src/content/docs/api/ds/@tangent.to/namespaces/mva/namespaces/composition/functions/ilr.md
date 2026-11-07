@@ -4,7 +4,7 @@ title: "ilr"
 
 > **ilr**(`mat`, `basis?`, `handleZeros?`, `delta?`): `any`[] \| `any`[][]
 
-Defined in: [mva/composition.js:317](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L317)
+Defined in: [mva/composition.js:369](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L369)
 
 Isometric log-ratio transformation (ILR)
 
@@ -30,9 +30,9 @@ If true, replace zeros before transform
 
 ### delta?
 
-`number` = `1e-6`
+`number` \| `number`[]
 
-Replacement value for zeros
+Threshold for zeros, passed to [multiplicativeReplacement](multiplicativeReplacement.md)
 
 ## Returns
 

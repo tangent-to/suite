@@ -4,7 +4,7 @@ title: "alr"
 
 > **alr**(`mat`, `denomIdx?`, `handleZeros?`, `delta?`): `any`[] \| `any`[][]
 
-Defined in: [mva/composition.js:217](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L217)
+Defined in: [mva/composition.js:269](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L269)
 
 Additive log-ratio transformation (ALR)
 Uses the last component as the reference denominator
@@ -31,9 +31,9 @@ If true, replace zeros before transform
 
 ### delta?
 
-`number` = `1e-6`
+`number` \| `number`[]
 
-Replacement value for zeros
+Threshold for zeros, passed to [multiplicativeReplacement](multiplicativeReplacement.md)
 
 ## Returns
 

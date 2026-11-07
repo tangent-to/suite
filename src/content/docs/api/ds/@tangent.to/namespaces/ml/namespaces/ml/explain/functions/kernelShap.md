@@ -4,7 +4,7 @@ title: "kernelShap"
 
 > **kernelShap**(`spec`, `X`, `opts`): `object`
 
-Defined in: [ml/explain.js:733](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/explain.js#L733)
+Defined in: [ml/explain.js:733](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/explain.js#L733)
 
 Convenience: KernelSHAP in one call. See [KernelExplainer](../classes/KernelExplainer.md).
 

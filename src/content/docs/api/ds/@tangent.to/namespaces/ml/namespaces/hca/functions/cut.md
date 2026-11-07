@@ -4,7 +4,7 @@ title: "cut"
 
 > **cut**(`model`, `k`): `number`[]
 
-Defined in: [ml/hca.js:233](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/hca.js#L233)
+Defined in: [ml/hca.js:233](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/hca.js#L233)
 
 Cut a hierarchical clustering dendrogram into k flat clusters
 

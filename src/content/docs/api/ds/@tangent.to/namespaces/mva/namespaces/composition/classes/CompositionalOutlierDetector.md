@@ -2,7 +2,7 @@
 title: "CompositionalOutlierDetector"
 ---
 
-Defined in: [mva/composition.js:620](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L620)
+Defined in: [mva/composition.js:672](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L672)
 
 Detect compositional outliers via the Mahalanobis distance in log-ratio
 space, tested as a chi-squared variable (Filzmoser & Hron; Parent & Dafir,
@@ -49,7 +49,7 @@ Log-ratio coordinates to use.
 
 > **new CompositionalOutlierDetector**(`opts?`): `CompositionalOutlierDetector`
 
-Defined in: [mva/composition.js:626](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L626)
+Defined in: [mva/composition.js:678](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L678)
 
 #### Parameters
 
@@ -77,7 +77,7 @@ Log-ratio coordinates to use.
 
 > **alpha**: `number`
 
-Defined in: [mva/composition.js:628](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L628)
+Defined in: [mva/composition.js:680](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L680)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [mva/composition.js:628](https://github.com/tangent-to/ds/blob/09615
 
 > **center**: `any`[]
 
-Defined in: [mva/composition.js:650](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L650)
+Defined in: [mva/composition.js:702](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L702)
 
 ***
 
@@ -93,7 +93,7 @@ Defined in: [mva/composition.js:650](https://github.com/tangent-to/ds/blob/09615
 
 > **covInverse**: `any`
 
-Defined in: [mva/composition.js:661](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L661)
+Defined in: [mva/composition.js:713](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L713)
 
 ***
 
@@ -101,7 +101,7 @@ Defined in: [mva/composition.js:661](https://github.com/tangent-to/ds/blob/09615
 
 > **df**: `any`
 
-Defined in: [mva/composition.js:645](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L645)
+Defined in: [mva/composition.js:697](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L697)
 
 ***
 
@@ -109,7 +109,7 @@ Defined in: [mva/composition.js:645](https://github.com/tangent-to/ds/blob/09615
 
 > **dim**: `any`
 
-Defined in: [mva/composition.js:644](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L644)
+Defined in: [mva/composition.js:696](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L696)
 
 ***
 
@@ -117,7 +117,7 @@ Defined in: [mva/composition.js:644](https://github.com/tangent-to/ds/blob/09615
 
 > **fitted**: `boolean`
 
-Defined in: [mva/composition.js:629](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L629)
+Defined in: [mva/composition.js:681](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L681)
 
 ***
 
@@ -125,7 +125,7 @@ Defined in: [mva/composition.js:629](https://github.com/tangent-to/ds/blob/09615
 
 > **nParts**: `any`
 
-Defined in: [mva/composition.js:643](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L643)
+Defined in: [mva/composition.js:695](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L695)
 
 ***
 
@@ -133,7 +133,7 @@ Defined in: [mva/composition.js:643](https://github.com/tangent-to/ds/blob/09615
 
 > **transform**: `"clr"` \| `"ilr"`
 
-Defined in: [mva/composition.js:627](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L627)
+Defined in: [mva/composition.js:679](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L679)
 
 ## Methods
 
@@ -141,7 +141,7 @@ Defined in: [mva/composition.js:627](https://github.com/tangent-to/ds/blob/09615
 
 > **distance**(`mat`): `number`[]
 
-Defined in: [mva/composition.js:667](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L667)
+Defined in: [mva/composition.js:719](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L719)
 
 Squared Mahalanobis distance in log-ratio space for each row of `mat`.
 
@@ -161,7 +161,7 @@ Squared Mahalanobis distance in log-ratio space for each row of `mat`.
 
 > **fit**(`mat`): `CompositionalOutlierDetector`
 
-Defined in: [mva/composition.js:638](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L638)
+Defined in: [mva/composition.js:690](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L690)
 
 Estimate the centroid and (pseudo-inverse) covariance in log-ratio space
 from a reference composition - e.g. a healthy / high-yielding subpopulation.
@@ -186,7 +186,7 @@ this
 
 > **pValue**(`mat`): `number`[]
 
-Defined in: [mva/composition.js:684](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L684)
+Defined in: [mva/composition.js:736](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L736)
 
 Chi-squared p-value (1 − CDF) for each row's Mahalanobis distance.
 
@@ -206,7 +206,7 @@ Chi-squared p-value (1 − CDF) for each row's Mahalanobis distance.
 
 > **test**(`mat`): `object`
 
-Defined in: [mva/composition.js:694](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/composition.js#L694)
+Defined in: [mva/composition.js:746](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L746)
 
 Test rows for compositional outlyingness against the fitted reference.
 

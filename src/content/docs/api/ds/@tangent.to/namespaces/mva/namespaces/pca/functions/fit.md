@@ -4,7 +4,7 @@ title: "fit"
 
 > **fit**(`X`, `options?`): `any`
 
-Defined in: [mva/pca.js:62](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/mva/pca.js#L62)
+Defined in: [mva/pca.js:62](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/pca.js#L62)
 
 Fit PCA model
 

@@ -4,7 +4,7 @@ title: "eigGeneralized"
 
 > **eigGeneralized**(`A`, `B`): `any`
 
-Defined in: [core/linalg.js:123](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/core/linalg.js#L123)
+Defined in: [core/linalg.js:123](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/linalg.js#L123)
 
 Generalized symmetric eigendecomposition: solve A x = lambda B x for
 symmetric A and symmetric positive (semi)definite B. Eigenvalues are

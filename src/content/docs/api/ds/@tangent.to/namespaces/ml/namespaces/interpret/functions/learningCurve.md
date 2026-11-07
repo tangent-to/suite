@@ -4,7 +4,7 @@ title: "learningCurve"
 
 > **learningCurve**(`fitFn`, `scoreFn`, `X`, `y`, `options?`): `any`
 
-Defined in: [ml/interpret.js:244](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/interpret.js#L244)
+Defined in: [ml/interpret.js:244](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/interpret.js#L244)
 
 Learning curve data (performance vs training size)
 

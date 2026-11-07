@@ -4,7 +4,7 @@ title: "variance"
 
 > **variance**(`values`): `number`
 
-Defined in: [ml/criteria.js:69](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/criteria.js#L69)
+Defined in: [ml/criteria.js:69](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/criteria.js#L69)
 
 Variance for regression
 Measures spread of continuous values

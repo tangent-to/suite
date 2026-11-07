@@ -4,7 +4,7 @@ title: "buildKDTree"
 
 > **buildKDTree**(`points`, `metric?`): [`KDTree`](../classes/KDTree.md)
 
-Defined in: [core/spatial/kdtree.js:212](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/core/spatial/kdtree.js#L212)
+Defined in: [core/spatial/kdtree.js:212](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/spatial/kdtree.js#L212)
 
 Build KD-tree from data
 

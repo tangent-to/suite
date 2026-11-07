@@ -4,7 +4,7 @@ title: "plotPrecisionRecall"
 
 > **plotPrecisionRecall**(`yTrue`, `yProb`, `options?`): `any`
 
-Defined in: [plot/classification.js:125](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/plot/classification.js#L125)
+Defined in: [plot/classification.js:125](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/classification.js#L125)
 
 Generate precision-recall curve plot configuration
 

@@ -4,7 +4,7 @@ title: "chebyshev"
 
 > **chebyshev**(`a`, `b`): `number`
 
-Defined in: [ml/distances.js:72](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/distances.js#L72)
+Defined in: [ml/distances.js:72](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/distances.js#L72)
 
 Chebyshev distance (L∞ norm, maximum metric)
 

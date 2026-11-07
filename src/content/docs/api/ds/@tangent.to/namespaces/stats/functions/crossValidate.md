@@ -4,7 +4,7 @@ title: "crossValidate"
 
 > **crossValidate**(`modelFactory`, `X`, `y`, `options?`): `any`
 
-Defined in: [stats/model\_comparison.js:440](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/stats/model_comparison.js#L440)
+Defined in: [stats/model\_comparison.js:440](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/model_comparison.js#L440)
 
 K-fold cross-validation for model selection
 

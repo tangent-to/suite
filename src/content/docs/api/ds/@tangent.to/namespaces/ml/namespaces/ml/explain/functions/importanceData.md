@@ -4,7 +4,7 @@ title: "importanceData"
 
 > **importanceData**(`res`): `object`[]
 
-Defined in: [ml/explain.js:763](https://github.com/tangent-to/ds/blob/09615975dac258601b705b966868b430eb321dc8/src/ml/explain.js#L763)
+Defined in: [ml/explain.js:763](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/explain.js#L763)
 
 Global feature importance = mean(|SHAP|) per feature, sorted descending.
 Plug into `Plot.barX(importanceData(res), { x: "importance", y: "feature" })`.
