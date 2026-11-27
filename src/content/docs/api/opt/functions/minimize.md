@@ -4,7 +4,7 @@ title: "minimize"
 
 > **minimize**(`spec?`): `any`
 
-Defined in: [minimize.js:64](https://github.com/tangent-to/opt/blob/2c60d687aa9d4aa31542bf370be075cafa422b5c/src/minimize.js#L64)
+Defined in: [minimize.js:63](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/minimize.js#L63)
 
 Minimize a scalar function of one or more variables.
 
@@ -16,7 +16,7 @@ Minimize a scalar function of one or more variables.
 
 `Function`
 
-Objective: (x) => number or (x) => {loss, gradient}
+Objective returning a number, {loss, gradient}, or {value, gradient}
 
 #### grad?
 

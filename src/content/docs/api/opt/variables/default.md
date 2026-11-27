@@ -4,7 +4,7 @@ title: "default"
 
 > **default**: `object`
 
-Defined in: [index.js:47](https://github.com/tangent-to/opt/blob/2c60d687aa9d4aa31542bf370be075cafa422b5c/src/index.js#L47)
+Defined in: [index.js:47](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/index.js#L47)
 
 ## Type Declaration
 
@@ -440,7 +440,7 @@ Minimize a scalar function of one or more variables.
 
 `Function`
 
-Objective: (x) => number or (x) => {loss, gradient}
+Objective returning a number, {loss, gradient}, or {value, gradient}
 
 ###### grad?
 

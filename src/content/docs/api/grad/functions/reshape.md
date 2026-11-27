@@ -4,7 +4,7 @@ title: "reshape"
 
 > **reshape**(`aIn`, `shape`): `Var`
 
-Defined in: [ops.js:710](https://github.com/tangent-to/grad/blob/2b49f114ab283e1b1f70b759a41ed9af1b885364/src/ops.js#L710)
+Defined in: [ops.js:701](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L701)
 
 Reinterpret a tensor's shape without moving data. Row-major order is
 preserved, so a length-6 vector becomes a 2×3 matrix reading left to right,

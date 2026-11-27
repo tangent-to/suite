@@ -4,7 +4,7 @@ title: "cholesky"
 
 > **cholesky**(`aIn`): [`Var`](../classes/Var.md)
 
-Defined in: [linalg.js:69](https://github.com/tangent-to/grad/blob/2b49f114ab283e1b1f70b759a41ed9af1b885364/src/linalg.js#L69)
+Defined in: [linalg.js:69](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/linalg.js#L69)
 
 Cholesky factorization: returns lower-triangular L with A = L Lᵀ.
 

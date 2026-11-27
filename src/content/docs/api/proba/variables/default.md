@@ -4,7 +4,7 @@ title: "default"
 
 > **default**: `object`
 
-Defined in: [index.js:72](https://github.com/tangent-to/proba/blob/0dacd237d4491015fc8940f23991a06450968594/src/index.js#L72)
+Defined in: [index.js:72](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/index.js#L72)
 
 Default export: every distribution by name, the `distributions` registry,
 `createRng`, and the `special` namespace, bundled for a single import.

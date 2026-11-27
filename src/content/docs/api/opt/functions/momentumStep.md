@@ -4,7 +4,7 @@ title: "momentumStep"
 
 > **momentumStep**(`x`, `gradient`, `state?`, `options?`): `object`
 
-Defined in: [steps.js:49](https://github.com/tangent-to/opt/blob/2c60d687aa9d4aa31542bf370be075cafa422b5c/src/steps.js#L49)
+Defined in: [steps.js:49](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/steps.js#L49)
 
 Gradient descent with momentum: `v = μ v + lr · g; x -= v`.
 

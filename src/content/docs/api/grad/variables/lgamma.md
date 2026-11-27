@@ -4,7 +4,7 @@ title: "lgamma"
 
 > `const` **lgamma**: (`aIn`, ...`rest`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:432](https://github.com/tangent-to/grad/blob/2b49f114ab283e1b1f70b759a41ed9af1b885364/src/ops.js#L432)
+Defined in: [ops.js:430](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L430)
 
 Elementwise log-gamma, `ln|Γ(x)|`, with the digamma function as its
 derivative. What a Gamma or Beta log-density needs when its shape

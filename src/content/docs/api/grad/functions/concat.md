@@ -4,7 +4,7 @@ title: "concat"
 
 > **concat**(`parts`, `options?`): `Var`
 
-Defined in: [ops.js:800](https://github.com/tangent-to/grad/blob/2b49f114ab283e1b1f70b759a41ed9af1b885364/src/ops.js#L800)
+Defined in: [ops.js:788](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L788)
 
 Join parts end to end. Scalars and vectors become one vector. Matrices join
 along `axis`: 0 stacks their rows (same column count), 1 puts them side by

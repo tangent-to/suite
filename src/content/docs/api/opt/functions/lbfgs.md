@@ -4,7 +4,7 @@ title: "lbfgs"
 
 > **lbfgs**(`f`, `x0`, `options?`): `any`
 
-Defined in: [lbfgs.js:39](https://github.com/tangent-to/opt/blob/2c60d687aa9d4aa31542bf370be075cafa422b5c/src/lbfgs.js#L39)
+Defined in: [lbfgs.js:39](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/lbfgs.js#L39)
 
 Minimize a function with L-BFGS.
 

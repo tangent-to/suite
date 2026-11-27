@@ -4,7 +4,7 @@ title: "diagPart"
 
 > **diagPart**(`aIn`): `Var`
 
-Defined in: [ops.js:628](https://github.com/tangent-to/grad/blob/2b49f114ab283e1b1f70b759a41ed9af1b885364/src/ops.js#L628)
+Defined in: [ops.js:621](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L621)
 
 Diagonal of a square matrix, as a vector.
 

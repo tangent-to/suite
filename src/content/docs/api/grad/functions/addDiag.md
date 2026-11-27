@@ -4,7 +4,7 @@ title: "addDiag"
 
 > **addDiag**(`aIn`, `alphaIn`): `Var`
 
-Defined in: [ops.js:664](https://github.com/tangent-to/grad/blob/2b49f114ab283e1b1f70b759a41ed9af1b885364/src/ops.js#L664)
+Defined in: [ops.js:656](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L656)
 
 Add a constant to the diagonal of a square matrix — the jitter/noise idiom
 (`K + αI`) that every Gaussian-process likelihood opens with. Differentiable

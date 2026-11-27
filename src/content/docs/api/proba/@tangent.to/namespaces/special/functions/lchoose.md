@@ -4,7 +4,7 @@ title: "lchoose"
 
 > **lchoose**(`n`, `k`): `number`
 
-Defined in: [special.js:455](https://github.com/tangent-to/proba/blob/0dacd237d4491015fc8940f23991a06450968594/src/special.js#L455)
+Defined in: [special.js:455](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/special.js#L455)
 
 Log of the binomial coefficient, ln (n choose k), for non-negative integers.
 
