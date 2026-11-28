@@ -4,7 +4,7 @@ title: "serializeValue"
 
 > **serializeValue**(`value`): `any`
 
-Defined in: [core/persistence.js:123](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/persistence.js#L123)
+Defined in: [core/persistence.js:123](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/persistence.js#L123)
 
 Serialize model to file-safe object
 Handles special types like undefined, Infinity, NaN

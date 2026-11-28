@@ -4,7 +4,7 @@ title: "normalizeNaOmit"
 
 > **normalizeNaOmit**(`options?`): `boolean`
 
-Defined in: [core/table.js:14](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/table.js#L14)
+Defined in: [core/table.js:14](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L14)
 
 Normalize naOmit/omit_missing parameter names
 Accepts both R-style (naOmit) and Python-style (omit_missing)

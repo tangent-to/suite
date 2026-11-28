@@ -4,7 +4,7 @@ title: "compileFromJSON"
 
 > **compileFromJSON**(`json`): (`x`, `inputs?`) => `object`
 
-Defined in: [api.js:662](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/api.js#L662)
+Defined in: [api.js:665](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/api.js#L665)
 
 Rebuild a compiled objective from the data [compile](compile.md)'s `toJSON`
 produced, on this thread or another.

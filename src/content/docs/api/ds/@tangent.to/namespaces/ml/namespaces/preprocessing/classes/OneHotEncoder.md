@@ -2,7 +2,7 @@
 title: "OneHotEncoder"
 ---
 
-Defined in: [ml/preprocessing.js:432](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L432)
+Defined in: [ml/preprocessing.js:464](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L464)
 
 Encode categorical features as one-hot numeric array
 
@@ -12,7 +12,7 @@ Encode categorical features as one-hot numeric array
 
 > **new OneHotEncoder**(): `OneHotEncoder`
 
-Defined in: [ml/preprocessing.js:433](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L433)
+Defined in: [ml/preprocessing.js:465](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L465)
 
 #### Returns
 
@@ -24,7 +24,7 @@ Defined in: [ml/preprocessing.js:433](https://github.com/tangent-to/ds/blob/07fc
 
 > **\_tableColumns**: `any`
 
-Defined in: [ml/preprocessing.js:436](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L436)
+Defined in: [ml/preprocessing.js:468](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L468)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [ml/preprocessing.js:436](https://github.com/tangent-to/ds/blob/07fc
 
 > **categories**: `any`[]
 
-Defined in: [ml/preprocessing.js:434](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L434)
+Defined in: [ml/preprocessing.js:466](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L466)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [ml/preprocessing.js:434](https://github.com/tangent-to/ds/blob/07fc
 
 > **nFeatures**: `any`
 
-Defined in: [ml/preprocessing.js:435](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L435)
+Defined in: [ml/preprocessing.js:467](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L467)
 
 ## Methods
 
@@ -48,7 +48,7 @@ Defined in: [ml/preprocessing.js:435](https://github.com/tangent-to/ds/blob/07fc
 
 > **\_prepareInput**(`X`, `__namedParameters?`): \{ `columns`: `any`; `matrix`: `any`[]; `rows`: `any`; \} \| \{ `columns`: `any`[]; `matrix`: `any`[][]; `rows`: `any`[]; \}
 
-Defined in: [ml/preprocessing.js:439](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L439)
+Defined in: [ml/preprocessing.js:471](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L471)
 
 #### Parameters
 
@@ -76,7 +76,7 @@ Defined in: [ml/preprocessing.js:439](https://github.com/tangent-to/ds/blob/07fc
 
 > **fit**(`X`): `OneHotEncoder`
 
-Defined in: [ml/preprocessing.js:473](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L473)
+Defined in: [ml/preprocessing.js:505](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L505)
 
 Fit encoder by discovering categories
 
@@ -100,7 +100,7 @@ this
 
 > **fitTransform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:570](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L570)
+Defined in: [ml/preprocessing.js:602](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L602)
 
 Fit and transform in one step
 
@@ -124,7 +124,7 @@ One-hot encoded features
 
 > **getFeatureNames**(): `string`[]
 
-Defined in: [ml/preprocessing.js:578](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L578)
+Defined in: [ml/preprocessing.js:610](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L610)
 
 Get feature names after one-hot encoding
 
@@ -140,7 +140,7 @@ Feature names
 
 > **transform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:497](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L497)
+Defined in: [ml/preprocessing.js:529](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L529)
 
 Transform to one-hot encoding
 

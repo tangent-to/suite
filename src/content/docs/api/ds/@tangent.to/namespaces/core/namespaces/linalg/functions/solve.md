@@ -4,7 +4,7 @@ title: "solve"
 
 > **solve**(`A`, `b`): [`Matrix`](../classes/Matrix.md)
 
-Defined in: [core/linalg.js:175](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/linalg.js#L175)
+Defined in: [core/linalg.js:175](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L175)
 
 Solve the linear system Ax = b (square A); throws if singular
 

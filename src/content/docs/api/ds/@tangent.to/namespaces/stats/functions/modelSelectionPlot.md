@@ -4,7 +4,7 @@ title: "modelSelectionPlot"
 
 > **modelSelectionPlot**(`models`, `options?`): `any`
 
-Defined in: [stats/model\_comparison.js:247](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/model_comparison.js#L247)
+Defined in: [stats/model\_comparison.js:247](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/model_comparison.js#L247)
 
 Generate model selection plot specification
 

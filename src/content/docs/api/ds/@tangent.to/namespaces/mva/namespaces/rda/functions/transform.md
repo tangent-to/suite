@@ -4,7 +4,7 @@ title: "transform"
 
 > **transform**(`model`, `Y`, `X`): `any`[]
 
-Defined in: [mva/rda.js:455](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/rda.js#L455)
+Defined in: [mva/rda.js:455](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/rda.js#L455)
 
 Transform new data using fitted RDA model
 

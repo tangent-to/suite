@@ -4,7 +4,7 @@ title: "getColumns"
 
 > **getColumns**(`data`): `string`[]
 
-Defined in: [core/table.js:125](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/table.js#L125)
+Defined in: [core/table.js:125](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L125)
 
 Get column names from data
 

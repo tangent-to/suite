@@ -4,7 +4,7 @@ title: "RandomSearchCV"
 
 > **RandomSearchCV**(`fitFn`, `scoreFn`, `X`, `y`, `paramDistributions`, `options?`): `any`
 
-Defined in: [ml/tuning.js:123](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/tuning.js#L123)
+Defined in: [ml/tuning.js:136](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/tuning.js#L136)
 
 Random Search Cross-Validation
 
@@ -44,7 +44,7 @@ Parameter distributions
 
 `any` = `{}`
 
-{nIter, k, shuffle, seed}
+{nIter, k, shuffle, seed, folds, verbose}
 
 ## Returns
 

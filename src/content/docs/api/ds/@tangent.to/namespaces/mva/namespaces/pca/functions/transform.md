@@ -4,7 +4,7 @@ title: "transform"
 
 > **transform**(`model`, `X`): `any`[]
 
-Defined in: [mva/pca.js:255](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/pca.js#L255)
+Defined in: [mva/pca.js:255](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/pca.js#L255)
 
 Transform new data using fitted PCA model
 

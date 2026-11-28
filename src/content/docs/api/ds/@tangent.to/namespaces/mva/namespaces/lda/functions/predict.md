@@ -4,7 +4,7 @@ title: "predict"
 
 > **predict**(`model`, `X`): (`string` \| `number`)[]
 
-Defined in: [mva/lda.js:439](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/lda.js#L439)
+Defined in: [mva/lda.js:439](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/lda.js#L439)
 
 Predict class labels for new data using nearest class-mean in discriminant space
 

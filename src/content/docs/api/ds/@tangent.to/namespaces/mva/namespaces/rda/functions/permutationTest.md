@@ -4,7 +4,7 @@ title: "permutationTest"
 
 > **permutationTest**(`model`, `options?`): `any`
 
-Defined in: [mva/rda.js:373](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/rda.js#L373)
+Defined in: [mva/rda.js:373](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/rda.js#L373)
 
 Permutation test of the global RDA (equivalent to vegan's
 `anova.cca(model)`): tests H0 that the constraints explain no more response

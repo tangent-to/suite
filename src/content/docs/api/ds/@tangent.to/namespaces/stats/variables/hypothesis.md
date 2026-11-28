@@ -4,7 +4,7 @@ title: "hypothesis"
 
 > `const` **hypothesis**: `object`
 
-Defined in: [stats/index.js:101](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/index.js#L101)
+Defined in: [stats/index.js:101](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/index.js#L101)
 
 Functional hypothesis-test helpers grouped under a single namespace for
 direct (non-estimator) usage. Each property is the functional form of the
@@ -176,15 +176,16 @@ Second sample (after)
 > **tukeyHSD**: (`groups`, `options`) => `any` = `tukeyHSDFn`
 
 Tukey's Honestly Significant Difference (HSD) test
-Post-hoc test for pairwise comparisons after ANOVA
+Post-hoc test for pairwise comparisons after ANOVA. Unequal group sizes
+use the Tukey–Kramer standard error.
 
 #### Parameters
 
 ##### groups
 
-`number`[][]
+`number`[][] \| \{ \}
 
-Array of group samples
+Array or named object of group samples
 
 ##### options?
 
@@ -199,7 +200,7 @@ Array of group samples
 {
   comparisons: Array of {groups: [i,j], diff, lowerCI, upperCI, pValue, significant},
   groupMeans: Array of group means,
-  groupNames: Array of group indices,
+  groupNames: Array of group labels,
   MSwithin: Mean square within groups,
   dfWithin: Degrees of freedom,
   alpha: Significance level

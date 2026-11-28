@@ -4,10 +4,17 @@ title: "matmul"
 
 > **matmul**(`aIn`, `bIn`): `Var`
 
-Defined in: [ops.js:510](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L510)
+Defined in: [ops.js:663](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L663)
 
-Matrix product. Accepts matrix × matrix and matrix × vector; a vector on the
-right is treated as a column, as in numpy.
+Matrix product over the last two axes, as in numpy.
+
+- `[m, k] · [k, n]` is the matrix product; a vector `[k]` on the right is
+  a column and gives `[m]`.
+- `[..., m, k] · [k, n]` applies one matrix to every leading index: a
+  weight matrix against a batch of sequences `[n, T, F] · [F, H]`. Storage
+  is row-major, so this is one `(… · m) × k` product, not a loop.
+- `[..., m, k] · [..., k, n]` with the same leading axes multiplies block
+  by block: attention's `Q · Kᵀ` per sequence.
 
 ## Parameters
 
@@ -15,16 +22,16 @@ right is treated as a column, as in numpy.
 
 `any`
 
-(m × k)
+(…, m, k)
 
 ### bIn
 
 `any`
 
-(k × n) or (k)
+(k, n), (k) or (…, k, n)
 
 ## Returns
 
 `Var`
 
-(m × n) or (m)
+(…, m, n), or (…, m) for a vector on the right

@@ -4,7 +4,7 @@ title: "polynomialFeatures"
 
 > **polynomialFeatures**(`X`, `degree`): `number`[][]
 
-Defined in: [ml/polynomial.js:30](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/polynomial.js#L30)
+Defined in: [ml/polynomial.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/polynomial.js#L30)
 
 Create polynomial features from input
 

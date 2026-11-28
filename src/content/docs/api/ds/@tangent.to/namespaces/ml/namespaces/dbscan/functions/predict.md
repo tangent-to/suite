@@ -4,7 +4,7 @@ title: "predict"
 
 > **predict**(`model`, `X`, `X_train`, `eps`): `number`[]
 
-Defined in: [ml/dbscan.js:205](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/dbscan.js#L205)
+Defined in: [ml/dbscan.js:205](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/dbscan.js#L205)
 
 Predict cluster labels for new data points
 Note: DBSCAN doesn't naturally support prediction on new points.

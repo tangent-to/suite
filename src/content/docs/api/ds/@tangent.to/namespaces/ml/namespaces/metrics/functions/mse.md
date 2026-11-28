@@ -4,7 +4,7 @@ title: "mse"
 
 > **mse**(`yTrue`, `yPred`): `number`
 
-Defined in: [ml/metrics.js:16](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/metrics.js#L16)
+Defined in: [ml/metrics.js:16](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/metrics.js#L16)
 
 Mean Squared Error
 

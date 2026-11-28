@@ -4,7 +4,7 @@ title: "createD3DendrogramRenderer"
 
 > **createD3DendrogramRenderer**(`d3`, `options?`): `Function`
 
-Defined in: [plot/renderers/d3Dendrogram.js:52](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/renderers/d3Dendrogram.js#L52)
+Defined in: [plot/renderers/d3Dendrogram.js:52](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/renderers/d3Dendrogram.js#L52)
 
 Build a dendrogram renderer that relies on user-supplied D3 modules for scaling.
 The returned function is compatible with the `.show(renderer)` helper emitted by plotHCA.

@@ -2,7 +2,7 @@
 title: "Var"
 ---
 
-Defined in: [tape.js:18](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L18)
+Defined in: [tape.js:18](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L18)
 
 A node in the computation graph.
 
@@ -12,7 +12,7 @@ A node in the computation graph.
 
 > **new Var**(`value`, `parents?`, `backward?`, `recompute?`, `spec?`): `Var`
 
-Defined in: [tape.js:31](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L31)
+Defined in: [tape.js:35](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L35)
 
 #### Parameters
 
@@ -30,12 +30,15 @@ inputs this node was computed from
 
 ##### backward?
 
-(`g`) => `Float64Array`\<`ArrayBufferLike`\>[]
+(`g`) => (`Float64Array`\<`ArrayBufferLike`\> \| ((`into`) => `void`))[]
 
-given the
-  gradient of the root w.r.t. this node's value, return the contribution to
-  each parent, in `parents` order. `null` skips a parent (e.g. an integer
-  index argument), which is cheaper than allocating a zero buffer.
+given the gradient of the root w.r.t. this node's value, return the
+  contribution to each parent, in `parents` order. `null` skips a parent
+  (e.g. an integer index argument), which is cheaper than allocating a
+  zero buffer. A function is an accumulator: it adds its contribution into
+  the parent's gradient itself, for an op that touches only a small part
+  of a large parent — one time step sliced from a whole sequence batch —
+  and should not pay for a dense buffer the size of that parent.
 
 ##### recompute?
 
@@ -58,9 +61,9 @@ recompute this node's forward
 
 ### \_backward
 
-> **\_backward**: (`g`) => `Float64Array`\<`ArrayBufferLike`\>[]
+> **\_backward**: (`g`) => (`Float64Array`\<`ArrayBufferLike`\> \| ((`into`) => `void`))[]
 
-Defined in: [tape.js:34](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L34)
+Defined in: [tape.js:38](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L38)
 
 #### Parameters
 
@@ -70,7 +73,7 @@ Defined in: [tape.js:34](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 #### Returns
 
-`Float64Array`\<`ArrayBufferLike`\>[]
+(`Float64Array`\<`ArrayBufferLike`\> \| ((`into`) => `void`))[]
 
 ***
 
@@ -78,7 +81,7 @@ Defined in: [tape.js:34](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **\_recompute**: () => `void`
 
-Defined in: [tape.js:35](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L35)
+Defined in: [tape.js:39](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L39)
 
 #### Returns
 
@@ -90,7 +93,7 @@ Defined in: [tape.js:35](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **grad**: `Float64Array`\<`ArrayBufferLike`\>
 
-Defined in: [tape.js:44](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L44)
+Defined in: [tape.js:48](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L48)
 
 ***
 
@@ -98,7 +101,7 @@ Defined in: [tape.js:44](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **parents**: `Var`[]
 
-Defined in: [tape.js:33](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L33)
+Defined in: [tape.js:37](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L37)
 
 ***
 
@@ -106,7 +109,7 @@ Defined in: [tape.js:33](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **spec**: `object`
 
-Defined in: [tape.js:42](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L42)
+Defined in: [tape.js:46](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L46)
 
 How to rebuild this node from its parents: the op's exported name and
 its static (non-Var) arguments. What lets a compiled plan be written
@@ -130,7 +133,7 @@ out as data and rebuilt elsewhere. Null on a leaf.
 
 > **value**: `Tensor`
 
-Defined in: [tape.js:32](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L32)
+Defined in: [tape.js:36](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L36)
 
 ## Accessors
 
@@ -140,7 +143,7 @@ Defined in: [tape.js:32](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **get** **data**(): `Float64Array`\<`ArrayBufferLike`\>
 
-Defined in: [tape.js:51](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L51)
+Defined in: [tape.js:55](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L55)
 
 ##### Returns
 
@@ -154,7 +157,7 @@ Defined in: [tape.js:51](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **get** **isScalar**(): `boolean`
 
-Defined in: [tape.js:56](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L56)
+Defined in: [tape.js:60](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L60)
 
 True for a rank-0 node, the only kind `backward()` can seed on its own.
 
@@ -170,7 +173,7 @@ True for a rank-0 node, the only kind `backward()` can seed on its own.
 
 > **get** **shape**(): `number`[]
 
-Defined in: [tape.js:47](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L47)
+Defined in: [tape.js:51](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L51)
 
 ##### Returns
 
@@ -182,7 +185,7 @@ Defined in: [tape.js:47](https://github.com/tangent-to/grad/blob/8b4e481ae5f0703
 
 > **backward**(`seed?`): `Var`
 
-Defined in: [tape.js:67](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L67)
+Defined in: [tape.js:71](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L71)
 
 Accumulate gradients through the graph, from this node backwards.
 

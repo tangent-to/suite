@@ -4,7 +4,7 @@ title: "inv"
 
 > **inv**(`aIn`): [`Var`](../classes/Var.md)
 
-Defined in: [linalg.js:265](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/linalg.js#L265)
+Defined in: [linalg.js:265](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/linalg.js#L265)
 
 Inverse of a general square matrix.
 

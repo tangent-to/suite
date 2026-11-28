@@ -4,7 +4,7 @@ title: "bonferroni"
 
 > **bonferroni**(`pValues`, `alpha?`): `any`
 
-Defined in: [stats/tests.js:956](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/tests.js#L956)
+Defined in: [stats/tests.js:910](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L910)
 
 Bonferroni correction for multiple testing
 

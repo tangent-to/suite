@@ -4,7 +4,7 @@ title: "distributions"
 
 > `const` **distributions**: `object`
 
-Defined in: [ml/tuning.js:308](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/tuning.js#L308)
+Defined in: [ml/tuning.js:322](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/tuning.js#L322)
 
 Create parameter distribution objects
 

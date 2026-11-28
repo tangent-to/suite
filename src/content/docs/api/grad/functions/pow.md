@@ -4,7 +4,7 @@ title: "pow"
 
 > **pow**(`aIn`, `k`): `Var`
 
-Defined in: [ops.js:453](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L453)
+Defined in: [ops.js:482](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L482)
 
 Raise elementwise to a CONSTANT power. The exponent is not differentiated —
 for a variable exponent write `exp(mul(k, log(x)))`, which carries both

@@ -4,7 +4,7 @@ title: "cutHeight"
 
 > **cutHeight**(`model`, `height`): `number`[]
 
-Defined in: [ml/hca.js:287](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/hca.js#L287)
+Defined in: [ml/hca.js:287](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/hca.js#L287)
 
 Cut a hierarchical clustering dendrogram at a given merge height
 

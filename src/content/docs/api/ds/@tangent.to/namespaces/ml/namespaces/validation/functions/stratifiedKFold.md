@@ -4,7 +4,7 @@ title: "stratifiedKFold"
 
 > **stratifiedKFold**(`X`, `y`, `k?`): `any`[]
 
-Defined in: [ml/validation.js:448](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/validation.js#L448)
+Defined in: [ml/validation.js:456](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/validation.js#L456)
 
 Stratified K-Fold for classification with balanced class distribution
 

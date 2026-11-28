@@ -4,7 +4,7 @@ title: "transformWithPipeline"
 
 > **transformWithPipeline**(`options`): `any`
 
-Defined in: [ml/preprocessing.js:1042](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L1042)
+Defined in: [ml/preprocessing.js:1074](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L1074)
 
 Transform new data using a fitted preprocessing pipeline
 

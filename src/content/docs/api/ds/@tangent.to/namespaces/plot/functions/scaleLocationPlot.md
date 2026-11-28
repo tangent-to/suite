@@ -4,7 +4,7 @@ title: "scaleLocationPlot"
 
 > **scaleLocationPlot**(`model`, `options?`): `any`
 
-Defined in: [plot/diagnostics.js:47](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/diagnostics.js#L47)
+Defined in: [plot/diagnostics.js:47](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/diagnostics.js#L47)
 
 Generate scale-location plot (sqrt of standardized residuals vs fitted)
 

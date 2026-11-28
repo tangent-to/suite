@@ -4,7 +4,7 @@ title: "preprocessCategorical"
 
 > `const` **preprocessCategorical**: (`options`) => `any` = `preprocess`
 
-Defined in: [ml/preprocessing.js:1141](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L1141)
+Defined in: [ml/preprocessing.js:1173](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L1173)
 
 Declarative preprocessing pipeline for tabular data
 Handles numeric parsing, data validation, and categorical encoding in one step

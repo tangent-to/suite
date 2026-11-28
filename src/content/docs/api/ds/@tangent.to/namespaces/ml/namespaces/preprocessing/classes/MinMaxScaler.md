@@ -2,7 +2,7 @@
 title: "MinMaxScaler"
 ---
 
-Defined in: [ml/preprocessing.js:175](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L175)
+Defined in: [ml/preprocessing.js:207](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L207)
 
 Scale features to a given range [min, max]
 
@@ -12,7 +12,7 @@ Scale features to a given range [min, max]
 
 > **new MinMaxScaler**(`__namedParameters?`): `MinMaxScaler`
 
-Defined in: [ml/preprocessing.js:176](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L176)
+Defined in: [ml/preprocessing.js:208](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L208)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: [ml/preprocessing.js:176](https://github.com/tangent-to/ds/blob/07fc
 
 > **\_tableColumns**: `any`[]
 
-Defined in: [ml/preprocessing.js:181](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L181)
+Defined in: [ml/preprocessing.js:213](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L213)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [ml/preprocessing.js:181](https://github.com/tangent-to/ds/blob/07fc
 
 > **\_tableNaOmit**: `boolean`
 
-Defined in: [ml/preprocessing.js:182](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L182)
+Defined in: [ml/preprocessing.js:214](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L214)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [ml/preprocessing.js:182](https://github.com/tangent-to/ds/blob/07fc
 
 > **dataMax**: `any`[]
 
-Defined in: [ml/preprocessing.js:179](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L179)
+Defined in: [ml/preprocessing.js:211](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L211)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [ml/preprocessing.js:179](https://github.com/tangent-to/ds/blob/07fc
 
 > **dataMin**: `any`[]
 
-Defined in: [ml/preprocessing.js:178](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L178)
+Defined in: [ml/preprocessing.js:210](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L210)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [ml/preprocessing.js:178](https://github.com/tangent-to/ds/blob/07fc
 
 > **featureRange**: `number`[]
 
-Defined in: [ml/preprocessing.js:177](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L177)
+Defined in: [ml/preprocessing.js:209](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L209)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [ml/preprocessing.js:177](https://github.com/tangent-to/ds/blob/07fc
 
 > **nFeatures**: `number`
 
-Defined in: [ml/preprocessing.js:180](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L180)
+Defined in: [ml/preprocessing.js:212](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L212)
 
 ## Methods
 
@@ -80,7 +80,7 @@ Defined in: [ml/preprocessing.js:180](https://github.com/tangent-to/ds/blob/07fc
 
 > **fit**(`X`): `MinMaxScaler`
 
-Defined in: [ml/preprocessing.js:190](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L190)
+Defined in: [ml/preprocessing.js:222](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L222)
 
 Compute min and max for scaling
 
@@ -104,7 +104,7 @@ this
 
 > **fitTransform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:282](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L282)
+Defined in: [ml/preprocessing.js:314](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L314)
 
 Fit and transform in one step
 
@@ -128,7 +128,7 @@ Scaled features
 
 > **inverseTransform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:291](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L291)
+Defined in: [ml/preprocessing.js:323](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L323)
 
 Inverse transform
 
@@ -152,7 +152,7 @@ Original scale features
 
 > **transform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:222](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L222)
+Defined in: [ml/preprocessing.js:254](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L254)
 
 Scale features to range
 

@@ -4,7 +4,7 @@ title: "leaveOneOut"
 
 > **leaveOneOut**(`X`, `_y`): `any`[]
 
-Defined in: [ml/validation.js:508](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/validation.js#L508)
+Defined in: [ml/validation.js:516](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/validation.js#L516)
 
 Leave-One-Out cross-validation
 

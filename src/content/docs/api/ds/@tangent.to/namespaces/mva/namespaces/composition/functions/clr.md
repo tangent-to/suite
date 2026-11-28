@@ -4,7 +4,7 @@ title: "clr"
 
 > **clr**(`mat`, `handleZeros?`, `delta?`): `any`[] \| `any`[][]
 
-Defined in: [mva/composition.js:228](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L228)
+Defined in: [mva/composition.js:228](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/composition.js#L228)
 
 Centered log-ratio transformation (CLR)
 

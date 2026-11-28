@@ -4,10 +4,11 @@ title: "asTensor"
 
 > **asTensor**(`x`, `name?`): `Tensor`
 
-Defined in: [tensor.js:101](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tensor.js#L101)
+Defined in: [tensor.js:104](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tensor.js#L104)
 
 Coerce user input to a tensor: a number becomes a scalar, a flat array a
-vector, a nested array a matrix. An existing tensor passes through untouched.
+vector, rows a matrix, and arrays nested deeper a tensor of that rank. An
+existing tensor passes through untouched.
 
 ## Parameters
 

@@ -4,7 +4,7 @@ title: "maximum"
 
 > `const` **maximum**: (`aIn`, `bIn`, ...`rest`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:334](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L334)
+Defined in: [ops.js:363](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L363)
 
 Elementwise maximum, broadcasting a scalar against anything.
 

@@ -4,7 +4,7 @@ title: "logLoss"
 
 > **logLoss**(`yTrue`, `yPred`, `epsilon?`): `number`
 
-Defined in: [ml/loss.js:53](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/loss.js#L53)
+Defined in: [ml/loss.js:53](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/loss.js#L53)
 
 Binary Cross-Entropy Loss (Log Loss)
 

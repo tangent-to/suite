@@ -4,7 +4,7 @@ title: "variable"
 
 > **variable**(`x`, `name?`): [`Var`](../classes/Var.md)
 
-Defined in: [tape.js:138](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/tape.js#L138)
+Defined in: [tape.js:146](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L146)
 
 Wrap a value as a leaf of the tape.
 

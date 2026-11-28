@@ -4,7 +4,7 @@ title: "neg"
 
 > `const` **neg**: (`aIn`, ...`rest`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:275](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L275)
+Defined in: [ops.js:304](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L304)
 
 ## Parameters
 

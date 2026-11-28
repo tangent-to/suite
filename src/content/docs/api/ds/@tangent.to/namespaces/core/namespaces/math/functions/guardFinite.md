@@ -4,7 +4,7 @@ title: "guardFinite"
 
 > **guardFinite**(`value`, `name?`): `number`
 
-Defined in: [core/math.js:28](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/math.js#L28)
+Defined in: [core/math.js:28](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/math.js#L28)
 
 Guard against non-finite values
 

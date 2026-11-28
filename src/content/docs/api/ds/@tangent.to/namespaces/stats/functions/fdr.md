@@ -4,7 +4,7 @@ title: "fdr"
 
 > **fdr**(`pValues`, `alpha?`): `any`
 
-Defined in: [stats/tests.js:1025](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/tests.js#L1025)
+Defined in: [stats/tests.js:979](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L979)
 
 Benjamini-Hochberg FDR correction
 Controls false discovery rate

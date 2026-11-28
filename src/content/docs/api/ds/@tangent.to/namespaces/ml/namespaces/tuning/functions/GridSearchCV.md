@@ -4,7 +4,7 @@ title: "GridSearchCV"
 
 > **GridSearchCV**(`fitFn`, `scoreFn`, `X`, `y`, `paramGrid`, `options?`): `any`
 
-Defined in: [ml/tuning.js:20](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/tuning.js#L20)
+Defined in: [ml/tuning.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/tuning.js#L27)
 
 Grid Search Cross-Validation
 
@@ -44,7 +44,7 @@ Parameter grid {param1: [values], param2: [values]}
 
 `any` = `{}`
 
-{k, shuffle, metric}
+{k, shuffle, seed, folds, verbose}
 
 ## Returns
 

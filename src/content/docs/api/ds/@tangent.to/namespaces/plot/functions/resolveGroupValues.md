@@ -4,7 +4,7 @@ title: "resolveGroupValues"
 
 > **resolveGroupValues**(`spec`, `result?`, `name?`): `any`[]
 
-Defined in: [plot/utils.js:27](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/utils.js#L27)
+Defined in: [plot/utils.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/utils.js#L27)
 
 Normalize a colorBy (or labels) specification into a plain array of
 per-observation values.

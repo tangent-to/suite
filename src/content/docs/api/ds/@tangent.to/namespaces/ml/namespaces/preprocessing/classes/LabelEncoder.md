@@ -2,7 +2,7 @@
 title: "LabelEncoder"
 ---
 
-Defined in: [ml/preprocessing.js:319](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L319)
+Defined in: [ml/preprocessing.js:351](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L351)
 
 Encode target labels with value between 0 and n_classes-1
 
@@ -17,7 +17,7 @@ descriptors; the two are intentionally separate.
 
 > **new LabelEncoder**(): `LabelEncoder`
 
-Defined in: [ml/preprocessing.js:320](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L320)
+Defined in: [ml/preprocessing.js:352](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L352)
 
 #### Returns
 
@@ -29,7 +29,7 @@ Defined in: [ml/preprocessing.js:320](https://github.com/tangent-to/ds/blob/07fc
 
 > **\_tableColumn**: `any`
 
-Defined in: [ml/preprocessing.js:323](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L323)
+Defined in: [ml/preprocessing.js:355](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L355)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [ml/preprocessing.js:323](https://github.com/tangent-to/ds/blob/07fc
 
 > **classes**: `any`[]
 
-Defined in: [ml/preprocessing.js:321](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L321)
+Defined in: [ml/preprocessing.js:353](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L353)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [ml/preprocessing.js:321](https://github.com/tangent-to/ds/blob/07fc
 
 > **classMap**: `Map`\<`any`, `number`\>
 
-Defined in: [ml/preprocessing.js:322](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L322)
+Defined in: [ml/preprocessing.js:354](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L354)
 
 ## Methods
 
@@ -53,7 +53,7 @@ Defined in: [ml/preprocessing.js:322](https://github.com/tangent-to/ds/blob/07fc
 
 > **\_extractLabelVector**(`input`, `__namedParameters?`): `object`
 
-Defined in: [ml/preprocessing.js:326](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L326)
+Defined in: [ml/preprocessing.js:358](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L358)
 
 #### Parameters
 
@@ -93,7 +93,7 @@ Defined in: [ml/preprocessing.js:326](https://github.com/tangent-to/ds/blob/07fc
 
 > **fit**(`y`): `LabelEncoder`
 
-Defined in: [ml/preprocessing.js:353](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L353)
+Defined in: [ml/preprocessing.js:385](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L385)
 
 Fit label encoder
 
@@ -117,7 +117,7 @@ this
 
 > **fitTransform**(`y`): `number`[]
 
-Defined in: [ml/preprocessing.js:404](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L404)
+Defined in: [ml/preprocessing.js:436](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L436)
 
 Fit and transform in one step
 
@@ -141,7 +141,7 @@ Encoded labels
 
 > **inverseTransform**(`y`): `any`[]
 
-Defined in: [ml/preprocessing.js:413](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L413)
+Defined in: [ml/preprocessing.js:445](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L445)
 
 Transform indices back to original labels
 
@@ -165,7 +165,7 @@ Original labels
 
 > **transform**(`y`): `number`[]
 
-Defined in: [ml/preprocessing.js:366](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L366)
+Defined in: [ml/preprocessing.js:398](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L398)
 
 Transform labels to indices
 

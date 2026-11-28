@@ -4,7 +4,7 @@ title: "omegaSquared"
 
 > **omegaSquared**(`anovaResult`): `number`
 
-Defined in: [stats/tests.js:620](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/tests.js#L620)
+Defined in: [stats/tests.js:574](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L574)
 
 Omega-squared effect size for ANOVA
 Less biased estimate than eta-squared

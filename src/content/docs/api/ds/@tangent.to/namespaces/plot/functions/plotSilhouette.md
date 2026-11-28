@@ -4,7 +4,7 @@ title: "plotSilhouette"
 
 > **plotSilhouette**(`options?`, `__namedParameters?`): `any`
 
-Defined in: [plot/plotSilhouette.js:73](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/plotSilhouette.js#L73)
+Defined in: [plot/plotSilhouette.js:73](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotSilhouette.js#L73)
 
 Generate silhouette plot configuration displaying per-sample scores.
 Accepts either precomputed samples or raw data/labels for convenience.

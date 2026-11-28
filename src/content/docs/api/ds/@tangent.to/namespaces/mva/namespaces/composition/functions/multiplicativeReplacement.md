@@ -4,7 +4,7 @@ title: "multiplicativeReplacement"
 
 > **multiplicativeReplacement**(`mat`, `delta?`): `any`[] \| `any`[][]
 
-Defined in: [mva/composition.js:137](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/mva/composition.js#L137)
+Defined in: [mva/composition.js:137](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/composition.js#L137)
 
 Multiplicative replacement of zeros (Martín-Fernández, Barceló-Vidal &
 Pawlowsky-Glahn, 2003).

@@ -4,7 +4,7 @@ title: "pseudoInverse"
 
 > **pseudoInverse**(`data`): [`Matrix`](../classes/Matrix.md)
 
-Defined in: [core/linalg.js:210](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/linalg.js#L210)
+Defined in: [core/linalg.js:210](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L210)
 
 Moore-Penrose pseudoinverse via SVD with a singular-value cutoff
 scaled by the matrix size and largest singular value (numpy

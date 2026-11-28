@@ -4,7 +4,7 @@ title: "cohensD"
 
 > **cohensD**(`sample1`, `sample2`, `options?`): `number`
 
-Defined in: [stats/tests.js:576](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/stats/tests.js#L576)
+Defined in: [stats/tests.js:530](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L530)
 
 Cohen's d effect size for two samples
 Standardized mean difference

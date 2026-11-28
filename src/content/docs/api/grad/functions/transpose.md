@@ -2,17 +2,26 @@
 title: "transpose"
 ---
 
-> **transpose**(`aIn`): `Var`
+> **transpose**(`aIn`, `perm?`): `Var`
 
-Defined in: [ops.js:599](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/ops.js#L599)
+Defined in: [ops.js:837](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L837)
 
-Matrix transpose.
+Permute axes. With no permutation the axes reverse, which for a matrix is
+the transpose; `transpose(x, [0, 2, 1])` swaps the last two axes of a
+batch, the `Kᵀ` in attention's `Q · Kᵀ`. The adjoint applies the inverse
+permutation, adding into the parent in place.
 
 ## Parameters
 
 ### aIn
 
 `any`
+
+### perm?
+
+`number`[]
+
+a permutation of `0 … rank − 1`; reversed by default
 
 ## Returns
 

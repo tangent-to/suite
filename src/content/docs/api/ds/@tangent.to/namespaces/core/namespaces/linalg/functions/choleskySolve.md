@@ -4,7 +4,7 @@ title: "choleskySolve"
 
 > **choleskySolve**(`L`, `b`): `number`[] \| `number`[][]
 
-Defined in: [core/linalg.js:198](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/linalg.js#L198)
+Defined in: [core/linalg.js:198](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L198)
 
 Solve A x = b (or A X = B) from the Cholesky factor L of A, by forward then
 back substitution. Passing every right-hand side at once is much cheaper

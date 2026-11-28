@@ -4,7 +4,7 @@ title: "labelEncode"
 
 > **labelEncode**(`options`): `any`
 
-Defined in: [ml/preprocessing.js:852](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/preprocessing.js#L852)
+Defined in: [ml/preprocessing.js:884](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L884)
 
 Label encode a categorical column
 Maps categories to integers (0, 1, 2, ...)

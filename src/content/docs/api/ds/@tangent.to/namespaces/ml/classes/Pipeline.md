@@ -2,7 +2,7 @@
 title: "Pipeline"
 ---
 
-Defined in: [ml/pipeline.js:20](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L20)
+Defined in: [ml/pipeline.js:26](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L26)
 
 Pipeline class for chaining transformers and estimators
 
@@ -14,9 +14,9 @@ Pipeline class for chaining transformers and estimators
 
 ### Constructor
 
-> **new Pipeline**(`steps`): `Pipeline`
+> **new Pipeline**(`steps`, `options?`): `Pipeline`
 
-Defined in: [ml/pipeline.js:25](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L25)
+Defined in: [ml/pipeline.js:33](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L33)
 
 Create a pipeline
 
@@ -27,6 +27,14 @@ Create a pipeline
 `any`[]
 
 Array of transformers/estimators
+
+##### options?
+
+###### columns?
+
+`string`[] = `null`
+
+Ordered numeric features for named input rows
 
 #### Returns
 
@@ -42,7 +50,7 @@ Array of transformers/estimators
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
 
 #### Inherited from
 
@@ -54,7 +62,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
 
 #### Inherited from
 
@@ -62,11 +70,19 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 ***
 
+### columns
+
+> **columns**: `string`[]
+
+Defined in: [ml/pipeline.js:46](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L46)
+
+***
+
 ### fitted
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
 
 #### Inherited from
 
@@ -78,7 +94,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
 
 #### Inherited from
 
@@ -90,7 +106,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **steps**: `any`[]
 
-Defined in: [ml/pipeline.js:31](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L31)
+Defined in: [ml/pipeline.js:45](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L45)
 
 ## Methods
 
@@ -98,7 +114,7 @@ Defined in: [ml/pipeline.js:31](https://github.com/tangent-to/ds/blob/07fcd23a27
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -128,11 +144,29 @@ it does not perform encoding of categorical predictors.
 
 ***
 
+### \_prepareFeatures()
+
+> **\_prepareFeatures**(`X`): `any`
+
+Defined in: [ml/pipeline.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L49)
+
+#### Parameters
+
+##### X
+
+`any`
+
+#### Returns
+
+`any`
+
+***
+
 ### \_repr\_html\_()
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
 
 Observable/Jupyter HTML representation
 
@@ -152,7 +186,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
 
 Clear all warnings
 
@@ -170,7 +204,7 @@ Clear all warnings
 
 > **fit**(`X`, `y?`): `Pipeline`
 
-Defined in: [ml/pipeline.js:40](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L40)
+Defined in: [ml/pipeline.js:61](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L61)
 
 Fit all steps
 
@@ -180,7 +214,7 @@ Fit all steps
 
 `any`[]
 
-Feature matrix
+Feature matrix, or named rows when columns are configured
 
 ##### y?
 
@@ -204,7 +238,7 @@ this
 
 > **fitTransform**(`X`, `y?`): `any`[]
 
-Defined in: [ml/pipeline.js:93](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L93)
+Defined in: [ml/pipeline.js:115](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L115)
 
 Fit and transform in one step
 
@@ -214,7 +248,7 @@ Fit and transform in one step
 
 `any`[]
 
-Feature matrix
+Feature matrix, or named rows when columns are configured
 
 ##### y?
 
@@ -234,7 +268,7 @@ Transformed data
 
 > **getFinalEstimator**(): `any`
 
-Defined in: [ml/pipeline.js:129](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L129)
+Defined in: [ml/pipeline.js:151](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L151)
 
 Get final estimator
 
@@ -250,7 +284,7 @@ Final step
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
 
 Get memory usage in human-readable format
 
@@ -270,7 +304,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
 
 Get a shallow copy of parameters.
 
@@ -288,7 +322,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
 
 Get comprehensive model state
 
@@ -308,7 +342,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
 
 Get all warnings
 
@@ -328,7 +362,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
 
 Get warnings of a specific type
 
@@ -356,7 +390,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
 
 Check if model has warnings
 
@@ -374,7 +408,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
 
 Check if model is fitted
 
@@ -392,7 +426,7 @@ Check if model is fitted
 
 > **predict**(`X`): `any`[]
 
-Defined in: [ml/pipeline.js:103](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L103)
+Defined in: [ml/pipeline.js:125](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L125)
 
 Predict using final estimator
 
@@ -420,7 +454,7 @@ Predictions
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
 
 Save model to JSON string
 
@@ -440,7 +474,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `Pipeline`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
 
 Set parameters (mutates instance).
 
@@ -464,32 +498,28 @@ Set parameters (mutates instance).
 
 > **toJSON**(): `object`
 
-Defined in: [core/estimators/estimator.js:302](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L302)
+Defined in: [ml/pipeline.js:159](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L159)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+Export a fitted pipeline with the feature order needed at prediction time.
+Supports StandardScaler, GLM and MLPRegressor steps.
 
 #### Returns
 
 `object`
 
-##### fitted
+##### columns
 
-> **fitted**: `boolean`
+> **columns**: `string`[]
 
-##### params
+##### format
 
-> **params**: `any`
+> **format**: `string` = `'ds/pipeline/1'`
 
-##### state
+##### steps
 
-> **state**: `object`
+> **steps**: `any`[]
 
-##### warnings
-
-> **warnings**: `any`[]
-
-#### Inherited from
+#### Overrides
 
 `Estimator.toJSON`
 
@@ -499,7 +529,7 @@ Subclasses may override to include learned parameters.
 
 > **transform**(`X`): `any`[]
 
-Defined in: [ml/pipeline.js:73](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/pipeline.js#L73)
+Defined in: [ml/pipeline.js:95](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L95)
 
 Transform data through all steps
 
@@ -509,7 +539,7 @@ Transform data through all steps
 
 `any`[]
 
-Feature matrix
+Feature matrix, or named rows when columns are configured
 
 #### Returns
 
@@ -525,24 +555,23 @@ Transformed data
 
 ### fromJSON()
 
-> `static` **fromJSON**(`obj?`): `Estimator`
+> `static` **fromJSON**(`json`): `Pipeline`
 
-Defined in: [core/estimators/estimator.js:317](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L317)
+Defined in: [ml/pipeline.js:175](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L175)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+Restore a fitted pipeline from its JSON representation.
 
 #### Parameters
 
-##### obj?
+##### json
 
-`any` = `{}`
+`any`
 
 #### Returns
 
-`Estimator`
+`Pipeline`
 
-#### Inherited from
+#### Overrides
 
 `Estimator.fromJSON`
 
@@ -552,7 +581,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
 
 Load model from JSON string
 

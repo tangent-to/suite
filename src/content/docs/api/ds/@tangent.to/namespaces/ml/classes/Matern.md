@@ -2,7 +2,7 @@
 title: "Matern"
 ---
 
-Defined in: [ml/kernels/matern.js:13](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L13)
+Defined in: [ml/kernels/matern.js:13](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L13)
 
 Abstract base class for GP kernels
 
@@ -16,7 +16,7 @@ Abstract base class for GP kernels
 
 > **new Matern**(`lengthScaleOrOpts?`, `nu?`, `variance?`): `Matern`
 
-Defined in: [ml/kernels/matern.js:31](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L31)
+Defined in: [ml/kernels/matern.js:31](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L31)
 
 #### Parameters
 
@@ -49,7 +49,7 @@ a length scale, one
 
 > **blocks**: `any`
 
-Defined in: [ml/kernels/matern.js:55](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L55)
+Defined in: [ml/kernels/matern.js:55](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L55)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: [ml/kernels/matern.js:55](https://github.com/tangent-to/ds/blob/07fc
 
 > **lengthScale**: `any`
 
-Defined in: [ml/kernels/matern.js:47](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L47)
+Defined in: [ml/kernels/matern.js:47](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L47)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: [ml/kernels/matern.js:47](https://github.com/tangent-to/ds/blob/07fc
 
 > **lengthScaleBounds**: `any`
 
-Defined in: [ml/kernels/matern.js:57](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L57)
+Defined in: [ml/kernels/matern.js:57](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L57)
 
 ***
 
@@ -73,7 +73,7 @@ Defined in: [ml/kernels/matern.js:57](https://github.com/tangent-to/ds/blob/07fc
 
 > **nu**: `any`
 
-Defined in: [ml/kernels/matern.js:48](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L48)
+Defined in: [ml/kernels/matern.js:48](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L48)
 
 ***
 
@@ -81,7 +81,7 @@ Defined in: [ml/kernels/matern.js:48](https://github.com/tangent-to/ds/blob/07fc
 
 > **variance**: `any`
 
-Defined in: [ml/kernels/matern.js:49](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L49)
+Defined in: [ml/kernels/matern.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L49)
 
 ***
 
@@ -89,7 +89,7 @@ Defined in: [ml/kernels/matern.js:49](https://github.com/tangent-to/ds/blob/07fc
 
 > **varianceBounds**: `any`
 
-Defined in: [ml/kernels/matern.js:58](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L58)
+Defined in: [ml/kernels/matern.js:58](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L58)
 
 ## Methods
 
@@ -97,7 +97,7 @@ Defined in: [ml/kernels/matern.js:58](https://github.com/tangent-to/ds/blob/07fc
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
 
 Compute covariance matrix between sets of points
 
@@ -131,7 +131,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
 
 Clone the kernel with the same parameters
 
@@ -151,7 +151,7 @@ New kernel instance
 
 > **compute**(`x1`, `x2`): `any`
 
-Defined in: [ml/kernels/matern.js:73](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L73)
+Defined in: [ml/kernels/matern.js:73](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L73)
 
 Compute covariance between two points
 
@@ -185,7 +185,7 @@ Covariance value
 
 > **getParams**(): `object`
 
-Defined in: [ml/kernels/matern.js:112](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L112)
+Defined in: [ml/kernels/matern.js:112](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L112)
 
 Get kernel hyperparameters
 
@@ -217,7 +217,7 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/matern.js:120](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/ml/kernels/matern.js#L120)
+Defined in: [ml/kernels/matern.js:120](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/matern.js#L120)
 
 Set kernel hyperparameters
 

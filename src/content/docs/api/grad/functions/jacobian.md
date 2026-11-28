@@ -4,7 +4,7 @@ title: "jacobian"
 
 > **jacobian**(`f`): (`x`) => `number`[][]
 
-Defined in: [api.js:327](https://github.com/tangent-to/grad/blob/8b4e481ae5f070374365cc7d58eb647f6c413bca/src/api.js#L327)
+Defined in: [api.js:331](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/api.js#L331)
 
 Jacobian of a VECTOR-valued function: `J[i][j] = ∂f(x)ᵢ / ∂xⱼ`.
 

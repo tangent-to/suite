@@ -4,7 +4,7 @@ title: "plotClusterStability"
 
 > **plotClusterStability**(`model`, `options?`): `any`
 
-Defined in: [plot/plotHDBSCAN.js:242](https://github.com/tangent-to/ds/blob/07fcd23a272e3f9af1f705b8ebe7010092ae1c5c/src/plot/plotHDBSCAN.js#L242)
+Defined in: [plot/plotHDBSCAN.js:242](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotHDBSCAN.js#L242)
 
 Visualize cluster stability and persistence
 
