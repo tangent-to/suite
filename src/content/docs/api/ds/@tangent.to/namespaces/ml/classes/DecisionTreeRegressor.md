@@ -2,7 +2,12 @@
 title: "DecisionTreeRegressor"
 ---
 
-Defined in: [ml/estimators/DecisionTree.js:632](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L632)
+Defined in: [ml/estimators/DecisionTree.js:674](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L674)
+
+CART regression tree (binary splits on numeric features, leaf means).
+
+Fit on arrays, `fit(X, y)`, or on a table, `fit({ X: ['x1', 'x2'], y: 'y', data })`.
+`score(yTrue, yPred)` or `score({ X, y, data })` gives R².
 
 ## Extends
 
@@ -14,11 +19,53 @@ Defined in: [ml/estimators/DecisionTree.js:632](https://github.com/tangent-to/ds
 
 > **new DecisionTreeRegressor**(`opts?`): `DecisionTreeRegressor`
 
-Defined in: [ml/estimators/DecisionTree.js:633](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L633)
+Defined in: [ml/estimators/DecisionTree.js:686](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L686)
 
 #### Parameters
 
 ##### opts?
+
+###### criterion?
+
+`Function` \| `"mse"` \| `"mae"` \| `"variance"`
+
+###### maxDepth?
+
+`number`
+
+###### maxFeatures?
+
+`number`
+
+Features drawn at random per split (null: all)
+
+###### maxLeafNodes?
+
+`number`
+
+###### minGain?
+
+`number`
+
+Smallest impurity decrease for a split
+
+###### minSamplesLeaf?
+
+`number`
+
+Smallest leaf
+
+###### minSamplesSplit?
+
+`number`
+
+Smallest node that is split
+
+###### random?
+
+() => `number`
+
+Generator for `maxFeatures`
 
 #### Returns
 
@@ -34,7 +81,7 @@ Defined in: [ml/estimators/DecisionTree.js:633](https://github.com/tangent-to/ds
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -46,7 +93,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -58,7 +105,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -70,7 +117,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -82,7 +129,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **tree**: `DecisionTreeBase`
 
-Defined in: [ml/estimators/DecisionTree.js:635](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L635)
+Defined in: [ml/estimators/DecisionTree.js:688](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L688)
 
 ## Accessors
 
@@ -92,9 +139,9 @@ Defined in: [ml/estimators/DecisionTree.js:635](https://github.com/tangent-to/ds
 
 > **get** **featureImportances**(): `number`[]
 
-Defined in: [ml/estimators/DecisionTree.js:660](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L660)
+Defined in: [ml/estimators/DecisionTree.js:713](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L713)
 
-Get feature importances
+Impurity-decrease importance of each feature, summing to 1.
 
 ##### Returns
 
@@ -106,7 +153,7 @@ Get feature importances
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -140,7 +187,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_r2**(`yTrue`, `yPred`): `number`
 
-Defined in: [core/estimators/estimator.js:489](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L489)
+Defined in: [core/estimators/estimator.js:535](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L535)
 
 #### Parameters
 
@@ -166,7 +213,7 @@ Defined in: [core/estimators/estimator.js:489](https://github.com/tangent-to/ds/
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -186,9 +233,9 @@ HTML representation
 
 > **apply**(`X`): `number`[]
 
-Defined in: [ml/estimators/DecisionTree.js:665](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L665)
+Defined in: [ml/estimators/DecisionTree.js:718](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L718)
 
-Apply tree to X, return leaf indices
+Leaf index of each row.
 
 #### Parameters
 
@@ -206,7 +253,7 @@ Apply tree to X, return leaf indices
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -224,9 +271,9 @@ Clear all warnings
 
 > **decisionPath**(`X`): `any`[][]
 
-Defined in: [ml/estimators/DecisionTree.js:670](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L670)
+Defined in: [ml/estimators/DecisionTree.js:723](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L723)
 
-Return decision path
+Nodes each row passes through.
 
 #### Parameters
 
@@ -244,7 +291,7 @@ Return decision path
 
 > **exportText**(`featureNames?`): `string`
 
-Defined in: [ml/estimators/DecisionTree.js:690](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L690)
+Defined in: [ml/estimators/DecisionTree.js:743](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L743)
 
 Export tree as ASCII text
 
@@ -264,7 +311,7 @@ Export tree as ASCII text
 
 > **exportTree**(`featureNames?`): `string`
 
-Defined in: [ml/estimators/DecisionTree.js:685](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L685)
+Defined in: [ml/estimators/DecisionTree.js:738](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L738)
 
 Export tree to DOT format
 
@@ -284,7 +331,7 @@ Export tree to DOT format
 
 > **fit**(`X`, `y?`): `DecisionTreeRegressor`
 
-Defined in: [ml/estimators/DecisionTree.js:644](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L644)
+Defined in: [ml/estimators/DecisionTree.js:697](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L697)
 
 Fit the regressor on training data.
 
@@ -318,7 +365,7 @@ The fitted estimator (for chaining).
 
 > **getDepth**(): `number`
 
-Defined in: [ml/estimators/DecisionTree.js:675](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L675)
+Defined in: [ml/estimators/DecisionTree.js:728](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L728)
 
 Get maximum depth of tree
 
@@ -332,7 +379,7 @@ Get maximum depth of tree
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -352,7 +399,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getNLeaves**(): `number`
 
-Defined in: [ml/estimators/DecisionTree.js:680](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L680)
+Defined in: [ml/estimators/DecisionTree.js:733](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L733)
 
 Get number of leaves
 
@@ -366,7 +413,7 @@ Get number of leaves
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -384,7 +431,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -404,7 +451,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -424,7 +471,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -452,7 +499,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -470,7 +517,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -488,7 +535,7 @@ Check if model is fitted
 
 > **predict**(`X`): `number`[]
 
-Defined in: [ml/estimators/DecisionTree.js:655](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DecisionTree.js#L655)
+Defined in: [ml/estimators/DecisionTree.js:708](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DecisionTree.js#L708)
 
 Predict continuous target values for each sample.
 
@@ -516,7 +563,7 @@ Predicted values (mean leaf value for each sample).
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -536,7 +583,7 @@ JSON representation of the model
 
 > **score**(`yTrueOrOpts`, `yPred`, `_opts?`, ...`args?`): `number`
 
-Defined in: [core/estimators/estimator.js:461](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L461)
+Defined in: [core/estimators/estimator.js:507](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L507)
 
 Default R^2 scoring implementation:
   1 - SS_res / SS_tot
@@ -575,7 +622,7 @@ Accepts either:
 
 > **setParams**(`params?`): `DecisionTreeRegressor`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -597,32 +644,21 @@ Set parameters (mutates instance).
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [core/estimators/estimator.js:302](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L302)
+Defined in: [core/estimators/estimator.js:320](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L320)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+The estimator, fitted or not, as a plain object for `JSON.stringify`;
+the class's `fromJSON` restores it, predicting as before. Every field is
+saved (nested estimators, trees and encoders included), as are numbers
+JSON cannot hold (NaN, ±Infinity). A parameter that is a function (a
+custom metric or criterion) cannot be saved and throws; `random`, used
+only when fitting, is left out. Subclasses with their own format override
+this and `fromJSON`.
 
 #### Returns
 
-`object`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### params
-
-> **params**: `any`
-
-##### state
-
-> **state**: `object`
-
-##### warnings
-
-> **warnings**: `any`[]
+`any`
 
 #### Inherited from
 
@@ -634,7 +670,7 @@ Subclasses may override to include learned parameters.
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -648,14 +684,40 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Regressor._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:317](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L317)
+Defined in: [core/estimators/estimator.js:347](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L347)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -677,7 +739,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

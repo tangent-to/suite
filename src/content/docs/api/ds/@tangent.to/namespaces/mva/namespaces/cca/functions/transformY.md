@@ -4,7 +4,7 @@ title: "transformY"
 
 > **transformY**(`model`, `Y`, `options?`): `any`[]
 
-Defined in: [mva/cca.js:235](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/cca.js#L235)
+Defined in: [mva/cca.js:235](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/cca.js#L235)
 
 Project new Y data onto the fitted Y canonical variates
 

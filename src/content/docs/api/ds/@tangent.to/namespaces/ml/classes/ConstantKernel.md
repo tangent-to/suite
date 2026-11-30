@@ -2,9 +2,11 @@
 title: "ConstantKernel"
 ---
 
-Defined in: [ml/kernels/constant.js:11](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/constant.js#L11)
+Defined in: [ml/kernels/constant.js:8](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/constant.js#L8)
 
-Abstract base class for GP kernels
+Constant kernel: the same covariance `value` for every pair of inputs, a
+constant offset when added with `SumKernel` (there is no product kernel;
+other kernels scale with their `variance`).
 
 ## Extends
 
@@ -16,15 +18,15 @@ Abstract base class for GP kernels
 
 > **new ConstantKernel**(`valueOrOpts?`): `ConstantKernel`
 
-Defined in: [ml/kernels/constant.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/constant.js#L15)
+Defined in: [ml/kernels/constant.js:12](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/constant.js#L12)
 
 #### Parameters
 
 ##### valueOrOpts?
 
-`any` = `1.0`
+`number` \| \{ `amplitude?`: `number`; `value?`: `number`; \}
 
-Constant value or options object
+The constant (`amplitude` is an alias)
 
 #### Returns
 
@@ -38,9 +40,9 @@ Constant value or options object
 
 ### value
 
-> **value**: `any`
+> **value**: `number`
 
-Defined in: [ml/kernels/constant.js:19](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/constant.js#L19)
+Defined in: [ml/kernels/constant.js:16](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/constant.js#L16)
 
 ## Methods
 
@@ -48,7 +50,7 @@ Defined in: [ml/kernels/constant.js:19](https://github.com/tangent-to/ds/blob/6f
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L31)
 
 Compute covariance matrix between sets of points
 
@@ -82,7 +84,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -100,17 +102,13 @@ New kernel instance
 
 ### compute()
 
-> **compute**(): `any`
+> **compute**(): `number`
 
-Defined in: [ml/kernels/constant.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/constant.js#L25)
-
-Compute covariance between two points
+Defined in: [ml/kernels/constant.js:23](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/constant.js#L23)
 
 #### Returns
 
-`any`
-
-Covariance value
+`number`
 
 #### Overrides
 
@@ -120,21 +118,13 @@ Covariance value
 
 ### getParams()
 
-> **getParams**(): `object`
+> **getParams**(): `any`
 
-Defined in: [ml/kernels/constant.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/constant.js#L29)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/constant.js:28](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/constant.js#L28)
 
 #### Returns
 
-`object`
-
-Hyperparameters
-
-##### value
-
-> **value**: `any`
+`any`
 
 #### Overrides
 
@@ -146,23 +136,19 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/constant.js:33](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/constant.js#L33)
-
-Set kernel hyperparameters
+Defined in: [ml/kernels/constant.js:33](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/constant.js#L33)
 
 #### Parameters
 
 ##### params
 
-New parameters
+###### amplitude?
 
-###### amplitude
+`number`
 
-`any`
+###### value?
 
-###### value
-
-`any`
+`number`
 
 #### Returns
 

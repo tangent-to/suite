@@ -4,7 +4,7 @@ title: "leveneTest"
 
 > **leveneTest**(`groups`, `options?`): `any`
 
-Defined in: [stats/tests.js:593](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L593)
+Defined in: [stats/tests.js:598](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/tests.js#L598)
 
 Levene's test for equality of variances
 Tests homogeneity of variance assumption (homoscedasticity)

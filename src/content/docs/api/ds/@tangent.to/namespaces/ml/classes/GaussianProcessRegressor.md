@@ -2,7 +2,24 @@
 title: "GaussianProcessRegressor"
 ---
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:246](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L246)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:280](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L280)
+
+Gaussian process regression, scikit-learn style: posterior mean, standard
+deviation, covariance and samples, with the kernel's hyperparameters
+optionally fitted by maximum marginal likelihood.
+
+Kernels: `RBF`, `Matern`, `RationalQuadratic`, `Periodic`, `DotProduct`,
+`ConstantKernel`, `WhiteKernel` (noise to estimate), summed with
+`SumKernel`. `alpha` is known noise, never tuned.
+
+## Example
+
+```ts
+const gp = new ml.GaussianProcessRegressor({ kernel: 'rbf', optimize: true });
+gp.fit([[0], [1], [2], [3]], [0, 0.8, 0.9, 0.1]);
+gp.predict([[1.5]], { returnStd: true }); // { mean: [1.007], std: [0.033] }
+gp.kernel.getParams();                    // { lengthScale: 1.195, variance: 0.394 }
+```
 
 ## Extends
 
@@ -14,62 +31,74 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:246](https://github.com/t
 
 > **new GaussianProcessRegressor**(`opts?`): `GaussianProcessRegressor`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:264](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L264)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L297)
 
 #### Parameters
 
 ##### opts?
 
-Options
-
-###### alpha
+###### alpha?
 
 `number` \| `number`[]
 
-KNOWN observation noise added to
-  the diagonal of K (default: 1e-10). A scalar applies the same noise to
-  every point (homoscedastic); an array of length n gives a per-observation
-  noise variance (heteroscedastic). Never tuned by `optimize` — to LEARN a
-  noise level, add a `WhiteKernel` to the kernel instead. Same split as
-  scikit-learn. Can also be supplied per-fit via `fit(X, y, { alpha })`.
+Known noise variance on the diagonal of K, a scalar or one
+  per observation (alias `noiseLevel`); a scalar is also `'rational_quadratic'`'s alpha
 
-###### kernel
+###### kernel?
 
-`string` \| [`Kernel`](Kernel.md)
+[`Kernel`](Kernel.md) \| `"rbf"` \| `"matern"` \| `"periodic"` \| `"rational_quadratic"` \| `"constant"`
 
-Kernel instance or type ('rbf', 'periodic', 'rational_quadratic')
+A kernel, or a
+  name built with the options below
 
-###### lengthScale
+###### lengthScale?
 
 `number`
 
-Length scale for kernel (default: 1.0)
+Named kernel: length scale
 
-###### noiseLevel
-
-`number` \| `number`[]
-
-Alias for alpha
-
-###### normalizeY
+###### normalizeY?
 
 `boolean`
 
-Standardize the target (center + scale to
-  unit variance) before fitting; predictions, std, covariance and posterior
-  samples are back-transformed. Alias: `normalize_y` (default: false)
+Standardize y for the fit; outputs on y's scale (alias `normalize_y`)
 
-###### period
+###### nRestarts?
 
 `number`
 
-Period for periodic kernel
+Random restarts of the optimizer (alias `nRestartsOptimizer`)
 
-###### variance
+###### nu?
 
 `number`
 
-Signal variance (default: 1.0)
+`'matern'`: 0.5, 1.5, 2.5 or Infinity
+
+###### optimize?
+
+`boolean`
+
+Fit the kernel's hyperparameters (also `optimizer` set to anything
+  but false/null)
+
+###### period?
+
+`number`
+
+`'periodic'`: period
+
+###### randomState?
+
+`number`
+
+Seed of the restarts (alias `seed`)
+
+###### variance?
+
+`number`
+
+Named kernel: signal variance (alias `amplitude`)
 
 #### Returns
 
@@ -85,7 +114,7 @@ Signal variance (default: 1.0)
 
 > **\_alphaDiag**: `number`[]
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:336](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L336)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:369](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L369)
 
 ***
 
@@ -93,7 +122,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:336](https://github.com/t
 
 > **\_alphaVector**: `number`[] \| `number`[][]
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:333](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L333)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:366](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L366)
 
 ***
 
@@ -101,7 +130,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:333](https://github.com/t
 
 > **\_L**: [`Matrix`](../../core/namespaces/linalg/classes/Matrix.md)
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:332](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L332)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:365](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L365)
 
 ***
 
@@ -109,7 +138,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:332](https://github.com/t
 
 > **\_predictAD**: `object`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:440](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L440)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:465](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L465)
 
 #### meanFn
 
@@ -125,7 +154,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:440](https://github.com/t
 
 > **\_seed**: `any`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:327](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L327)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:360](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L360)
 
 ***
 
@@ -133,7 +162,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:327](https://github.com/t
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -145,7 +174,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -157,7 +186,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **\_XTrain**: [`Matrix`](../../core/namespaces/linalg/classes/Matrix.md)
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:330](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L330)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:363](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L363)
 
 ***
 
@@ -165,7 +194,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:330](https://github.com/t
 
 > **\_yMean**: `number`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:315](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L315)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:348](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L348)
 
 ***
 
@@ -173,7 +202,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:315](https://github.com/t
 
 > **\_yStd**: `number`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:316](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L316)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:349](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L349)
 
 ***
 
@@ -181,15 +210,15 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:316](https://github.com/t
 
 > **\_yTrain**: `any`[] \| `number`[]
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:331](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L331)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:364](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L364)
 
 ***
 
 ### alpha
 
-> **alpha**: `number` \| `number`[]
+> **alpha**: `any`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:307](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L307)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:340](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L340)
 
 ***
 
@@ -197,7 +226,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:307](https://github.com/t
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -207,9 +236,9 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 ### kernel
 
-> **kernel**: [`RBF`](RBF.md) \| [`Kernel`](Kernel.md) \| [`Periodic`](Periodic.md) \| [`RationalQuadratic`](RationalQuadratic.md) \| [`Matern`](Matern.md) \| [`ConstantKernel`](ConstantKernel.md)
+> **kernel**: [`Kernel`](Kernel.md) \| [`RBF`](RBF.md) \| [`Periodic`](Periodic.md) \| [`RationalQuadratic`](RationalQuadratic.md) \| [`Matern`](Matern.md)
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:269](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L269)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:302](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L302)
 
 ***
 
@@ -217,7 +246,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:269](https://github.com/t
 
 > **logMarginalLikelihood\_**: `number`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:337](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L337)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:370](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L370)
 
 ***
 
@@ -225,7 +254,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:337](https://github.com/t
 
 > **normalizeY**: `any`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:314](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L314)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:347](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L347)
 
 ***
 
@@ -233,7 +262,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:314](https://github.com/t
 
 > **nRestarts**: `any`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:326](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L326)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:359](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L359)
 
 ***
 
@@ -241,7 +270,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:326](https://github.com/t
 
 > **optimize**: `boolean`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:323](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L323)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:356](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L356)
 
 ***
 
@@ -249,7 +278,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:323](https://github.com/t
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -261,7 +290,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **\_computePosteriorCovariance**(`XTest`, `KStar`): `object`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:974](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L974)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:986](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L986)
 
 #### Parameters
 
@@ -291,7 +320,7 @@ Defined in: [ml/estimators/GaussianProcessRegressor.js:974](https://github.com/t
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -325,7 +354,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_r2**(`yTrue`, `yPred`): `number`
 
-Defined in: [core/estimators/estimator.js:489](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L489)
+Defined in: [core/estimators/estimator.js:535](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L535)
 
 #### Parameters
 
@@ -351,7 +380,7 @@ Defined in: [core/estimators/estimator.js:489](https://github.com/tangent-to/ds/
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -371,7 +400,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -389,9 +418,9 @@ Clear all warnings
 
 > **fit**(`X`, `y?`, `opts?`): `GaussianProcessRegressor`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:356](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L356)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:381](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L381)
 
-Fit the GP to training data
+Fit to `X` (n × d) and `y`, or to a table `{ X: columns, y: column, data }`.
 
 #### Parameters
 
@@ -399,37 +428,21 @@ Fit the GP to training data
 
 `any`
 
-Training inputs (n samples × d
-  features), or a declarative spec `{ X, columns, y, data, omit_missing, alpha }`
-
 ##### y?
 
 `number`[] = `null`
 
-Training targets (n)
-
 ##### opts?
-
-Options
 
 ###### alpha?
 
 `number` \| `number`[]
 
-Known observation noise,
-  overriding the constructor's. A scalar is added uniformly to the diagonal
-  of K; an array of length n gives each observation its own noise variance
-  (heteroscedastic regression), matching sklearn's array-valued `alpha`.
-  Use it for measurements of unequal reliability — a poll's sampling
-  variance, a sensor's per-reading error — instead of pretending they all
-  carry the same noise. It is never tuned by `optimize`; for a noise level
-  to be *learned*, put a `WhiteKernel` in the kernel instead.
+Known noise variance, replacing the constructor's
 
 #### Returns
 
 `GaussianProcessRegressor`
-
-The fitted estimator (for chaining)
 
 #### Overrides
 
@@ -441,7 +454,7 @@ The fitted estimator (for chaining)
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -461,7 +474,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -479,7 +492,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -499,7 +512,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -519,7 +532,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -547,7 +560,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -565,7 +578,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -583,11 +596,10 @@ Check if model is fitted
 
 > **logMarginalLikelihood**(): `number`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:457](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L457)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:481](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L481)
 
-Log marginal likelihood of the training data under the current
-hyperparameters: log p(y|X) = -½ yᵀK⁻¹y - ½ log|K| - n/2 log(2π).
-Requires the model to have seen training data (via fit).
+Log marginal likelihood of the training data at the current
+hyperparameters (after `fit`), `log p(y | X)`.
 
 #### Returns
 
@@ -599,9 +611,9 @@ Requires the model to have seen training data (via fit).
 
 > **predict**(`X`, `opts?`): `number`[] \| \{ `covariance?`: `number`[][]; `mean`: `number`[]; `std?`: `number`[]; \}
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:787](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L787)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:811](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L811)
 
-Predict at test points
+Posterior mean at `X` (m × d), with standard deviations or covariance on request.
 
 #### Parameters
 
@@ -609,29 +621,23 @@ Predict at test points
 
 `number`[][]
 
-Test inputs (m samples × d features)
-
 ##### opts?
-
-Options
 
 ###### returnCov?
 
 `boolean`
 
-Return the full posterior covariance
+The m × m posterior covariance
 
 ###### returnStd?
 
 `boolean`
 
-Return per-point standard deviations
-
 #### Returns
 
 `number`[] \| \{ `covariance?`: `number`[][]; `mean`: `number`[]; `std?`: `number`[]; \}
 
-Predicted means, or an object with mean and std/covariance when requested
+The means, or `{ mean, std, covariance }` when either option is set
 
 #### Overrides
 
@@ -643,23 +649,11 @@ Predicted means, or an object with mean and std/covariance when requested
 
 > **predictGradient**(`x`): `object`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:849](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L849)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:861](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L861)
 
-The predictive mean and standard deviation at ONE input, with their
-gradients with respect to that input.
-
-What a gradient-based search over the input space needs, where `predict`
-gives the value only. Maximizing a lower confidence bound over an ionome,
-say, is a smooth problem in a dozen dimensions; a quasi-Newton method
-with this gradient converges in tens of evaluations where a
-derivative-free simplex needs thousands and grows unreliable past ten
-dimensions.
-
-The mean is k(x, X)·α and the variance k(x, x) − ‖L⁻¹k(x, X)‖²; both are
-written in @tangent.to/grad ops with x as the variable and everything the
-fit produced as constants, compiled once per fit and replayed per call.
-Stationary kernels only (RBF, Matérn, White, Constant and sums), so that
-k(x, x) is a constant. `normalizeY` is undone as in `predict`.
+Predictive mean and standard deviation at one input, with their gradients
+with respect to that input (for gradient-based search over inputs).
+Stationary kernels only: RBF, Matern, WhiteKernel, ConstantKernel and sums.
 
 #### Parameters
 
@@ -693,73 +687,63 @@ one input, length d
 
 ### sample()
 
-> **sample**(`X`, `nSamples?`, `seed?`): `any`[][]
+> **sample**(`X`, `nSamples?`, `seed?`): `number`[][]
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:886](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L886)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:898](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L898)
 
-Sample from the posterior distribution
+Draws from the posterior at `X`.
 
 #### Parameters
 
 ##### X
 
-`any`[]
-
-Test inputs
+`number`[][]
 
 ##### nSamples?
 
 `number` = `1`
 
-Number of samples
-
 ##### seed?
 
 `number` = `null`
 
-Random seed for reproducibility
+Seed; `Math.random` without one
 
 #### Returns
 
-`any`[][]
+`number`[][]
 
-Array of samples
+`nSamples` arrays, one value per row of `X`
 
 ***
 
 ### samplePrior()
 
-> **samplePrior**(`X`, `nSamples?`, `seed?`): `any`[][]
+> **samplePrior**(`X`, `nSamples?`, `seed?`): `number`[][]
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:923](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L923)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:935](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L935)
 
-Sample from the prior (unfitted GP)
+Draws from the prior (the kernel alone, no fit needed) at `X`.
 
 #### Parameters
 
 ##### X
 
-`any`[]
-
-Input points
+`number`[][]
 
 ##### nSamples?
 
 `number` = `1`
 
-Number of samples
-
 ##### seed?
 
 `number` = `null`
 
-Random seed for reproducibility
-
 #### Returns
 
-`any`[][]
+`number`[][]
 
-Array of samples
+`nSamples` arrays, one value per row of `X`
 
 ***
 
@@ -767,7 +751,7 @@ Array of samples
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -787,7 +771,7 @@ JSON representation of the model
 
 > **score**(`yTrueOrOpts`, `yPred`, `_opts?`, ...`args?`): `number`
 
-Defined in: [core/estimators/estimator.js:461](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L461)
+Defined in: [core/estimators/estimator.js:507](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L507)
 
 Default R^2 scoring implementation:
   1 - SS_res / SS_tot
@@ -826,7 +810,7 @@ Accepts either:
 
 > **setParams**(`params?`): `GaussianProcessRegressor`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -848,68 +832,15 @@ Set parameters (mutates instance).
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:1037](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L1037)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:1050](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L1050)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+Serialize the kernel, settings and fitted state.
 
 #### Returns
 
-`object`
-
-##### alpha
-
-> **alpha**: `number` \| `number`[]
-
-##### alphaVector
-
-> **alphaVector**: `number`[] \| `number`[][]
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### kernel
-
-> **kernel**: `object`
-
-###### kernel.params
-
-> **params**: `any`
-
-###### kernel.type
-
-> **type**: `string`
-
-##### L
-
-> **L**: `any`
-
-##### normalizeY
-
-> **normalizeY**: `any`
-
-##### type
-
-> **type**: `string` = `'GaussianProcessRegressor'`
-
-##### XTrain
-
-> **XTrain**: `any`
-
-##### yMean
-
-> **yMean**: `number`
-
-##### yStd
-
-> **yStd**: `number`
-
-##### yTrain
-
-> **yTrain**: `any`[] \| `number`[]
+`any`
 
 #### Overrides
 
@@ -921,7 +852,7 @@ Subclasses may override to include learned parameters.
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -935,14 +866,39 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Regressor._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`json`): `GaussianProcessRegressor`
 
-Defined in: [ml/estimators/GaussianProcessRegressor.js:1058](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/GaussianProcessRegressor.js#L1058)
+Defined in: [ml/estimators/GaussianProcessRegressor.js:1081](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/GaussianProcessRegressor.js#L1081)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+Rebuild a regressor from `toJSON()` output, with any of ds's kernels
+(sums included); a custom `Kernel` subclass cannot be rebuilt.
 
 #### Parameters
 
@@ -964,7 +920,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

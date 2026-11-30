@@ -2,11 +2,11 @@
 title: "plotHDBSCANDashboard"
 ---
 
-> **plotHDBSCANDashboard**(`model`, `data`, `options?`): `any`
+> **plotHDBSCANDashboard**(`model`, `data?`, `options?`): `any`
 
-Defined in: [plot/plotHDBSCAN.js:301](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotHDBSCAN.js#L301)
+Defined in: [plot/plotHDBSCAN.js:335](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotHDBSCAN.js#L335)
 
-Create a comprehensive HDBSCAN visualization dashboard
+Membership, condensed tree and stability plots of one model together.
 
 ## Parameters
 
@@ -14,22 +14,22 @@ Create a comprehensive HDBSCAN visualization dashboard
 
 `any`
 
-HDBSCAN model
+Fitted HDBSCAN model.
 
-### data
+### data?
 
-`number`[][]
+`any`[] \| `number`[][]
 
-Original data
+Data the model was fitted on.
 
 ### options?
 
 `any` = `{}`
 
-Visualization options
+Options passed to each plot.
 
 ## Returns
 
 `any`
 
-Dashboard configuration with multiple plots
+`{ type: 'hdbscanDashboard', plots: { membership, condensedTree, stability } }`.

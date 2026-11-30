@@ -4,15 +4,17 @@ title: "gamma"
 
 > `const` **gamma**: `object`
 
-Defined in: [stats/distribution.js:117](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/distribution.js#L117)
+Defined in: [stats/distribution.js:135](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/distribution.js#L135)
+
+Gamma distribution's `pdf`, `cdf` and `quantile`, with parameters `{ shape = 1, scale = 1 }` or
+`{ shape, rate }` (R's convention); computed by
+`@tangent.to/proba`.
 
 ## Type Declaration
 
-### cdf()
+### cdf
 
-> **cdf**(`x`, `params?`): `number`
-
-Cumulative distribution function
+> **cdf**: (`x`, `params?`) => `number`
 
 #### Parameters
 
@@ -20,25 +22,27 @@ Cumulative distribution function
 
 `number`
 
-Value
-
 ##### params?
 
-`any` = `{}`
+###### rate?
 
-{shape, scale} or {shape, rate}
+`number`
+
+###### scale?
+
+`number`
+
+###### shape?
+
+`number`
 
 #### Returns
 
 `number`
 
-Cumulative probability
+### pdf
 
-### pdf()
-
-> **pdf**(`x`, `params?`): `number`
-
-Probability density function
+> **pdf**: (`x`, `params?`) => `number`
 
 #### Parameters
 
@@ -46,25 +50,27 @@ Probability density function
 
 `number`
 
-Value (x > 0)
-
 ##### params?
 
-`any` = `{}`
+###### rate?
 
-{shape, scale} or {shape, rate}
+`number`
+
+###### scale?
+
+`number`
+
+###### shape?
+
+`number`
 
 #### Returns
 
 `number`
 
-Probability density
+### quantile
 
-### quantile()
-
-> **quantile**(`p`, `params?`): `number`
-
-Quantile function (inverse CDF)
+> **quantile**: (`p`, `params?`) => `number`
 
 #### Parameters
 
@@ -72,16 +78,20 @@ Quantile function (inverse CDF)
 
 `number`
 
-Probability
-
 ##### params?
 
-`any` = `{}`
+###### rate?
 
-{shape, scale} or {shape, rate}
+`number`
+
+###### scale?
+
+`number`
+
+###### shape?
+
+`number`
 
 #### Returns
 
 `number`
-
-Quantile

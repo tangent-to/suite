@@ -4,9 +4,10 @@ title: "plotLearningCurve"
 
 > **plotLearningCurve**(`lcResult`, `options?`): `any`
 
-Defined in: [plot/utils.js:369](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/utils.js#L369)
+Defined in: [plot/utils.js:365](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/utils.js#L365)
 
-Generate learning curve plot configuration
+Learning curve: train and test scores against training size, as a plot
+specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -14,16 +15,22 @@ Generate learning curve plot configuration
 
 `any`
 
-Result from learningCurve()
+`ml.interpret.learningCurve()`'s result
 
 ### options?
 
-`any` = `{}`
+Defaults 640, 400
 
-{width, height}
+#### height?
+
+`number` = `400`
+
+#### width?
+
+`number` = `640`
 
 ## Returns
 
 `any`
 
-Plot configuration
+Plot specification with a `show(Plot)` method

@@ -2,9 +2,23 @@
 title: "GridSearchCV"
 ---
 
-Defined in: [ml/pipeline.js:197](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L197)
+Defined in: [ml/pipeline.js:227](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L227)
 
-Simple GridSearchCV for hyperparameter tuning
+Grid search as an estimator: cross-validates `estimatorFn(params)` for each
+combination of `paramGrid` on the same unshuffled k folds, then refits the
+best (highest mean score) on all the data. A table's label column is
+decoded, so the candidates fit and are scored on the labels and `predict`
+returns labels. After `fit`: `bestParams`,
+`bestScore`, `bestEstimator`, `cvResults` (`[{ params, meanScore, scores }]`),
+`getResults()` (sorted), `predict()`. See also `ml.tuning.GridSearchCV`.
+
+## Example
+
+```ts
+const search = new ml.GridSearchCV((p) => new ml.KNNRegressor(p), { k: [1, 3, 5] }, ml.metrics.r2, 5);
+search.fit(X, y);
+search.bestParams;   // e.g. { k: 3 }
+```
 
 ## Extends
 
@@ -14,37 +28,42 @@ Simple GridSearchCV for hyperparameter tuning
 
 ### Constructor
 
-> **new GridSearchCV**(`estimatorFn`, `paramGrid`, `scoreFn`, `cv?`): `GridSearchCV`
+> **new GridSearchCV**(`estimatorFn`, `paramGrid`, `scoreFn`, `cv?`, `options?`): `GridSearchCV`
 
-Defined in: [ml/pipeline.js:205](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L205)
-
-Create grid search
+Defined in: [ml/pipeline.js:237](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L237)
 
 #### Parameters
 
 ##### estimatorFn
 
-`Function`
+(`params`) => `any`
 
-Function that creates estimator: (params) => estimator
+Builds an unfitted estimator from one combination
 
 ##### paramGrid
 
-`any`
-
-Grid of parameters: {param1: [val1, val2], ...}
+`{ name: [values] }`
 
 ##### scoreFn
 
-`Function`
+(`yTrue`, `yPred`) => `number`
 
-Scoring function: (yTrue, yPred) => score
+Higher is better (e.g. `ml.metrics.r2`)
 
 ##### cv?
 
-`number` = `5`
+`number` \| `object`[]
 
-Number of cross-validation folds
+Number of folds, or the folds
+
+##### options?
+
+###### workers?
+
+`number` \| `"auto"`
+
+Above 1 or 'auto': `fit` returns a Promise of `this`, and
+  MLPRegressor fold fits (also in a Pipeline) run in workers through `nn.fitMany`, as the sequential fits
 
 #### Returns
 
@@ -56,11 +75,31 @@ Number of cross-validation folds
 
 ## Properties
 
+### \_columns
+
+> **\_columns**: `any`[]
+
+Defined in: [ml/pipeline.js:315](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L315)
+
+***
+
+### \_encodersX
+
+> **\_encodersX**: `object`
+
+Defined in: [ml/pipeline.js:316](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L316)
+
+#### Index Signature
+
+\[`k`: `string`\]: `any`
+
+***
+
 ### \_state
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -72,7 +111,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -84,7 +123,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **bestEstimator**: `any`
 
-Defined in: [ml/pipeline.js:213](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L213)
+Defined in: [ml/pipeline.js:246](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L246)
 
 ***
 
@@ -92,7 +131,7 @@ Defined in: [ml/pipeline.js:213](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **bestParams**: `any`
 
-Defined in: [ml/pipeline.js:211](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L211)
+Defined in: [ml/pipeline.js:244](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L244)
 
 ***
 
@@ -100,15 +139,15 @@ Defined in: [ml/pipeline.js:211](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **bestScore**: `number`
 
-Defined in: [ml/pipeline.js:212](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L212)
+Defined in: [ml/pipeline.js:245](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L245)
 
 ***
 
 ### cv
 
-> **cv**: `number`
+> **cv**: `number` \| `object`[]
 
-Defined in: [ml/pipeline.js:210](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L210)
+Defined in: [ml/pipeline.js:242](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L242)
 
 ***
 
@@ -116,15 +155,25 @@ Defined in: [ml/pipeline.js:210](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **cvResults**: `any`[]
 
-Defined in: [ml/pipeline.js:214](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L214)
+Defined in: [ml/pipeline.js:247](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L247)
 
 ***
 
 ### estimatorFn
 
-> **estimatorFn**: `Function`
+> **estimatorFn**: (`params`) => `any`
 
-Defined in: [ml/pipeline.js:207](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L207)
+Defined in: [ml/pipeline.js:239](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L239)
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`any`
 
 ***
 
@@ -132,7 +181,7 @@ Defined in: [ml/pipeline.js:207](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -142,9 +191,9 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 ### paramGrid
 
-> **paramGrid**: `any`
+> **paramGrid**: `object`
 
-Defined in: [ml/pipeline.js:208](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L208)
+Defined in: [ml/pipeline.js:240](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L240)
 
 ***
 
@@ -152,7 +201,7 @@ Defined in: [ml/pipeline.js:208](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -162,9 +211,31 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 ### scoreFn
 
-> **scoreFn**: `Function`
+> **scoreFn**: (`yTrue`, `yPred`) => `number`
 
-Defined in: [ml/pipeline.js:209](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L209)
+Defined in: [ml/pipeline.js:241](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L241)
+
+#### Parameters
+
+##### yTrue
+
+`any`[]
+
+##### yPred
+
+`any`[]
+
+#### Returns
+
+`number`
+
+***
+
+### workers
+
+> **workers**: `number` \| `"auto"`
+
+Defined in: [ml/pipeline.js:243](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L243)
 
 ## Methods
 
@@ -172,7 +243,7 @@ Defined in: [ml/pipeline.js:209](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -206,7 +277,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -226,7 +297,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -242,31 +313,29 @@ Clear all warnings
 
 ### fit()
 
-> **fit**(`X`, `y`): `GridSearchCV`
+> **fit**(`X`, `y?`): `GridSearchCV` \| `Promise`\<`GridSearchCV`\>
 
-Defined in: [ml/pipeline.js:249](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L249)
+Defined in: [ml/pipeline.js:295](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L295)
 
-Perform grid search with cross-validation
+Run the search.
 
 #### Parameters
 
 ##### X
 
+`any`[][] \| \{ `data`: `any`[]; `X`: `string`[]; `y`: `string`; \}
+
+Feature matrix, or a table
+
+##### y?
+
 `any`[]
-
-Feature matrix
-
-##### y
-
-`any`[]
-
-Target values
 
 #### Returns
 
-`GridSearchCV`
+`GridSearchCV` \| `Promise`\<`GridSearchCV`\>
 
-this
+A Promise with `workers`
 
 #### Overrides
 
@@ -278,7 +347,7 @@ this
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -298,7 +367,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -314,17 +383,15 @@ Get a shallow copy of parameters.
 
 ### getResults()
 
-> **getResults**(): `any`[]
+> **getResults**(): `object`[]
 
-Defined in: [ml/pipeline.js:336](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L336)
+Defined in: [ml/pipeline.js:414](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L414)
 
-Get results sorted by score
+Every combination's `{ params, meanScore, scores }`, best first.
 
 #### Returns
 
-`any`[]
-
-Results
+`object`[]
 
 ***
 
@@ -332,7 +399,7 @@ Results
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -352,7 +419,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -372,7 +439,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -400,7 +467,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -418,7 +485,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -436,23 +503,21 @@ Check if model is fitted
 
 > **predict**(`X`): `any`[]
 
-Defined in: [ml/pipeline.js:327](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/pipeline.js#L327)
+Defined in: [ml/pipeline.js:396](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L396)
 
-Predict using best estimator
+Predict with the refit best estimator: labels, also when `fit` read them
+from a table column. After a table fit, a table `{ data }` is read with
+the fit's columns.
 
 #### Parameters
 
 ##### X
 
-`any`[]
-
-Feature matrix
+`any`
 
 #### Returns
 
 `any`[]
-
-Predictions
 
 #### Overrides
 
@@ -464,7 +529,7 @@ Predictions
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -484,7 +549,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `GridSearchCV`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -506,32 +571,21 @@ Set parameters (mutates instance).
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [core/estimators/estimator.js:302](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L302)
+Defined in: [core/estimators/estimator.js:320](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L320)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+The estimator, fitted or not, as a plain object for `JSON.stringify`;
+the class's `fromJSON` restores it, predicting as before. Every field is
+saved (nested estimators, trees and encoders included), as are numbers
+JSON cannot hold (NaN, ±Infinity). A parameter that is a function (a
+custom metric or criterion) cannot be saved and throws; `random`, used
+only when fitting, is left out. Subclasses with their own format override
+this and `fromJSON`.
 
 #### Returns
 
-`object`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### params
-
-> **params**: `any`
-
-##### state
-
-> **state**: `object`
-
-##### warnings
-
-> **warnings**: `any`[]
+`any`
 
 #### Inherited from
 
@@ -543,7 +597,7 @@ Subclasses may override to include learned parameters.
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -557,14 +611,40 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `GridSearchCV`
+
+Defined in: [ml/pipeline.js:255](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/pipeline.js#L255)
+
+For `fromJSON`: the search's functions are not saved, so a restored
+search predicts with its best estimator but cannot be fit again.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`GridSearchCV`
+
+#### Overrides
+
+`Estimator._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:317](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L317)
+Defined in: [core/estimators/estimator.js:347](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L347)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -586,7 +666,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

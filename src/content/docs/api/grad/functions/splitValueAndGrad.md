@@ -4,7 +4,7 @@ title: "splitValueAndGrad"
 
 > **splitValueAndGrad**(`vg`): `object`
 
-Defined in: [api.js:281](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/api.js#L281)
+Defined in: [api.js:283](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/api.js#L283)
 
 Split any `(x) => { value, gradient }` function into the separate value and
 gradient functions a `(fn, gradFn)` API takes, sharing one evaluation

@@ -2,7 +2,15 @@
 title: "CCA"
 ---
 
-Defined in: [mva/estimators/CCA.js:10](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L10)
+Defined in: [mva/estimators/CCA.js:19](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L19)
+
+Canonical correlation analysis (not vegan's correspondence analysis): pairs
+of variates of two variable sets X and Y with maximal correlation.
+
+Fit a table with `fit({ data, X: ['a', 'b'], Y: ['c', 'd'] })` (rows with a
+missing value dropped) or matrices with `fit(X, Y)`. After `fit`,
+`cca.model` holds `correlations` (one per pair), `xWeights`, `yWeights`,
+`xScores` and `yScores` (`{ cca1, cca2, ... }` per row).
 
 ## Extends
 
@@ -14,11 +22,23 @@ Defined in: [mva/estimators/CCA.js:10](https://github.com/tangent-to/ds/blob/6fb
 
 > **new CCA**(`params?`): `CCA`
 
-Defined in: [mva/estimators/CCA.js:11](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L11)
+Defined in: [mva/estimators/CCA.js:25](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L25)
 
 #### Parameters
 
 ##### params?
+
+###### center?
+
+`boolean`
+
+Center the columns
+
+###### scale?
+
+`boolean`
+
+Scale the columns to unit variance
 
 #### Returns
 
@@ -34,7 +54,7 @@ Defined in: [mva/estimators/CCA.js:11](https://github.com/tangent-to/ds/blob/6fb
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -46,7 +66,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -58,7 +78,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -70,7 +90,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **model**: `any`
 
-Defined in: [mva/estimators/CCA.js:13](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L13)
+Defined in: [mva/estimators/CCA.js:27](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L27)
 
 ***
 
@@ -78,7 +98,7 @@ Defined in: [mva/estimators/CCA.js:13](https://github.com/tangent-to/ds/blob/6fb
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -90,7 +110,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -124,7 +144,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -144,7 +164,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -162,32 +182,43 @@ Clear all warnings
 
 > **fit**(`X`, `Y?`, `opts?`): `CCA`
 
-Defined in: [mva/estimators/CCA.js:26](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L26)
+Defined in: [mva/estimators/CCA.js:38](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L38)
 
-Fit the CCA model on paired data sets X and Y.
-
-Accepts a positional numeric call (`fit(X, Y[, opts])`) or a declarative
-`{ data, X, Y }` object (`fit({ data, X, Y, columnsX, columnsY })`).
+Fit CCA: `fit({ data, X: columns, Y: columns })` on a table, or `fit(X, Y, opts)` on matrices.
 
 #### Parameters
 
 ##### X
 
-`any`
+`number`[][] \| \{ `center?`: `boolean`; `data`: `any`; `omit_missing?`: `boolean`; `scale?`: `boolean`; `X`: `string`[]; `Y`: `string`[]; \}
 
-First data matrix (n samples × p features), or a declarative `{ data, X, Y }` object
+First data matrix (n samples × p features), or `{ data, X, Y }`
 
 ##### Y?
 
 `number`[][] = `null`
 
-Second data matrix (n samples × q features), for the positional call form
+Second data matrix (n samples × q features), with a first matrix
 
 ##### opts?
 
-`any` = `{}`
+With matrices
 
-Fitting options (used for the positional call form)
+###### center?
+
+`boolean`
+
+###### columnsX?
+
+`string`[]
+
+###### columnsY?
+
+`string`[]
+
+###### scale?
+
+`boolean`
 
 #### Returns
 
@@ -205,7 +236,7 @@ The fitted estimator (for chaining)
 
 > **fitTransform**(...`args`): `void`
 
-Defined in: [core/estimators/estimator.js:683](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L683)
+Defined in: [core/estimators/estimator.js:740](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L740)
 
 Convenience: fit then transform
 Returns transformed data.
@@ -230,7 +261,7 @@ Returns transformed data.
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -250,7 +281,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -268,7 +299,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -288,7 +319,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -308,7 +339,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -336,7 +367,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -354,7 +385,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -372,7 +403,7 @@ Check if model is fitted
 
 > **predict**(): `void`
 
-Defined in: [core/estimators/estimator.js:424](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L424)
+Defined in: [core/estimators/estimator.js:470](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L470)
 
 Predict should be implemented by supervised estimators.
 
@@ -390,7 +421,7 @@ Predict should be implemented by supervised estimators.
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -410,7 +441,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `CCA`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -432,56 +463,31 @@ Set parameters (mutates instance).
 
 ### summary()
 
-> **summary**(): `object`
+> **summary**(): `any`
 
-Defined in: [mva/estimators/CCA.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L87)
+Defined in: [mva/estimators/CCA.js:104](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L104)
+
+The fit in brief.
 
 #### Returns
 
-`object`
+`any`
 
-##### correlations
-
-> **correlations**: `any`
-
-##### nComponents
-
-> **nComponents**: `any`
-
-##### nSamples
-
-> **nSamples**: `any`
+`{ nSamples, nComponents, correlations }`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [mva/estimators/CCA.js:98](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L98)
+Defined in: [mva/estimators/CCA.js:119](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L119)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+The fitted estimator as a plain object; `CCA.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'CCA'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
+`any`
 
 #### Overrides
 
@@ -491,9 +497,9 @@ Subclasses may override to include learned parameters.
 
 ### transform()
 
-> **transform**(`X`, `Y`, `opts?`): `any`
+> **transform**(`X`, `Y?`, `opts?`): `object`
 
-Defined in: [mva/estimators/CCA.js:80](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L80)
+Defined in: [mva/estimators/CCA.js:93](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L93)
 
 Project new X and Y data onto their fitted canonical variates.
 
@@ -503,13 +509,14 @@ Project new X and Y data onto their fitted canonical variates.
 
 `any`
 
-X data matrix (n samples × p features), or a declarative `{ data, columns }` object
+X data matrix, or `{ data, columns }`; or `{ data, X, Y }` for both, as `fit`
+  takes (then no `Y`)
 
-##### Y
+##### Y?
 
 `any`
 
-Y data matrix (n samples × q features), or a declarative `{ data, columns }` object
+Y data matrix, or `{ data, columns }`
 
 ##### opts?
 
@@ -519,9 +526,15 @@ Transform options
 
 #### Returns
 
-`any`
+`object`
 
-Object with `xScores` and `yScores` arrays of canonical score objects
+##### xScores
+
+> **xScores**: `any`[]
+
+##### yScores
+
+> **yScores**: `any`[]
 
 #### Overrides
 
@@ -533,7 +546,7 @@ Object with `xScores` and `yScores` arrays of canonical score objects
 
 > **transformX**(`X`, `opts?`): `any`[]
 
-Defined in: [mva/estimators/CCA.js:53](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L53)
+Defined in: [mva/estimators/CCA.js:65](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L65)
 
 Project new X data onto the fitted X canonical variates.
 
@@ -543,7 +556,7 @@ Project new X data onto the fitted X canonical variates.
 
 `any`
 
-X data matrix (n samples × p features), or a declarative `{ data, columns }` object
+X data matrix, or `{ data, columns }` (columns default to the fitted X ones)
 
 ##### opts?
 
@@ -563,7 +576,7 @@ Canonical score objects, one per row (keyed `cca1`, `cca2`, ...)
 
 > **transformY**(`Y`, `opts?`): `any`[]
 
-Defined in: [mva/estimators/CCA.js:66](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L66)
+Defined in: [mva/estimators/CCA.js:78](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L78)
 
 Project new Y data onto the fitted Y canonical variates.
 
@@ -573,7 +586,7 @@ Project new Y data onto the fitted Y canonical variates.
 
 `any`
 
-Y data matrix (n samples × q features), or a declarative `{ data, columns }` object
+Y data matrix, or `{ data, columns }` (columns default to the fitted Y ones)
 
 ##### opts?
 
@@ -589,18 +602,44 @@ Canonical score objects, one per row (keyed `cca1`, `cca2`, ...)
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Transformer._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `CCA`
 
-Defined in: [mva/estimators/CCA.js:107](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/CCA.js#L107)
+Defined in: [mva/estimators/CCA.js:133](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/CCA.js#L133)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+Restore an instance from JSON produced by toJSON().
 
 #### Parameters
 
 ##### obj?
+
+`any` = `{}`
 
 #### Returns
 
@@ -616,7 +655,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

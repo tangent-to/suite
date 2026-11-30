@@ -2,19 +2,17 @@
 title: "exp"
 ---
 
-> `const` **exp**: (`aIn`, ...`rest`) => [`Var`](../classes/Var.md)
+> `const` **exp**: (`a`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:310](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L310)
+Defined in: [ops.js:362](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L362)
+
+Exponential, elementwise.
 
 ## Parameters
 
-### aIn
+### a
 
-`any`
-
-### rest
-
-...`any`[]
+`Operand`
 
 ## Returns
 

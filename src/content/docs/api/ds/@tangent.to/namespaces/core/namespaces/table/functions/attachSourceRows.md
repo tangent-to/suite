@@ -4,7 +4,7 @@ title: "attachSourceRows"
 
 > **attachSourceRows**(`model`, `prepared`): `any`
 
-Defined in: [core/table.js:646](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L646)
+Defined in: [core/table.js:673](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L673)
 
 Attach naOmit alignment metadata to a fitted model as non-enumerable
 properties, so plot helpers can realign external per-row values (colorBy,

@@ -4,17 +4,21 @@ title: "backtrackingLineSearch"
 
 > **backtrackingLineSearch**(`evaluate`, `x`, `gradient`, `currentLoss`): `number`
 
-Defined in: [gradient.js:32](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/gradient.js#L32)
+Defined in: [gradient.js:36](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/gradient.js#L36)
 
-Backtracking line search satisfying the Armijo condition.
+Find a step size along the negative gradient by backtracking until the Armijo condition holds.
+
+Starts at step 1 and multiplies it by 0.8 until
+`f(x - t * g) <= f(x) - 0.3 * t * |g|^2`, trying 20 steps; returns 0.8^20
+if none passes.
 
 ## Parameters
 
 ### evaluate
 
-`Function`
+(`x`) => `object`
 
-(x) => {loss, gradient}
+Objective, as `{loss}`
 
 ### x
 
@@ -24,7 +28,7 @@ Current point
 
 ### gradient
 
-`number`[]
+`ArrayLike`\<`number`\>
 
 Gradient at x
 

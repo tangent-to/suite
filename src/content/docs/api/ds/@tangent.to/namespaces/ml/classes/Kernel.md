@@ -2,9 +2,10 @@
 title: "Kernel"
 ---
 
-Defined in: [ml/kernels/base.js:13](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L13)
+Defined in: [ml/kernels/base.js:14](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L14)
 
-Abstract base class for GP kernels
+Base class of the Gaussian-process kernels: `call(X1, X2)` gives the
+covariance matrix; subclasses implement `compute(x1, x2)`.
 
 ## Extended by
 
@@ -33,7 +34,7 @@ Abstract base class for GP kernels
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L31)
 
 Compute covariance matrix between sets of points
 
@@ -63,7 +64,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): `Kernel`
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -79,7 +80,7 @@ New kernel instance
 
 > **compute**(`_x1`, `_x2`): `number`
 
-Defined in: [ml/kernels/base.js:20](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L20)
+Defined in: [ml/kernels/base.js:21](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L21)
 
 Compute covariance between two points
 
@@ -105,7 +106,7 @@ Covariance value
 
 > **getParams**(): `any`
 
-Defined in: [ml/kernels/base.js:71](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L71)
+Defined in: [ml/kernels/base.js:72](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L72)
 
 Get kernel hyperparameters
 
@@ -121,7 +122,7 @@ Hyperparameters
 
 > **setParams**(`_params`): `void`
 
-Defined in: [ml/kernels/base.js:79](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L79)
+Defined in: [ml/kernels/base.js:80](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L80)
 
 Set kernel hyperparameters
 

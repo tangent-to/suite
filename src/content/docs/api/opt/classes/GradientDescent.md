@@ -2,9 +2,11 @@
 title: "GradientDescent"
 ---
 
-Defined in: [compat.js:47](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L47)
+Defined in: [compat.js:56](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L56)
 
-Gradient Descent (batch; optional backtracking line search)
+Batch gradient descent, with optional backtracking line search, as a `tangent/ds`-style optimizer object: `minimize(lossFn, x0)` returns `{x, history}`.
+
+New code can call `gradientDescent` or `minimize` directly.
 
 ## Extends
 
@@ -16,11 +18,53 @@ Gradient Descent (batch; optional backtracking line search)
 
 > **new GradientDescent**(`options?`): `GradientDescent`
 
-Defined in: [compat.js:48](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L48)
+Defined in: [compat.js:67](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L67)
 
 #### Parameters
 
 ##### options?
+
+###### batchSize?
+
+`number`
+
+Stored, unused
+
+###### learningRate?
+
+`number`
+
+Step size
+
+###### lineSearch?
+
+`boolean`
+
+Backtracking line search in place of the fixed step
+
+###### maxIter?
+
+`number`
+
+Maximum iterations
+
+###### stochastic?
+
+`boolean`
+
+Stored, unused
+
+###### tol?
+
+`number`
+
+Convergence tolerance on the gradient norm
+
+###### verbose?
+
+`boolean`
+
+Log progress every 100 iterations
 
 #### Returns
 
@@ -34,17 +78,17 @@ Defined in: [compat.js:48](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### batchSize
 
-> **batchSize**: `any`
+> **batchSize**: `number`
 
-Defined in: [compat.js:51](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L51)
+Defined in: [compat.js:70](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L70)
 
 ***
 
 ### learningRate
 
-> **learningRate**: `any`
+> **learningRate**: `number`
 
-Defined in: [compat.js:17](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L17)
+Defined in: [compat.js:24](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L24)
 
 #### Inherited from
 
@@ -54,17 +98,17 @@ Defined in: [compat.js:17](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### lineSearch
 
-> **lineSearch**: `any`
+> **lineSearch**: `boolean`
 
-Defined in: [compat.js:52](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L52)
+Defined in: [compat.js:71](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L71)
 
 ***
 
 ### maxIter
 
-> **maxIter**: `any`
+> **maxIter**: `number`
 
-Defined in: [compat.js:18](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L18)
+Defined in: [compat.js:25](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L25)
 
 #### Inherited from
 
@@ -74,17 +118,17 @@ Defined in: [compat.js:18](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### stochastic
 
-> **stochastic**: `any`
+> **stochastic**: `boolean`
 
-Defined in: [compat.js:50](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L50)
+Defined in: [compat.js:69](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L69)
 
 ***
 
 ### tol
 
-> **tol**: `any`
+> **tol**: `number`
 
-Defined in: [compat.js:19](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L19)
+Defined in: [compat.js:26](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L26)
 
 #### Inherited from
 
@@ -94,9 +138,9 @@ Defined in: [compat.js:19](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### verbose
 
-> **verbose**: `any`
+> **verbose**: `boolean`
 
-Defined in: [compat.js:20](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L20)
+Defined in: [compat.js:27](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L27)
 
 #### Inherited from
 
@@ -108,7 +152,7 @@ Defined in: [compat.js:20](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 > **\_options**(`options`): `object`
 
-Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L34)
+Defined in: [compat.js:41](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L41)
 
 #### Parameters
 
@@ -122,7 +166,7 @@ Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ##### learningRate
 
-> **learningRate**: `any`
+> **learningRate**: `number`
 
 ##### maxIter
 
@@ -134,7 +178,7 @@ Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ##### verbose
 
-> **verbose**: `any`
+> **verbose**: `boolean`
 
 #### Inherited from
 
@@ -146,41 +190,63 @@ Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 > **minimize**(`lossFn`, `x0`, `options?`): `object`
 
-Defined in: [compat.js:55](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L55)
+Defined in: [compat.js:84](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L84)
 
-Minimize a loss function
+Minimize `lossFn` from `x0`.
 
 #### Parameters
 
 ##### lossFn
 
-`any`
+(`x`) => `number` \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `loss`: `number`; \} \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `value`: `number`; \}
 
-Function that returns {loss, gradient}
+Objective; usually `{loss, gradient}`, finite differences for a number
 
 ##### x0
 
-`any`
+`number`[]
 
 Initial parameters
 
 ##### options?
 
-Additional options
+Overrides for this call
+
+###### maxIter?
+
+`number`
+
+Maximum iterations
+
+###### tol?
+
+`number`
+
+Gradient-norm tolerance
 
 #### Returns
 
 `object`
 
-{x, history}
-
 ##### history
 
-> **history**: `any`
+> **history**: `object`
+
+###### history.gradNorm
+
+> **gradNorm**: `number`[]
+
+###### history.learningRate
+
+> **learningRate**: `number`[]
+
+###### history.loss
+
+> **loss**: `number`[]
 
 ##### x
 
-> **x**: `any`
+> **x**: `number`[]
 
 #### Overrides
 

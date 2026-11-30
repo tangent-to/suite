@@ -2,9 +2,18 @@
 title: "normal"
 ---
 
-> `const` **normal**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"normal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `mean`: `any`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **normal**: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>
 
-Defined in: [normal.js:28](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/normal.js#L28)
+Defined in: [normal.js:36](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/normal.js#L36)
 
-Normal (Gaussian) distribution, parameterized {mu, sigma} with mean mu and
-standard deviation sigma > 0. Support is the whole real line.
+Normal (Gaussian) distribution with mean `mu` and standard deviation
+`sigma` > 0 (not the variance).
+
+Support: the real line. A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+normal.cdf(1.96, { mu: 0, sigma: 1 }); // 0.9750021048517796
+```

@@ -4,9 +4,9 @@ title: "plotCorrelationMatrix"
 
 > **plotCorrelationMatrix**(`corrResult`, `options?`): `any`
 
-Defined in: [plot/utils.js:189](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/utils.js#L189)
+Defined in: [plot/utils.js:184](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/utils.js#L184)
 
-Generate correlation matrix heatmap configuration
+Correlation matrix heatmap, as a plot specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -14,16 +14,22 @@ Generate correlation matrix heatmap configuration
 
 `any`
 
-Result from correlationMatrix()
+`ml.interpret.correlationMatrix()`'s result
 
 ### options?
 
-`any` = `{}`
+Defaults 640, 600
 
-{width, height}
+#### height?
+
+`number` = `600`
+
+#### width?
+
+`number` = `640`
 
 ## Returns
 
 `any`
 
-Plot configuration
+Plot specification with a `show(Plot)` method

@@ -2,19 +2,23 @@
 title: "nelderMead"
 ---
 
-> **nelderMead**(`f`, `x0`, `options?`): `any`
+> **nelderMead**(`f`, `x0`, `options?`): `object`
 
-Defined in: [neldermead.js:35](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/neldermead.js#L35)
+Defined in: [neldermead.js:41](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/neldermead.js#L41)
 
 Minimize a function using the Nelder-Mead downhill simplex method.
+
+Stops when the simplex's f spread is below `fTol` and its best two
+vertices are within `xTol` in every coordinate.
 
 ## Parameters
 
 ### f
 
-`Function`
+(`x`) => `number` \| \{ `loss`: `number`; \} \| \{ `value`: `number`; \}
 
-Objective: (x) => number (or (x) => {loss, ...})
+Objective;
+  a returned gradient is ignored
 
 ### x0
 
@@ -46,7 +50,7 @@ Record {x, fx, simplex} per iteration
 
 `number`
 
-Maximum iterations
+Maximum iterations, n = x0.length
 
 #### nonZeroDelta?
 
@@ -72,6 +76,12 @@ Reflection coefficient
 
 Reduction (shrink) coefficient
 
+#### tol?
+
+`number`
+
+Alias of `fTol`, read when `fTol` is not given
+
 #### xTol?
 
 `number`
@@ -86,6 +96,38 @@ Absolute perturbation for zero x0 entries
 
 ## Returns
 
-`any`
+`object`
 
-{x, fx, iterations, fevals, converged, history?}
+`fevals` is a deprecated alias of `nfev`; `success` equals `converged`
+
+### converged
+
+> **converged**: `boolean`
+
+### fevals
+
+> **fevals**: `number`
+
+### fx
+
+> **fx**: `number`
+
+### history?
+
+> `optional` **history?**: `object`[]
+
+### iterations
+
+> **iterations**: `number`
+
+### nfev
+
+> **nfev**: `number`
+
+### success
+
+> **success**: `boolean`
+
+### x
+
+> **x**: `number`[]

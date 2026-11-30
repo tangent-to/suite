@@ -2,101 +2,59 @@
 title: "Recipe"
 ---
 
-Defined in: [ml/recipe.js:143](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L143)
+Defined in: [ml/recipe.js:95](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L95)
 
-Recipe class for building inspectable preprocessing workflows
+Preprocessing steps declared by chaining (impute, encode, scale, filter,
+reduce, resample, select, split), run with `prep()` and applied to new data
+with `bake()`; every step's output stays inspectable.
 
-A Recipe defines a sequence of data preprocessing steps that can be:
-1. Defined declaratively through chainable methods
-2. Executed with prep() to fit transformers on training data
-3. Applied to new data with bake() using fitted transformers
-4. Inspected at every step to understand transformations
-
-Supported preprocessing operations:
-
-Data Cleaning:
-- parseNumeric(): Convert string columns to numbers
-- clean(): Remove rows with invalid categorical values
-
-Missing Value Imputation:
-- imputeMean(): Impute with mean values
-- imputeMedian(): Impute with median values
-- imputeMode(): Impute with mode (most frequent)
-- imputeKNN(): Impute using K-Nearest Neighbors
-- imputeIterative(): Impute using iterative MICE algorithm
-
-Outlier Handling:
-- removeOutliers(): Remove outliers using isolation forest, LOF, or Mahalanobis distance
-- clipOutliers(): Clip outliers using IQR method
-
-Encoding:
-- oneHot(): One-hot encode categorical columns
-
-Scaling:
-- scale(): Scale numeric columns (standard or minmax)
-
-Feature Engineering:
-- createInteractions(): Create pairwise interaction features
-- createPolynomial(): Create polynomial features
-- binContinuous(): Bin continuous variables into discrete categories
-
-Dimensionality Reduction:
-- pca(): Principal Component Analysis
-- lda(): Linear Discriminant Analysis (supervised)
-- rda(): Redundancy Analysis (constrained ordination)
-
-Sampling:
-- upsample(): Oversample minority class for imbalanced data
-- downsample(): Undersample majority class for imbalanced data
-
-Feature Selection:
-- selectByVariance(): Remove low-variance features
-- selectByCorrelation(): Remove highly correlated features
-
-Data Splitting:
-- split(): Split into train/test sets
+As R's recipes: with `split()`, `prep()` splits the rows first, fits the
+steps (scaling, imputation, PCA, ...) on the training rows only, then
+applies them to the test rows as `bake()` does. Row filters (`clean`,
+`removeOutliers`) and resampling (`upsample`, `downsample`) apply to the
+training rows only: `bake()` and the test rows skip them (recipes'
+`skip = TRUE`).
 
 ## Example
 
 ```ts
-// Complete workflow
-const recipe = new Recipe({ data: myData, X: features, y: 'target' })
-  .parseNumeric(['age', 'price'])
-  .clean({ category: ['A', 'B', 'C'] })
+const r = ml.recipe({ data: rows, X: ['age', 'price', 'category'], y: 'target' })
   .oneHot(['category'])
-  .scale(['age', 'price'], { method: 'standard' })
+  .scale(['age', 'price'])
   .split({ ratio: 0.7, seed: 42 });
-
-const result = recipe.prep();
-// result.train.data - training data
-// result.test.data - test data
-// result.transformers - fitted transformers (scale, oneHot, etc.)
-// result.steps - intermediate outputs for inspection
+const { train, test, transformers, steps } = r.prep(); // train: { data, X, y }
+const baked = r.bake(newRows);                         // { data, X, y, steps }
 ```
 
 ## Constructors
 
 ### Constructor
 
-> **new Recipe**(`__namedParameters`): `Recipe`
+> **new Recipe**(`spec`): `Recipe`
 
-Defined in: [ml/recipe.js:144](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L144)
+Defined in: [ml/recipe.js:102](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L102)
 
 #### Parameters
 
-##### \_\_namedParameters
+##### spec
 
 ###### data
 
-`any`
+`any`[]
+
+Row objects
 
 ###### X
 
-`any`
+`string` \| `string`[]
 
-###### y
+Feature columns
 
-`any`
+###### y?
+
+`string`
+
+Target column
 
 #### Returns
 
@@ -108,23 +66,111 @@ Defined in: [ml/recipe.js:144](https://github.com/tangent-to/ds/blob/6fbb468362b
 
 > **\_prepared**: `boolean`
 
-Defined in: [ml/recipe.js:149](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L149)
+Defined in: [ml/recipe.js:107](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L107)
 
 ***
 
 ### \_splitResult
 
-> **\_splitResult**: `any`
+> **\_splitResult**: `object`
 
-Defined in: [ml/recipe.js:1579](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1579)
+Defined in: [ml/recipe.js:1495](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1495)
+
+#### test
+
+> **test**: `object` = `testView`
+
+##### test.columns
+
+> **columns**: `any`
+
+##### test.data
+
+> **data**: `any`[] = `prepared.rows`
+
+##### test.indices
+
+> **indices**: `any`
+
+##### test.metadata
+
+> **metadata**: `object`
+
+##### test.metadata.columns
+
+> **columns**: `any`
+
+##### test.metadata.encoders
+
+> **encoders**: \{ \} \| \{ \} = `prepared.encoders`
+
+##### test.metadata.filteredRows
+
+> **filteredRows**: `any`[] = `prepared.rows`
+
+##### test.metadata.totalRows
+
+> **totalRows**: `number` = `prepared.rows.length`
+
+##### test.X
+
+> **X**: `any`[][] = `prepared.X`
+
+##### test.y
+
+> **y**: `any`
+
+#### train
+
+> **train**: `object` = `trainView`
+
+##### train.columns
+
+> **columns**: `any`
+
+##### train.data
+
+> **data**: `any`[] = `prepared.rows`
+
+##### train.indices
+
+> **indices**: `any`
+
+##### train.metadata
+
+> **metadata**: `object`
+
+##### train.metadata.columns
+
+> **columns**: `any`
+
+##### train.metadata.encoders
+
+> **encoders**: \{ \} \| \{ \} = `prepared.encoders`
+
+##### train.metadata.filteredRows
+
+> **filteredRows**: `any`[] = `prepared.rows`
+
+##### train.metadata.totalRows
+
+> **totalRows**: `number` = `prepared.rows.length`
+
+##### train.X
+
+> **X**: `any`[][] = `prepared.X`
+
+##### train.y
+
+> **y**: `any`
 
 ***
 
 ### \_stepOutputs
 
-> **\_stepOutputs**: (\{ `name`: `any`; `output`: `any`; `transformer`: `any`; \} \| \{ `name`: `any`; `output`: `any`; `transformer?`: `undefined`; \})[]
+> **\_stepOutputs**: (\{ `name`: `any`; `output`: `any`[]; `transformer`: `any`; \} \| \{ `name`: `any`; `output`: `any`[]; `transformer?`: `undefined`; \})[]
 
-Defined in: [ml/recipe.js:1578](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1578)
+Defined in: [ml/recipe.js:1481](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1481)
 
 ***
 
@@ -132,15 +178,15 @@ Defined in: [ml/recipe.js:1578](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **\_transformers**: `object`
 
-Defined in: [ml/recipe.js:150](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L150)
+Defined in: [ml/recipe.js:108](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L108)
 
 ***
 
 ### initialData
 
-> **initialData**: `any`
+> **initialData**: `any`[]
 
-Defined in: [ml/recipe.js:145](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L145)
+Defined in: [ml/recipe.js:103](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L103)
 
 ***
 
@@ -148,7 +194,7 @@ Defined in: [ml/recipe.js:145](https://github.com/tangent-to/ds/blob/6fbb468362b
 
 > **splitConfig**: `object`
 
-Defined in: [ml/recipe.js:1496](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1496)
+Defined in: [ml/recipe.js:1400](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1400)
 
 #### ratio
 
@@ -168,33 +214,35 @@ Defined in: [ml/recipe.js:1496](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **steps**: `any`[]
 
-Defined in: [ml/recipe.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L148)
+Defined in: [ml/recipe.js:106](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L106)
 
 ***
 
 ### X
 
-> **X**: `any`[]
+> **X**: `string`[]
 
-Defined in: [ml/recipe.js:146](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L146)
+Defined in: [ml/recipe.js:104](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L104)
 
 ***
 
 ### y
 
-> **y**: `any`
+> **y**: `string`
 
-Defined in: [ml/recipe.js:147](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L147)
+Defined in: [ml/recipe.js:105](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L105)
 
 ## Methods
 
 ### bake()
 
-> **bake**(`data`): `any`
+> **bake**(`data`): `object`
 
-Defined in: [ml/recipe.js:1613](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1613)
+Defined in: [ml/recipe.js:1589](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1589)
 
-Apply fitted transformers to new data
+Apply the steps to new data with the transformers fitted by `prep()`;
+row filters and resampling are skipped (recipes' `skip = TRUE`), so every
+new row comes back.
 
 #### Parameters
 
@@ -202,13 +250,25 @@ Apply fitted transformers to new data
 
 `any`[]
 
-New data to transform
-
 #### Returns
 
-`any`
+`object`
 
-Transformed data
+##### data
+
+> **data**: `any`[]
+
+##### steps
+
+> **steps**: `object`[]
+
+##### X
+
+> **X**: `string`[]
+
+##### y
+
+> **y**: `string`
 
 ***
 
@@ -216,9 +276,9 @@ Transformed data
 
 > **binContinuous**(`column`, `options?`): `Recipe`
 
-Defined in: [ml/recipe.js:1047](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1047)
+Defined in: [ml/recipe.js:951](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L951)
 
-Bin continuous variables into discrete categories
+Bin a numeric column into categories.
 
 #### Parameters
 
@@ -226,23 +286,15 @@ Bin continuous variables into discrete categories
 
 `string`
 
-Column to bin
-
 ##### options?
 
-Binning options
-
-###### bins
+###### bins?
 
 `number` = `5`
 
-Number of bins (default 5)
-
-###### labels
+###### labels?
 
 `string`[] = `null`
-
-Custom bin labels
 
 #### Returns
 
@@ -250,29 +302,22 @@ Custom bin labels
 
 this
 
-#### Example
-
-```ts
-recipe.binContinuous('age', { bins: 5, labels: ['child', 'teen', 'adult', 'middle', 'senior'] });
-```
-
 ***
 
 ### clean()
 
 > **clean**(`validCategories`): `Recipe`
 
-Defined in: [ml/recipe.js:195](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L195)
+Defined in: [ml/recipe.js:147](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L147)
 
-Clean categorical columns
+Drop rows whose value in a column is missing or not among the valid ones
+(training rows only: `bake()` and the test rows skip this step).
 
 #### Parameters
 
 ##### validCategories
 
-`any`
-
-Map of column -> valid values
+`{ column: [valid values] }`
 
 #### Returns
 
@@ -286,9 +331,9 @@ this
 
 > **clipOutliers**(`columns`, `options?`): `Recipe`
 
-Defined in: [ml/recipe.js:844](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L844)
+Defined in: [ml/recipe.js:759](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L759)
 
-Clip outliers using IQR method
+Clip values outside the quartiles ± `multiplier` × IQR.
 
 #### Parameters
 
@@ -296,29 +341,17 @@ Clip outliers using IQR method
 
 `string`[]
 
-Columns to clip
-
 ##### options?
 
-Clipping options
-
-###### multiplier
+###### multiplier?
 
 `number` = `1.5`
-
-IQR multiplier (default 1.5)
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.clipOutliers(['price', 'age'], { multiplier: 1.5 });
-```
 
 ***
 
@@ -326,9 +359,9 @@ recipe.clipOutliers(['price', 'age'], { multiplier: 1.5 });
 
 > **createInteractions**(`columns`): `Recipe`
 
-Defined in: [ml/recipe.js:933](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L933)
+Defined in: [ml/recipe.js:844](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L844)
 
-Create pairwise interaction features
+Add the pairwise products of the columns (`a_x_b`).
 
 #### Parameters
 
@@ -336,20 +369,11 @@ Create pairwise interaction features
 
 `string`[]
 
-Columns to create interactions from
-
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.createInteractions(['feature1', 'feature2', 'feature3']);
-// Creates: feature1_x_feature2, feature1_x_feature3, feature2_x_feature3
-```
 
 ***
 
@@ -357,9 +381,9 @@ recipe.createInteractions(['feature1', 'feature2', 'feature3']);
 
 > **createPolynomial**(`columns`, `options?`): `Recipe`
 
-Defined in: [ml/recipe.js:993](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L993)
+Defined in: [ml/recipe.js:900](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L900)
 
-Create polynomial features
+Add powers of each column up to `degree` (`age^2`, ...).
 
 #### Parameters
 
@@ -367,30 +391,17 @@ Create polynomial features
 
 `string`[]
 
-Columns to create polynomials from
-
 ##### options?
 
-Polynomial options
-
-###### degree
+###### degree?
 
 `number` = `2`
-
-Polynomial degree (default 2)
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.createPolynomial(['age', 'income'], { degree: 2 });
-// Creates: age^2, income^2
-```
 
 ***
 
@@ -398,45 +409,34 @@ recipe.createPolynomial(['age', 'income'], { degree: 2 });
 
 > **downsample**(`options?`): `Recipe`
 
-Defined in: [ml/recipe.js:1223](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1223)
+Defined in: [ml/recipe.js:1125](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1125)
 
-Downsample majority class for imbalanced classification
+Undersample the majority classes of `y` (training rows only: `bake()` and
+the test rows skip this step).
 
 #### Parameters
 
 ##### options?
 
-Downsampling options
-
-###### seed
+###### seed?
 
 `number` = `null`
 
-Random seed
+###### strategy?
 
-###### strategy
+`"balance"` \| `"ratio"` = `'balance'`
 
-`string` = `'balance'`
-
-'balance' (equal classes) or 'ratio' (custom ratio)
-
-###### targetRatio
+###### targetRatio?
 
 `number` = `1.0`
 
-Target ratio of majority to minority (for 'ratio' strategy)
+Majority size relative to the minority (`'ratio'`)
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.downsample({ strategy: 'balance', seed: 42 });
-```
 
 ***
 
@@ -444,9 +444,9 @@ recipe.downsample({ strategy: 'balance', seed: 42 });
 
 > **imputeIterative**(`columns`, `options?`): `Recipe`
 
-Defined in: [ml/recipe.js:764](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L764)
+Defined in: [ml/recipe.js:684](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L684)
 
-Impute missing values using iterative imputation (MICE)
+Fill missing values by chained equations (MICE).
 
 #### Parameters
 
@@ -454,35 +454,21 @@ Impute missing values using iterative imputation (MICE)
 
 `string`[]
 
-Columns to impute
-
 ##### options?
 
-Iterative imputer options
-
-###### maxIter
+###### maxIter?
 
 `number` = `10`
 
-Maximum iterations (default 10)
-
-###### tol
+###### tol?
 
 `number` = `0.001`
-
-Convergence tolerance (default 0.001)
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.imputeIterative(['age', 'income'], { maxIter: 20 });
-```
 
 ***
 
@@ -490,9 +476,9 @@ recipe.imputeIterative(['age', 'income'], { maxIter: 20 });
 
 > **imputeKNN**(`columns`, `options?`): `Recipe`
 
-Defined in: [ml/recipe.js:725](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L725)
+Defined in: [ml/recipe.js:648](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L648)
 
-Impute missing values using KNN
+Fill missing values from the k nearest neighbours.
 
 #### Parameters
 
@@ -500,29 +486,17 @@ Impute missing values using KNN
 
 `string`[]
 
-Columns to impute
-
 ##### options?
 
-KNN imputer options
-
-###### k
+###### k?
 
 `number` = `5`
-
-Number of neighbors (default 5)
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.imputeKNN(['age', 'income'], { k: 3 });
-```
 
 ***
 
@@ -530,9 +504,9 @@ recipe.imputeKNN(['age', 'income'], { k: 3 });
 
 > **imputeMean**(`columns`): `Recipe`
 
-Defined in: [ml/recipe.js:618](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L618)
+Defined in: [ml/recipe.js:550](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L550)
 
-Impute missing values with mean
+Fill missing values with the column mean.
 
 #### Parameters
 
@@ -540,19 +514,11 @@ Impute missing values with mean
 
 `string`[]
 
-Columns to impute
-
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.imputeMean(['age', 'income']);
-```
 
 ***
 
@@ -560,9 +526,9 @@ recipe.imputeMean(['age', 'income']);
 
 > **imputeMedian**(`columns`): `Recipe`
 
-Defined in: [ml/recipe.js:653](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L653)
+Defined in: [ml/recipe.js:582](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L582)
 
-Impute missing values with median
+Fill missing values with the column median.
 
 #### Parameters
 
@@ -570,19 +536,11 @@ Impute missing values with median
 
 `string`[]
 
-Columns to impute
-
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.imputeMedian(['age', 'price']);
-```
 
 ***
 
@@ -590,17 +548,15 @@ recipe.imputeMedian(['age', 'price']);
 
 > **imputeMode**(`columns`): `Recipe`
 
-Defined in: [ml/recipe.js:688](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L688)
+Defined in: [ml/recipe.js:614](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L614)
 
-Impute missing values with mode (most frequent value)
+Fill missing values with the most frequent value.
 
 #### Parameters
 
 ##### columns
 
 `string`[]
-
-Columns to impute
 
 #### Returns
 
@@ -608,63 +564,37 @@ Columns to impute
 
 this
 
-#### Example
-
-```ts
-recipe.imputeMode(['category', 'status']);
-```
-
 ***
 
 ### lda()
 
 > **lda**(`options?`): `Recipe`
 
-Defined in: [ml/recipe.js:439](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L439)
+Defined in: [ml/recipe.js:370](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L370)
 
-Apply Linear Discriminant Analysis for supervised dimensionality reduction
-
-Reduces dimensionality while maximizing class separation. Requires a target
-variable. This is both feature extraction and supervised learning.
+Replace columns by their linear discriminants of `y`.
 
 #### Parameters
 
 ##### options?
 
-LDA options
-
 ###### columns
 
 `string`[]
-
-Columns to include in LDA
 
 ###### nComponents?
 
 `number` = `null`
 
-Number of discriminants to keep
-
 ###### scale?
 
 `boolean` = `false`
-
-Scale features before LDA
 
 #### Returns
 
 `Recipe`
 
-this (for chaining)
-
-#### Example
-
-```ts
-recipe.lda({
-  columns: ['feature1', 'feature2', 'feature3'],
-  nComponents: 2
-});
-```
+this
 
 ***
 
@@ -672,9 +602,9 @@ recipe.lda({
 
 > **oneHot**(`columns`, `options?`): `Recipe`
 
-Defined in: [ml/recipe.js:223](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L223)
+Defined in: [ml/recipe.js:175](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L175)
 
-One-hot encode categorical columns
+One-hot encode categorical columns (they are replaced in `X` by the dummies).
 
 #### Parameters
 
@@ -682,23 +612,19 @@ One-hot encode categorical columns
 
 `string`[]
 
-Columns to encode
-
 ##### options?
 
-Encoding options
-
-###### dropFirst
+###### dropFirst?
 
 `boolean` = `true`
 
-Drop first category
+Drop the first category's column
 
-###### prefix
+###### prefix?
 
 `boolean` = `true`
 
-Use column name prefix
+Name the dummies `column_category`
 
 #### Returns
 
@@ -712,201 +638,15 @@ this
 
 > **parseNumeric**(`columns`): `Recipe`
 
-Defined in: [ml/recipe.js:165](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L165)
+Defined in: [ml/recipe.js:116](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L116)
 
-Parse string columns as numeric
-
-Converts string representations of numbers to actual numeric values.
-Useful when CSV parsers incorrectly infer column types.
+Convert string columns to numbers.
 
 #### Parameters
 
 ##### columns
 
 `string`[]
-
-Column names to parse
-
-#### Returns
-
-`Recipe`
-
-this (for chaining)
-
-#### Example
-
-```ts
-recipe.parseNumeric(['age', 'price', 'quantity']);
-```
-
-***
-
-### pca()
-
-> **pca**(`options?`): `Recipe`
-
-Defined in: [ml/recipe.js:342](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L342)
-
-Apply Principal Component Analysis for dimensionality reduction
-
-Reduces the dimensionality of numeric features by projecting them onto
-principal components. This is a feature extraction/transformation step.
-
-#### Parameters
-
-##### options?
-
-PCA options
-
-###### center?
-
-`boolean` = `true`
-
-Center features before PCA
-
-###### columns
-
-`string`[]
-
-Columns to include in PCA
-
-###### nComponents?
-
-`number` = `null`
-
-Number of components to keep (default: all)
-
-###### scale?
-
-`boolean` = `true`
-
-Scale features before PCA
-
-#### Returns
-
-`Recipe`
-
-this (for chaining)
-
-#### Example
-
-```ts
-recipe.pca({
-  columns: ['feature1', 'feature2', 'feature3'],
-  nComponents: 2,
-  scale: true
-});
-```
-
-***
-
-### prep()
-
-> **prep**(): `any`
-
-Defined in: [ml/recipe.js:1505](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1505)
-
-Execute the recipe on the initial data
-Returns train/test data and all fitted transformers
-
-#### Returns
-
-`any`
-
-Prepared data with train, test, transformers
-
-***
-
-### rda()
-
-> **rda**(`options?`): `Recipe`
-
-Defined in: [ml/recipe.js:539](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L539)
-
-Apply Redundancy Analysis for constrained ordination
-
-RDA combines regression and PCA to find patterns in response variables
-that are explained by predictor variables. Useful for ecological data.
-
-#### Parameters
-
-##### options?
-
-RDA options
-
-###### nComponents?
-
-`number` = `null`
-
-Number of RDA axes to keep
-
-###### predictors
-
-`string`[]
-
-Predictor variable columns
-
-###### response
-
-`string`[]
-
-Response variable columns
-
-###### scale?
-
-`boolean` = `false`
-
-Scale variables before RDA
-
-#### Returns
-
-`Recipe`
-
-this (for chaining)
-
-#### Example
-
-```ts
-recipe.rda({
-  response: ['species1', 'species2', 'species3'],
-  predictors: ['temperature', 'rainfall'],
-  nComponents: 2
-});
-```
-
-***
-
-### removeOutliers()
-
-> **removeOutliers**(`columns`, `options?`): `Recipe`
-
-Defined in: [ml/recipe.js:804](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L804)
-
-Remove outliers from the dataset
-
-#### Parameters
-
-##### columns
-
-`string`[]
-
-Columns to check for outliers
-
-##### options?
-
-Outlier detection options
-
-###### contamination
-
-`number` = `0.1`
-
-Expected proportion of outliers (default 0.1)
-
-###### method
-
-`string` = `'isolation_forest'`
-
-Detection method: 'isolation_forest', 'lof', or 'mahalanobis'
 
 #### Returns
 
@@ -914,21 +654,152 @@ Detection method: 'isolation_forest', 'lof', or 'mahalanobis'
 
 this
 
-#### Example
+***
 
-```ts
-recipe.removeOutliers(['price', 'quantity'], { method: 'isolation_forest', contamination: 0.05 });
-```
+### pca()
+
+> **pca**(`options?`): `Recipe`
+
+Defined in: [ml/recipe.js:283](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L283)
+
+Replace columns by their principal components.
+
+#### Parameters
+
+##### options?
+
+###### center?
+
+`boolean` = `true`
+
+###### columns
+
+`string`[]
+
+###### nComponents?
+
+`number` = `null`
+
+All when null
+
+###### scale?
+
+`boolean` = `true`
+
+#### Returns
+
+`Recipe`
+
+this
 
 ***
 
-### scale()
+### prep()
 
-> **scale**(`columns`, `options?`): `Recipe`
+> **prep**(): `object`
 
-Defined in: [ml/recipe.js:293](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L293)
+Defined in: [ml/recipe.js:1413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1413)
 
-Scale numeric columns
+Split the recipe's data (if `split()` was called), fit the steps on the
+training rows, then apply them to the test rows as `bake()` does (row
+filters and resampling skipped). `steps` holds each step's output on the
+training rows; `split.train.indices` and `split.test.indices` are the
+rows of the recipe's data in each set.
+
+#### Returns
+
+`object`
+
+##### split
+
+> **split**: `any`
+
+##### steps
+
+> **steps**: `object`[]
+
+##### test
+
+> **test**: `object`
+
+###### test.data
+
+> **data**: `any`[]
+
+###### test.X
+
+> **X**: `string`[]
+
+###### test.y
+
+> **y**: `string`
+
+##### train
+
+> **train**: `object`
+
+###### train.data
+
+> **data**: `any`[]
+
+###### train.X
+
+> **X**: `string`[]
+
+###### train.y
+
+> **y**: `string`
+
+##### transformers
+
+> **transformers**: `any`
+
+***
+
+### rda()
+
+> **rda**(`options?`): `Recipe`
+
+Defined in: [ml/recipe.js:461](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L461)
+
+Redundancy analysis of response columns on predictor columns, as new axis columns.
+
+#### Parameters
+
+##### options?
+
+###### nComponents?
+
+`number` = `null`
+
+###### predictors
+
+`string`[]
+
+###### response
+
+`string`[]
+
+###### scale?
+
+`boolean` = `false`
+
+#### Returns
+
+`Recipe`
+
+this
+
+***
+
+### removeOutliers()
+
+> **removeOutliers**(`columns`, `options?`): `Recipe`
+
+Defined in: [ml/recipe.js:722](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L722)
+
+Drop the rows detected as outliers on these columns (training rows only:
+`bake()` and the test rows skip this step).
 
 #### Parameters
 
@@ -936,17 +807,45 @@ Scale numeric columns
 
 `string`[]
 
-Columns to scale
+##### options?
+
+###### contamination?
+
+`number` = `0.1`
+
+Expected share of outliers
+
+###### method?
+
+`"isolation_forest"` \| `"lof"` \| `"mahalanobis"` = `'isolation_forest'`
+
+#### Returns
+
+`Recipe`
+
+this
+
+***
+
+### scale()
+
+> **scale**(`columns`, `options?`): `Recipe`
+
+Defined in: [ml/recipe.js:245](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L245)
+
+Scale numeric columns.
+
+#### Parameters
+
+##### columns
+
+`string`[]
 
 ##### options?
 
-Scaling options
+###### method?
 
-###### method
-
-`string` = `'standard'`
-
-'standard' or 'minmax'
+`"standard"` \| `"minmax"` = `'standard'`
 
 #### Returns
 
@@ -960,33 +859,23 @@ this
 
 > **selectByCorrelation**(`options?`): `Recipe`
 
-Defined in: [ml/recipe.js:1384](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1384)
+Defined in: [ml/recipe.js:1282](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1282)
 
-Remove highly correlated features
+Drop features of `X` whose absolute correlation with another exceeds `threshold`.
 
 #### Parameters
 
 ##### options?
 
-Feature selection options
-
-###### threshold
+###### threshold?
 
 `number` = `0.95`
-
-Correlation threshold (default 0.95)
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.selectByCorrelation({ threshold: 0.9 });
-```
 
 ***
 
@@ -994,21 +883,17 @@ recipe.selectByCorrelation({ threshold: 0.9 });
 
 > **selectByVariance**(`options?`): `Recipe`
 
-Defined in: [ml/recipe.js:1299](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1299)
+Defined in: [ml/recipe.js:1200](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1200)
 
-Remove low-variance features
+Drop features of `X` whose variance is at most `threshold`.
 
 #### Parameters
 
 ##### options?
 
-Feature selection options
-
-###### threshold
+###### threshold?
 
 `number` = `0.0`
-
-Variance threshold (default 0.0)
 
 #### Returns
 
@@ -1016,45 +901,34 @@ Variance threshold (default 0.0)
 
 this
 
-#### Example
-
-```ts
-recipe.selectByVariance({ threshold: 0.01 });
-```
-
 ***
 
 ### split()
 
 > **split**(`options?`): `Recipe`
 
-Defined in: [ml/recipe.js:1495](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1495)
+Defined in: [ml/recipe.js:1399](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1399)
 
-Split data into train/test sets
+Split into train and test sets at `prep()`, before the other steps: they
+are fitted on the training rows and applied to the test rows.
 
 #### Parameters
 
 ##### options?
 
-Split options
-
-###### ratio
+###### ratio?
 
 `number` = `0.7`
 
-Training ratio (default 0.7)
+Training share
 
-###### seed
+###### seed?
 
 `number` = `null`
 
-Random seed
-
-###### shuffle
+###### shuffle?
 
 `boolean` = `true`
-
-Shuffle before split
 
 #### Returns
 
@@ -1068,15 +942,13 @@ this
 
 > **summary**(): `string`
 
-Defined in: [ml/recipe.js:1661](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1661)
+Defined in: [ml/recipe.js:1608](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1608)
 
-Get a summary of the recipe
+The steps as text.
 
 #### Returns
 
 `string`
-
-Recipe summary
 
 ***
 
@@ -1084,36 +956,27 @@ Recipe summary
 
 > **upsample**(`options?`): `Recipe`
 
-Defined in: [ml/recipe.js:1160](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L1160)
+Defined in: [ml/recipe.js:1062](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L1062)
 
-Upsample minority class for imbalanced classification
+Oversample minority classes of `y` by duplicating rows (training rows only:
+`bake()` and the test rows skip this step).
 
 #### Parameters
 
 ##### options?
 
-Upsampling options
-
-###### seed
+###### seed?
 
 `number` = `null`
 
-Random seed
-
-###### targetRatio
+###### targetRatio?
 
 `number` = `1.0`
 
-Target ratio of minority to majority (default 1.0 for balanced)
+Minority size as a share of the majority's
 
 #### Returns
 
 `Recipe`
 
 this
-
-#### Example
-
-```ts
-recipe.upsample({ targetRatio: 1.0, seed: 42 });
-```

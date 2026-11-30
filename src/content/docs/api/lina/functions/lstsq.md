@@ -4,7 +4,7 @@ title: "lstsq"
 
 > **lstsq**(`A`, `b`): `object`
 
-Defined in: [qr.js:128](https://github.com/tangent-to/lina/blob/b2d75c870931aa9ccc78651d5f88e37681f92092/src/qr.js#L128)
+Defined in: [qr.js:128](https://github.com/tangent-to/lina/blob/c15858b3a1898561513d669552f0e8c4b80cdd35/src/qr.js#L128)
 
 Least-squares solution of A x ≈ b via reduced QR.
 

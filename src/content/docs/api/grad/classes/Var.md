@@ -2,7 +2,7 @@
 title: "Var"
 ---
 
-Defined in: [tape.js:18](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L18)
+Defined in: [tape.js:27](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L27)
 
 A node in the computation graph.
 
@@ -10,9 +10,9 @@ A node in the computation graph.
 
 ### Constructor
 
-> **new Var**(`value`, `parents?`, `backward?`, `recompute?`, `spec?`): `Var`
+> **new Var**(`value`, `parents?`, `backward?`, `recompute?`, `spec?`, `reads?`): `Var`
 
-Defined in: [tape.js:35](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L35)
+Defined in: [tape.js:47](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L47)
 
 #### Parameters
 
@@ -51,7 +51,30 @@ recompute this node's forward
 
 ##### spec?
 
-`any` = `null`
+###### args?
+
+`any`[]
+
+###### list?
+
+`boolean`
+
+###### op
+
+`string`
+
+##### reads?
+
+which
+  values the backward closure reads; see node.
+
+###### inputs
+
+`boolean` \| `number`[]
+
+###### self
+
+`boolean`
 
 #### Returns
 
@@ -63,7 +86,7 @@ recompute this node's forward
 
 > **\_backward**: (`g`) => (`Float64Array`\<`ArrayBufferLike`\> \| ((`into`) => `void`))[]
 
-Defined in: [tape.js:38](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L38)
+Defined in: [tape.js:50](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L50)
 
 #### Parameters
 
@@ -81,7 +104,7 @@ Defined in: [tape.js:38](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **\_recompute**: () => `void`
 
-Defined in: [tape.js:39](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L39)
+Defined in: [tape.js:51](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L51)
 
 #### Returns
 
@@ -93,7 +116,7 @@ Defined in: [tape.js:39](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **grad**: `Float64Array`\<`ArrayBufferLike`\>
 
-Defined in: [tape.js:48](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L48)
+Defined in: [tape.js:67](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L67)
 
 ***
 
@@ -101,7 +124,27 @@ Defined in: [tape.js:48](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **parents**: `Var`[]
 
-Defined in: [tape.js:37](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L37)
+Defined in: [tape.js:49](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L49)
+
+***
+
+### reads
+
+> **reads**: `object`
+
+Defined in: [tape.js:65](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L65)
+
+Which values the backward closure reads: its parents' (`true`, or
+their indices) and its own. Null when not declared, which a plan
+takes to mean all of them.
+
+#### inputs
+
+> **inputs**: `boolean` \| `number`[]
+
+#### self
+
+> **self**: `boolean`
 
 ***
 
@@ -109,7 +152,7 @@ Defined in: [tape.js:37](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **spec**: `object`
 
-Defined in: [tape.js:46](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L46)
+Defined in: [tape.js:58](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L58)
 
 How to rebuild this node from its parents: the op's exported name and
 its static (non-Var) arguments. What lets a compiled plan be written
@@ -133,9 +176,23 @@ out as data and rebuilt elsewhere. Null on a leaf.
 
 > **value**: `Tensor`
 
-Defined in: [tape.js:36](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L36)
+Defined in: [tape.js:48](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L48)
 
 ## Accessors
+
+### \[VAR\_BRAND\]
+
+#### Get Signature
+
+> **get** **\[VAR\_BRAND\]**(): `boolean`
+
+Defined in: [tape.js:78](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L78)
+
+##### Returns
+
+`boolean`
+
+***
 
 ### data
 
@@ -143,7 +200,7 @@ Defined in: [tape.js:36](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **get** **data**(): `Float64Array`\<`ArrayBufferLike`\>
 
-Defined in: [tape.js:55](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L55)
+Defined in: [tape.js:74](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L74)
 
 ##### Returns
 
@@ -157,7 +214,7 @@ Defined in: [tape.js:55](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **get** **isScalar**(): `boolean`
 
-Defined in: [tape.js:60](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L60)
+Defined in: [tape.js:83](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L83)
 
 True for a rank-0 node, the only kind `backward()` can seed on its own.
 
@@ -173,7 +230,7 @@ True for a rank-0 node, the only kind `backward()` can seed on its own.
 
 > **get** **shape**(): `number`[]
 
-Defined in: [tape.js:51](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L51)
+Defined in: [tape.js:70](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L70)
 
 ##### Returns
 
@@ -185,7 +242,7 @@ Defined in: [tape.js:51](https://github.com/tangent-to/grad/blob/4956767689fc201
 
 > **backward**(`seed?`): `Var`
 
-Defined in: [tape.js:71](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tape.js#L71)
+Defined in: [tape.js:94](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tape.js#L94)
 
 Accumulate gradients through the graph, from this node backwards.
 

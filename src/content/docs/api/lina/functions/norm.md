@@ -4,7 +4,7 @@ title: "norm"
 
 > **norm**(`A`, `kind?`): `number`
 
-Defined in: [ops.js:168](https://github.com/tangent-to/lina/blob/b2d75c870931aa9ccc78651d5f88e37681f92092/src/ops.js#L168)
+Defined in: [ops.js:168](https://github.com/tangent-to/lina/blob/c15858b3a1898561513d669552f0e8c4b80cdd35/src/ops.js#L168)
 
 Matrix or vector norm.
 

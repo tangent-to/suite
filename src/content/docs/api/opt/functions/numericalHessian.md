@@ -4,17 +4,19 @@ title: "numericalHessian"
 
 > **numericalHessian**(`f`, `x`, `options?`): `number`[][]
 
-Defined in: [numdiff.js:78](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/numdiff.js#L78)
+Defined in: [numdiff.js:83](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/numdiff.js#L83)
 
-Central finite-difference Hessian of a scalar function.
+Approximate the Hessian of a scalar function by central finite differences.
+
+Per-component step h_j = step * max(1, |x_j|).
 
 ## Parameters
 
 ### f
 
-`Function`
+(`x`) => `number`
 
-(x: Array<number>) => number
+Scalar function
 
 ### x
 

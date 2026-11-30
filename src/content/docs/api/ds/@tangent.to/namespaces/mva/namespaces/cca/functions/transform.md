@@ -2,9 +2,9 @@
 title: "transform"
 ---
 
-> **transform**(`model`, `X`, `Y`, `options?`): `any`
+> **transform**(`model`, `X`, `Y?`, `options?`): `any`
 
-Defined in: [mva/cca.js:260](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/cca.js#L260)
+Defined in: [mva/cca.js:262](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/cca.js#L262)
 
 Project new X and Y data onto their fitted canonical variates
 
@@ -18,15 +18,16 @@ Fitted CCA model
 
 ### X
 
-`number`[][]
+`any`
 
-New X data matrix (n × p)
+New X data matrix (n × p), or `{ data, X }`; or a table
+  `{ data, X, Y }` for both sets, as `fit` takes (then no `Y`)
 
-### Y
+### Y?
 
-`number`[][]
+`any`
 
-New Y data matrix (n × q)
+New Y data matrix (n × q), or `{ data, Y }`
 
 ### options?
 

@@ -2,9 +2,11 @@
 title: "RMSProp"
 ---
 
-Defined in: [compat.js:85](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L85)
+Defined in: [compat.js:136](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L136)
 
-RMSProp Optimizer
+RMSProp as a `tangent/ds`-style optimizer object: `minimize(lossFn, x0)` returns `{x, history}`.
+
+New code can call `rmsprop` or `minimize` directly.
 
 ## Extends
 
@@ -16,11 +18,47 @@ RMSProp Optimizer
 
 > **new RMSProp**(`options?`): `RMSProp`
 
-Defined in: [compat.js:86](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L86)
+Defined in: [compat.js:146](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L146)
 
 #### Parameters
 
 ##### options?
+
+###### decay?
+
+`number`
+
+Decay of the running mean of squared gradients
+
+###### epsilon?
+
+`number`
+
+Added to the denominator
+
+###### learningRate?
+
+`number`
+
+Step size
+
+###### maxIter?
+
+`number`
+
+Maximum iterations
+
+###### tol?
+
+`number`
+
+Convergence tolerance on the gradient norm
+
+###### verbose?
+
+`boolean`
+
+Log progress every 100 iterations
 
 #### Returns
 
@@ -34,25 +72,25 @@ Defined in: [compat.js:86](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### decay
 
-> **decay**: `any`
+> **decay**: `number`
 
-Defined in: [compat.js:88](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L88)
+Defined in: [compat.js:148](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L148)
 
 ***
 
 ### epsilon
 
-> **epsilon**: `any`
+> **epsilon**: `number`
 
-Defined in: [compat.js:89](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L89)
+Defined in: [compat.js:149](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L149)
 
 ***
 
 ### learningRate
 
-> **learningRate**: `any`
+> **learningRate**: `number`
 
-Defined in: [compat.js:17](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L17)
+Defined in: [compat.js:24](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L24)
 
 #### Inherited from
 
@@ -62,9 +100,9 @@ Defined in: [compat.js:17](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### maxIter
 
-> **maxIter**: `any`
+> **maxIter**: `number`
 
-Defined in: [compat.js:18](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L18)
+Defined in: [compat.js:25](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L25)
 
 #### Inherited from
 
@@ -74,9 +112,9 @@ Defined in: [compat.js:18](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### tol
 
-> **tol**: `any`
+> **tol**: `number`
 
-Defined in: [compat.js:19](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L19)
+Defined in: [compat.js:26](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L26)
 
 #### Inherited from
 
@@ -86,9 +124,9 @@ Defined in: [compat.js:19](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ### verbose
 
-> **verbose**: `any`
+> **verbose**: `boolean`
 
-Defined in: [compat.js:20](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L20)
+Defined in: [compat.js:27](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L27)
 
 #### Inherited from
 
@@ -100,7 +138,7 @@ Defined in: [compat.js:20](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 > **\_options**(`options`): `object`
 
-Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L34)
+Defined in: [compat.js:41](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L41)
 
 #### Parameters
 
@@ -114,7 +152,7 @@ Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ##### learningRate
 
-> **learningRate**: `any`
+> **learningRate**: `number`
 
 ##### maxIter
 
@@ -126,7 +164,7 @@ Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 ##### verbose
 
-> **verbose**: `any`
+> **verbose**: `boolean`
 
 #### Inherited from
 
@@ -138,33 +176,43 @@ Defined in: [compat.js:34](https://github.com/tangent-to/opt/blob/ef719b00d73e8b
 
 > **minimize**(`lossFn`, `x0`, `options?`): `object`
 
-Defined in: [compat.js:92](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/compat.js#L92)
+Defined in: [compat.js:162](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/compat.js#L162)
 
-Minimize a loss function
+Minimize `lossFn` from `x0`.
 
 #### Parameters
 
 ##### lossFn
 
-`any`
+(`x`) => `number` \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `loss`: `number`; \} \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `value`: `number`; \}
 
-Function that returns {loss, gradient}
+Objective; usually `{loss, gradient}`, finite differences for a number
 
 ##### x0
 
-`any`
+`number`[]
 
 Initial parameters
 
 ##### options?
 
-Additional options
+Overrides for this call
+
+###### maxIter?
+
+`number`
+
+Maximum iterations
+
+###### tol?
+
+`number`
+
+Gradient-norm tolerance
 
 #### Returns
 
 `object`
-
-{x, history}
 
 ##### history
 
@@ -172,15 +220,15 @@ Additional options
 
 ###### history.gradNorm
 
-> **gradNorm**: `any`
+> **gradNorm**: `number`[]
 
 ###### history.loss
 
-> **loss**: `any`
+> **loss**: `number`[]
 
 ##### x
 
-> **x**: `any`
+> **x**: `number`[]
 
 #### Overrides
 

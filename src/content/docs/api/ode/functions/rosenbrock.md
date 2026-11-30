@@ -4,7 +4,7 @@ title: "rosenbrock"
 
 > **rosenbrock**(`f`, `tSpan`, `y0`, `options?`): `object`
 
-Defined in: [rosenbrock.js:131](https://github.com/tangent-to/ode/blob/fa5990adf6915abfe95f8767a2b159eeabde5ff9/src/rosenbrock.js#L131)
+Defined in: [rosenbrock.js:131](https://github.com/tangent-to/ode/blob/f55f6f2aca1f6abc1806494acf059327d1603d02/src/rosenbrock.js#L131)
 
 Integrate the stiff system y' = f(t, y) with an adaptive 4(3)
 Rosenbrock-Wanner method (Kaps-Rentrop with Shampine's coefficients).

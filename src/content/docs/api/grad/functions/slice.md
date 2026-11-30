@@ -2,9 +2,9 @@
 title: "slice"
 ---
 
-> **slice**(`aIn`, `start`, `size`): `Var`
+> **slice**(`aIn`, `start`, `size`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:980](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L980)
+Defined in: [ops.js:1228](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L1228)
 
 Extract a contiguous block along every axis — the differentiable form of
 `rows.slice(...).map((r) => r.slice(...))`, at any rank.
@@ -22,7 +22,7 @@ would otherwise cost O(T²) in the reverse pass.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 ### start
 
@@ -38,4 +38,4 @@ extent per axis
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)

@@ -2,9 +2,18 @@
 title: "chi2"
 ---
 
-> `const` **chi2**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"chi2"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dk`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **chi2**: [`Distribution`](../interfaces/Distribution.md)\<\{ `k`: `number`; \}, \{ `dk`: `number`; `dx`: `number`; \}\>
 
-Defined in: [chi2.js:41](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/chi2.js#L41)
+Defined in: [chi2.js:49](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/chi2.js#L49)
 
-Chi-squared distribution, parameterized {k} with degrees of freedom k > 0.
-Support is (0, infinity).
+Chi-squared distribution with `k` > 0 degrees of freedom (not necessarily an
+integer).
+
+Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+chi2.quantile(0.95, { k: 3 }); // 7.814727903251177
+```

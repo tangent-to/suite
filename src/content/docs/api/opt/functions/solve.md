@@ -4,9 +4,9 @@ title: "solve"
 
 > **solve**(`A`, `b`): `number`[]
 
-Defined in: [linsolve.js:17](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/linsolve.js#L17)
+Defined in: [linsolve.js:17](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/linsolve.js#L17)
 
-Solve the linear system A x = b.
+Solve the linear system A x = b by Gaussian elimination with scaled partial pivoting.
 
 ## Parameters
 

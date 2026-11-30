@@ -4,44 +4,92 @@ title: "default"
 
 > **default**: `object`
 
-Defined in: [index.js:72](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/index.js#L72)
+Defined in: [index.js:133](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/index.js#L133)
 
 Default export: every distribution by name, the `distributions` registry,
-`createRng`, and the `special` namespace, bundled for a single import.
+`createRng`, `special`, `help` and `version`, bundled for a single import.
 
 ## Type Declaration
 
 ### bernoulli
 
-> **bernoulli**: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"bernoulli"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dp`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `0` \| `1`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **bernoulli**: [`Distribution`](../interfaces/Distribution.md)\<\{ `p`: `number`; \}, \{ `dp`: `number`; \}\>
+
+Bernoulli distribution: 1 with probability `p`, else 0, with `p` in [0, 1].
+
+Support: {0, 1}. Discrete: logpdf and pdf are the log pmf and pmf, and
+dlogpdf has no dx. A `Distribution`: logpdf, pdf, cdf, quantile, dlogpdf,
+logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+bernoulli.pdf(1, { p: 0.3 }); // 0.29999999999999993
+```
 
 ### beta
 
-> **beta**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"beta"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **beta**: [`Distribution`](../interfaces/Distribution.md)\<\{ `alpha`: `number`; `beta`: `number`; \}, \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}\>
 
-Beta distribution, parameterized {alpha, beta} with shape parameters
-alpha > 0 and beta > 0. Support is the open interval (0, 1).
+Beta distribution with shape parameters `alpha` > 0 and `beta` > 0 (mean
+alpha/(alpha+beta)).
+
+Support: (0, 1). A `Distribution`: logpdf, pdf, cdf, quantile, dlogpdf,
+logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+beta.cdf(0.5, { alpha: 2, beta: 3 }); // 0.6875000000000007
+```
 
 ### binomial
 
-> **binomial**: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"binomial"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dp`: `number`; \}; `logpdf`: `number`; `mean`: `number`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `any`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **binomial**: [`Distribution`](../interfaces/Distribution.md)\<\{ `n`: `number`; `p`: `number`; \}, \{ `dp`: `number`; \}\>
 
-Binomial distribution: successes in n independent trials. Parameterized
-{n, p} with trial count n and success probability p in [0, 1]. Support is
-the integers {0, 1, ..., n}.
+Binomial distribution: successes in `n` independent trials (`n` a
+non-negative integer), each succeeding with probability `p` in [0, 1].
+
+Support: {0, 1, ..., n}. Discrete: logpdf and pdf are the log pmf and pmf,
+and dlogpdf gives only dp (no dx, no dn). A `Distribution`: logpdf, pdf,
+cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+support, validate.
+
+#### Example
+
+```ts
+binomial.cdf(3, { n: 10, p: 0.5 }); // 0.17187500000000025
+```
 
 ### chi2
 
-> **chi2**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"chi2"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dk`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **chi2**: [`Distribution`](../interfaces/Distribution.md)\<\{ `k`: `number`; \}, \{ `dk`: `number`; `dx`: `number`; \}\>
 
-Chi-squared distribution, parameterized {k} with degrees of freedom k > 0.
-Support is (0, infinity).
+Chi-squared distribution with `k` > 0 degrees of freedom (not necessarily an
+integer).
+
+Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+chi2.quantile(0.95, { k: 3 }); // 7.814727903251177
+```
 
 ### createRng
 
-> **createRng**: (`seed?`) => `any`
+> **createRng**: (`seed?`) => [`Rng`](../interfaces/Rng.md)
 
-Create a seedable RNG.
+Create a seeded random number generator, the `rng` that `sample` and
+`sampleN` take.
+
+xoshiro128** seeded through splitmix32: deterministic across platforms,
+fast, and good enough for statistical simulation (not for cryptography).
+
+`getState()` returns the generator's position as plain JSON data, and
+`setState(state)` puts a generator there, so a long computation (a training
+run) can stop, be saved, and resume drawing exactly where it left off.
 
 #### Parameters
 
@@ -49,66 +97,177 @@ Create a seedable RNG.
 
 `number` = `...`
 
-Any finite number; omit for a time-based seed
+any number, reduced to an unsigned
+  32-bit integer (`seed >>> 0`)
 
 #### Returns
 
-`any`
+[`Rng`](../interfaces/Rng.md)
 
-{float, int, normal, seed}
+`{ float, int, normal, seed, getState, setState }`
+
+#### Example
+
+```ts
+const rng = createRng(42);
+rng.float();                          // 0.15377165154351735
+normal.sampleN({ mu: 0, sigma: 1 }, rng, 1000); // 1000 draws, the same on every run
+```
 
 ### distributions
 
-> **distributions**: `Readonly`\<\{ `bernoulli`: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"bernoulli"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dp`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `0` \| `1`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `beta`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"beta"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `binomial`: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"binomial"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dp`: `number`; \}; `logpdf`: `number`; `mean`: `number`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `any`[]; `validate`: `void`; `variance`: `number`; \}\>; `chi2`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"chi2"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dk`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `exponential`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"exponential"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dlambda`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `f`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"f"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dd1`: `number`; `dd2`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `gamma`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"gamma"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `halfnormal`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"halfnormal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dsigma`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `lognormal`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"lognormal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `normal`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"normal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `mean`: `any`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `poisson`: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"poisson"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dlambda`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `any`; \}\>; `studentT`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"studentT"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dnu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>; `uniform`: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"uniform"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dhigh`: `number`; `dlow`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `any`[]; `validate`: `void`; `variance`: `number`; \}\>; \}\>
+> **distributions**: `Readonly`\<\{ `bernoulli`: [`Distribution`](../interfaces/Distribution.md)\<\{ `p`: `number`; \}, \{ `dp`: `number`; \}\>; `beta`: [`Distribution`](../interfaces/Distribution.md)\<\{ `alpha`: `number`; `beta`: `number`; \}, \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}\>; `binomial`: [`Distribution`](../interfaces/Distribution.md)\<\{ `n`: `number`; `p`: `number`; \}, \{ `dp`: `number`; \}\>; `chi2`: [`Distribution`](../interfaces/Distribution.md)\<\{ `k`: `number`; \}, \{ `dk`: `number`; `dx`: `number`; \}\>; `exponential`: [`Distribution`](../interfaces/Distribution.md)\<\{ `lambda`: `number`; \}, \{ `dlambda`: `number`; `dx`: `number`; \}\>; `f`: [`Distribution`](../interfaces/Distribution.md)\<\{ `d1`: `number`; `d2`: `number`; \}, \{ `dd1`: `number`; `dd2`: `number`; `dx`: `number`; \}\>; `gamma`: [`Distribution`](../interfaces/Distribution.md)\<\{ `alpha`: `number`; `beta`: `number`; \}, \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}\>; `halfnormal`: [`Distribution`](../interfaces/Distribution.md)\<\{ `sigma`: `number`; \}, \{ `dsigma`: `number`; `dx`: `number`; \}\>; `lognormal`: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>; `normal`: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>; `poisson`: [`Distribution`](../interfaces/Distribution.md)\<\{ `lambda`: `number`; \}, \{ `dlambda`: `number`; \}\>; `studentT`: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `nu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dnu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>; `uniform`: [`Distribution`](../interfaces/Distribution.md)\<\{ `high`: `number`; `low`: `number`; \}, \{ `dhigh`: `number`; `dlow`: `number`; `dx`: `number`; \}\>; \}\>
 
-Registry of all distributions keyed by name, for dynamic lookup
-(e.g. model specifications that name distributions as strings).
+Every distribution, keyed by its name, for looking one up from a string.
+
+#### Example
+
+```ts
+distributions['gamma'].mean({ alpha: 2, beta: 0.5 }); // 4
+```
 
 ### exponential
 
-> **exponential**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"exponential"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dlambda`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **exponential**: [`Distribution`](../interfaces/Distribution.md)\<\{ `lambda`: `number`; \}, \{ `dlambda`: `number`; `dx`: `number`; \}\>
+
+Exponential distribution with rate `lambda` > 0 (mean 1/lambda; not the
+scale).
+
+Support: [0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+exponential.cdf(1, { lambda: 2 }); // 0.8646647167633873
+```
 
 ### f
 
-> **f**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"f"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dd1`: `number`; `dd2`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **f**: [`Distribution`](../interfaces/Distribution.md)\<\{ `d1`: `number`; `d2`: `number`; \}, \{ `dd1`: `number`; `dd2`: `number`; `dx`: `number`; \}\>
 
-F distribution, parameterized {d1, d2} with numerator and denominator
-degrees of freedom d1 > 0 and d2 > 0. Support is (0, infinity).
+F (Fisher-Snedecor) distribution with numerator and denominator degrees of
+freedom `d1` > 0 and `d2` > 0.
+
+Support: (0, Infinity). The mean is NaN for d2 <= 2; the variance is
+Infinity for 2 < d2 <= 4 and NaN for d2 <= 2. A `Distribution`: logpdf, pdf,
+cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+support, validate.
+
+#### Example
+
+```ts
+f.cdf(3, { d1: 5, d2: 10 }); // 0.9344424379061559
+```
 
 ### gamma
 
-> **gamma**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"gamma"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **gamma**: [`Distribution`](../interfaces/Distribution.md)\<\{ `alpha`: `number`; `beta`: `number`; \}, \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}\>
 
-Gamma distribution, parameterized {alpha, beta} with shape alpha > 0 and
-rate beta > 0. Support is (0, infinity).
+Gamma distribution with shape `alpha` > 0 and rate `beta` > 0 (mean
+alpha/beta; scipy's scale is 1/beta).
+
+Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+gamma.quantile(0.95, { alpha: 2, beta: 0.5 }); // 9.487729036781156
+```
 
 ### halfnormal
 
-> **halfnormal**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"halfnormal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dsigma`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **halfnormal**: [`Distribution`](../interfaces/Distribution.md)\<\{ `sigma`: `number`; \}, \{ `dsigma`: `number`; `dx`: `number`; \}\>
 
-Half-normal distribution, the absolute value of a zero-mean normal.
-Parameterized {sigma} with scale sigma > 0. Support is [0, infinity).
+Half-normal distribution: |Z| with Z ~ Normal(0, `sigma`), `sigma` > 0 the
+standard deviation of Z.
+
+Support: [0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+halfnormal.mean({ sigma: 1 }); // 0.7978845608028654, sigma * sqrt(2/pi)
+```
+
+### help
+
+> **help**: (`name?`) => `Promise`\<`string`\>
+
+This package's documentation, for where the README is out of reach, such
+as a notebook, and for coding assistants.
+
+#### Parameters
+
+##### name?
+
+`string`
+
+an export, such as `'normal'`
+
+#### Returns
+
+`Promise`\<`string`\>
+
+its declaration, options and examples; without
+  `name`, the overview and a line per export
+
+#### Example
+
+```ts
+await help();           // overview and index
+await help('normal');  // one export in full
+```
 
 ### lognormal
 
-> **lognormal**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"lognormal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **lognormal**: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>
 
-Log-normal distribution: exp(X) where X ~ Normal(mu, sigma). Parameterized
-{mu, sigma} with sigma > 0. Support is (0, infinity).
+Log-normal distribution: ln X ~ Normal(`mu`, `sigma`), so `mu` and
+`sigma` > 0 are the mean and standard deviation of ln X, not of X.
+
+Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+lognormal.mean({ mu: 0, sigma: 1 }); // 1.6487212707001282, exp(mu + sigma^2/2)
+```
 
 ### normal
 
-> **normal**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"normal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `mean`: `any`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **normal**: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>
 
-Normal (Gaussian) distribution, parameterized {mu, sigma} with mean mu and
-standard deviation sigma > 0. Support is the whole real line.
+Normal (Gaussian) distribution with mean `mu` and standard deviation
+`sigma` > 0 (not the variance).
+
+Support: the real line. A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+normal.cdf(1.96, { mu: 0, sigma: 1 }); // 0.9750021048517796
+```
 
 ### poisson
 
-> **poisson**: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"poisson"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dlambda`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `any`; \}\>
+> **poisson**: [`Distribution`](../interfaces/Distribution.md)\<\{ `lambda`: `number`; \}, \{ `dlambda`: `number`; \}\>
 
-Poisson distribution, parameterized {lambda} with rate lambda > 0. Support
-is the non-negative integers {0, 1, 2, ...}.
+Poisson distribution with rate (and mean) `lambda` > 0.
+
+Support: {0, 1, 2, ...}. Discrete: logpdf and pdf are the log pmf and pmf,
+and dlogpdf has no dx. A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+poisson.cdf(2, { lambda: 3 }); // 0.4231900811268444
+```
 
 ### special
 
@@ -127,11 +286,40 @@ enforces this.
 
 ### studentT
 
-> **studentT**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"studentT"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dnu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **studentT**: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `nu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dnu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>
 
-Student's t distribution, parameterized {nu} with degrees of freedom nu > 0.
-Support is the whole real line.
+Student's t distribution with `nu` > 0 degrees of freedom, location `mu` and
+scale `sigma` > 0 (not the standard deviation).
+
+Support: the real line. The mean is NaN for nu <= 1; the variance, sigma^2
+nu/(nu-2), is Infinity for 1 < nu <= 2 and NaN for nu <= 1. A
+`Distribution`: logpdf, pdf, cdf, quantile, dlogpdf, logDensity, sample,
+sampleN, mean, variance, support, validate.
+
+#### Example
+
+```ts
+studentT.quantile(0.975, { nu: 10, mu: 0, sigma: 1 }); // 2.228138851986275
+```
 
 ### uniform
 
-> **uniform**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"uniform"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dhigh`: `number`; `dlow`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `any`[]; `validate`: `void`; `variance`: `number`; \}\>
+> **uniform**: [`Distribution`](../interfaces/Distribution.md)\<\{ `high`: `number`; `low`: `number`; \}, \{ `dhigh`: `number`; `dlow`: `number`; `dx`: `number`; \}\>
+
+Continuous uniform distribution on [`low`, `high`], with `low` < `high`.
+
+Support: [low, high], endpoints included. A `Distribution`: logpdf, pdf,
+cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+support, validate.
+
+#### Example
+
+```ts
+uniform.quantile(0.25, { low: 0, high: 10 }); // 2.5
+```
+
+### version
+
+> **version**: `string`
+
+This package's version.

@@ -4,9 +4,9 @@ title: "plotPartialDependence"
 
 > **plotPartialDependence**(`pdResult`, `options?`): `any`
 
-Defined in: [plot/utils.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/utils.js#L139)
+Defined in: [plot/utils.js:134](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/utils.js#L134)
 
-Generate partial dependence plot configuration
+Partial dependence curve, as a plot specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -14,16 +14,26 @@ Generate partial dependence plot configuration
 
 `any`
 
-Result from partialDependence()
+`ml.interpret.partialDependence()`'s result
 
 ### options?
 
-`any` = `{}`
+Defaults 640, 400, the feature
 
-{width, height, featureName}
+#### featureName?
+
+`string` = `null`
+
+#### height?
+
+`number` = `400`
+
+#### width?
+
+`number` = `640`
 
 ## Returns
 
 `any`
 
-Plot configuration
+Plot specification with a `show(Plot)` method

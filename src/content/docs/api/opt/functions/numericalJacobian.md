@@ -4,18 +4,19 @@ title: "numericalJacobian"
 
 > **numericalJacobian**(`f`, `x`, `options?`): `number`[][]
 
-Defined in: [numdiff.js:42](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/numdiff.js#L42)
+Defined in: [numdiff.js:45](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/numdiff.js#L45)
 
-Central finite-difference Jacobian of a vector-valued function.
+Approximate the Jacobian of a vector-valued function by central finite differences.
+
 Per-component step h_j = step * max(1, |x_j|).
 
 ## Parameters
 
 ### f
 
-`Function`
+(`x`) => `ArrayLike`\<`number`\>
 
-(x: Array<number>) => Array<number> of length m
+Function returning m values
 
 ### x
 
@@ -35,4 +36,4 @@ Relative step size
 
 `number`[][]
 
-m-by-n Jacobian
+m-by-n Jacobian, `J[i][j] = d f_i / d x_j`

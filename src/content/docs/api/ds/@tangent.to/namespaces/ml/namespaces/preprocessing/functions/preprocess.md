@@ -4,7 +4,7 @@ title: "preprocess"
 
 > **preprocess**(`options`): `any`
 
-Defined in: [ml/preprocessing.js:935](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L935)
+Defined in: [ml/preprocessing.js:937](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L937)
 
 Declarative preprocessing pipeline for tabular data
 Handles numeric parsing, data validation, and categorical encoding in one step

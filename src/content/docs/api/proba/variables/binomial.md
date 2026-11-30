@@ -2,10 +2,20 @@
 title: "binomial"
 ---
 
-> `const` **binomial**: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"binomial"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dp`: `number`; \}; `logpdf`: `number`; `mean`: `number`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `any`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **binomial**: [`Distribution`](../interfaces/Distribution.md)\<\{ `n`: `number`; `p`: `number`; \}, \{ `dp`: `number`; \}\>
 
-Defined in: [binomial.js:15](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/binomial.js#L15)
+Defined in: [binomial.js:24](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/binomial.js#L24)
 
-Binomial distribution: successes in n independent trials. Parameterized
-{n, p} with trial count n and success probability p in [0, 1]. Support is
-the integers {0, 1, ..., n}.
+Binomial distribution: successes in `n` independent trials (`n` a
+non-negative integer), each succeeding with probability `p` in [0, 1].
+
+Support: {0, 1, ..., n}. Discrete: logpdf and pdf are the log pmf and pmf,
+and dlogpdf gives only dp (no dx, no dn). A `Distribution`: logpdf, pdf,
+cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+support, validate.
+
+## Example
+
+```ts
+binomial.cdf(3, { n: 10, p: 0.5 }); // 0.17187500000000025
+```

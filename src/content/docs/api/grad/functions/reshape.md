@@ -2,9 +2,9 @@
 title: "reshape"
 ---
 
-> **reshape**(`aIn`, `shape`): `Var`
+> **reshape**(`aIn`, `shape`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:947](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L947)
+Defined in: [ops.js:1194](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L1194)
 
 Reinterpret a tensor's shape without moving data. Row-major order is
 preserved, so a length-6 vector becomes a 2×3 matrix reading left to right,
@@ -21,7 +21,7 @@ one matmul apply a weight matrix to every time step of every sequence.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 ### shape
 
@@ -31,4 +31,4 @@ positive integers holding the same element count
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)

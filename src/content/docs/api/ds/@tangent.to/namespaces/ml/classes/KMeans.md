@@ -2,7 +2,26 @@
 title: "KMeans"
 ---
 
-Defined in: [ml/estimators/KMeans.js:17](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L17)
+Defined in: [ml/estimators/KMeans.js:34](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L34)
+
+K-means clustering (Lloyd's algorithm, k-means++ start, Euclidean distance).
+
+Fit on numeric rows, `fit(X)`, or on a table (an array of row objects, or an
+Arquero table), `fit({ data, columns })`. After `fit`: `labels` (cluster per
+row, 0 to k - 1), `centroids`, `inertia` (within-cluster sum of squares),
+`iterations`, `converged` (all also in `model`).
+
+## Example
+
+```ts
+const rows = [{ x: 1, y: 1.1 }, { x: 1.2, y: 0.9 }, { x: 1, y: 1.1 },
+  { x: 5, y: 5.1 }, { x: 5.1, y: 4.9 }, { x: 5, y: 5.1 }];
+const km = new ml.KMeans({ k: 2, seed: 1 });
+km.fit({ data: rows, columns: ['x', 'y'] });
+km.labels;                    // [0, 0, 0, 1, 1, 1]
+km.centroids;                 // [[1.07, 1.03], [5.03, 5.03]]
+km.predict([[1, 1], [5, 5]]); // [0, 1]
+```
 
 ## Extends
 
@@ -14,15 +33,35 @@ Defined in: [ml/estimators/KMeans.js:17](https://github.com/tangent-to/ds/blob/6
 
 > **new KMeans**(`params?`): `KMeans`
 
-Defined in: [ml/estimators/KMeans.js:21](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L21)
+Defined in: [ml/estimators/KMeans.js:42](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L42)
 
 #### Parameters
 
 ##### params?
 
-`any` = `{}`
+###### k?
 
-{ k, maxIter, tol, seed }
+`number` = `3`
+
+Number of clusters
+
+###### maxIter?
+
+`number` = `300`
+
+Maximum iterations
+
+###### seed?
+
+`number` = `null`
+
+Seed of the k-means++ start; `null` uses `Math.random`
+
+###### tol?
+
+`number` = `1e-4`
+
+Stop when the inertia changes by less than this
 
 #### Returns
 
@@ -38,7 +77,7 @@ Defined in: [ml/estimators/KMeans.js:21](https://github.com/tangent-to/ds/blob/6
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -50,7 +89,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -62,7 +101,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **centroids**: `any`
 
-Defined in: [ml/estimators/KMeans.js:85](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L85)
+Defined in: [ml/estimators/KMeans.js:97](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L97)
 
 ***
 
@@ -70,7 +109,7 @@ Defined in: [ml/estimators/KMeans.js:85](https://github.com/tangent-to/ds/blob/6
 
 > **converged**: `any`
 
-Defined in: [ml/estimators/KMeans.js:88](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L88)
+Defined in: [ml/estimators/KMeans.js:100](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L100)
 
 ***
 
@@ -78,7 +117,7 @@ Defined in: [ml/estimators/KMeans.js:88](https://github.com/tangent-to/ds/blob/6
 
 > **fitted**: `boolean`
 
-Defined in: [ml/estimators/KMeans.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L30)
+Defined in: [ml/estimators/KMeans.js:51](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L51)
 
 #### Inherited from
 
@@ -90,7 +129,7 @@ Defined in: [ml/estimators/KMeans.js:30](https://github.com/tangent-to/ds/blob/6
 
 > **inertia**: `any`
 
-Defined in: [ml/estimators/KMeans.js:86](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L86)
+Defined in: [ml/estimators/KMeans.js:98](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L98)
 
 ***
 
@@ -98,15 +137,15 @@ Defined in: [ml/estimators/KMeans.js:86](https://github.com/tangent-to/ds/blob/6
 
 > **iterations**: `any`
 
-Defined in: [ml/estimators/KMeans.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L87)
+Defined in: [ml/estimators/KMeans.js:99](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L99)
 
 ***
 
 ### k
 
-> **k**: `any`
+> **k**: `number`
 
-Defined in: [ml/estimators/KMeans.js:23](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L23)
+Defined in: [ml/estimators/KMeans.js:44](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L44)
 
 ***
 
@@ -114,15 +153,15 @@ Defined in: [ml/estimators/KMeans.js:23](https://github.com/tangent-to/ds/blob/6
 
 > **labels**: `any`
 
-Defined in: [ml/estimators/KMeans.js:84](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L84)
+Defined in: [ml/estimators/KMeans.js:96](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L96)
 
 ***
 
 ### maxIter
 
-> **maxIter**: `any`
+> **maxIter**: `number`
 
-Defined in: [ml/estimators/KMeans.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L24)
+Defined in: [ml/estimators/KMeans.js:45](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L45)
 
 ***
 
@@ -130,7 +169,7 @@ Defined in: [ml/estimators/KMeans.js:24](https://github.com/tangent-to/ds/blob/6
 
 > **model**: `any`
 
-Defined in: [ml/estimators/KMeans.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L29)
+Defined in: [ml/estimators/KMeans.js:50](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L50)
 
 ***
 
@@ -138,7 +177,7 @@ Defined in: [ml/estimators/KMeans.js:29](https://github.com/tangent-to/ds/blob/6
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -148,17 +187,17 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 ### seed
 
-> **seed**: `any`
+> **seed**: `number`
 
-Defined in: [ml/estimators/KMeans.js:26](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L26)
+Defined in: [ml/estimators/KMeans.js:47](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L47)
 
 ***
 
 ### tol
 
-> **tol**: `any`
+> **tol**: `number`
 
-Defined in: [ml/estimators/KMeans.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L25)
+Defined in: [ml/estimators/KMeans.js:46](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L46)
 
 ## Methods
 
@@ -166,7 +205,7 @@ Defined in: [ml/estimators/KMeans.js:25](https://github.com/tangent-to/ds/blob/6
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -200,7 +239,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -220,7 +259,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -238,15 +277,10 @@ Clear all warnings
 
 > **fit**(`X`, `opts?`): `KMeans`
 
-Defined in: [ml/estimators/KMeans.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L49)
+Defined in: [ml/estimators/KMeans.js:61](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L61)
 
-Fit the KMeans model.
-
-Accepts:
- - numeric input: fit(Xarray, { k, maxIter, tol, seed })
- - declarative input: fit({ data: tableLike, columns: ['c1','c2'], k, ... })
-
-Returns this.
+Fit the model: `fit(X)` on numeric rows, or `fit({ data, columns })` on a table
+(rows missing a value in `columns` are dropped). One run from one k-means++ start.
 
 #### Parameters
 
@@ -254,41 +288,31 @@ Returns this.
 
 `any`
 
-Feature matrix (n samples × p features), or a declarative options object ({ data, columns, k, ... }).
+Numeric rows, or `{ data, columns }` (may also override `k`, ...)
 
 ##### opts?
 
-Optional fitting overrides for the positional numeric form.
+Overrides, with numeric rows
 
 ###### k?
 
 `number`
 
-Number of clusters.
-
 ###### maxIter?
 
 `number`
-
-Maximum number of iterations.
 
 ###### seed?
 
 `number`
 
-Random seed for centroid initialization.
-
 ###### tol?
 
 `number`
 
-Convergence tolerance.
-
 #### Returns
 
 `KMeans`
-
-The fitted estimator (for chaining).
 
 #### Overrides
 
@@ -300,7 +324,7 @@ The fitted estimator (for chaining).
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -320,7 +344,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -338,7 +362,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -358,7 +382,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -378,7 +402,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -406,7 +430,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -424,7 +448,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -442,13 +466,9 @@ Check if model is fitted
 
 > **predict**(`X`): `number`[]
 
-Defined in: [ml/estimators/KMeans.js:103](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L103)
+Defined in: [ml/estimators/KMeans.js:111](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L111)
 
-Predict cluster labels for new data.
-
-Accepts:
- - numeric array: predict([[x1,x2], [x1,x2], ...])
- - declarative: predict({ data: tableLike, columns: ['c1','c2'], omit_missing: true })
+Nearest centroid of each new row.
 
 #### Parameters
 
@@ -456,13 +476,13 @@ Accepts:
 
 `any`
 
-Feature matrix to assign, or a declarative options object ({ data, columns, ... }).
+Numeric rows, or `{ data, columns }`
 
 #### Returns
 
 `number`[]
 
-Predicted cluster labels (one integer index per sample).
+Cluster labels
 
 #### Overrides
 
@@ -474,7 +494,7 @@ Predicted cluster labels (one integer index per sample).
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -494,7 +514,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `KMeans`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -518,13 +538,9 @@ Set parameters (mutates instance).
 
 > **silhouetteScore**(`X`, `labels?`): `number`
 
-Defined in: [ml/estimators/KMeans.js:127](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L127)
+Defined in: [ml/estimators/KMeans.js:134](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L134)
 
-Compute silhouette score for given X and labels (or use fitted labels if omitted).
-
-Accepts:
- - numeric X array, and optional labels array
- - declarative object { data, columns } will be prepared
+Mean silhouette width of a clustering of `X`, by default the fitted labels.
 
 #### Parameters
 
@@ -532,13 +548,19 @@ Accepts:
 
 `any`
 
+Numeric rows, or `{ data, columns }`
+
 ##### labels?
 
-`any` = `null`
+`number`[] = `null`
+
+Cluster labels; defaults to `labels`
 
 #### Returns
 
 `number`
+
+Between -1 and 1; higher is better separated
 
 ***
 
@@ -546,9 +568,9 @@ Accepts:
 
 > **summary**(): `object`
 
-Defined in: [ml/estimators/KMeans.js:149](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L149)
+Defined in: [ml/estimators/KMeans.js:157](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L157)
 
-Convenience: return summary stats for fitted model
+The fit in one object.
 
 #### Returns
 
@@ -556,53 +578,37 @@ Convenience: return summary stats for fitted model
 
 ##### centroids
 
-> **centroids**: `any`
+> **centroids**: `number`[][]
 
 ##### converged
 
-> **converged**: `any`
+> **converged**: `boolean`
 
 ##### inertia
 
-> **inertia**: `any`
+> **inertia**: `number`
 
 ##### iterations
 
-> **iterations**: `any`
+> **iterations**: `number`
 
 ##### k
 
-> **k**: `any`
+> **k**: `number`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [ml/estimators/KMeans.js:163](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L163)
+Defined in: [ml/estimators/KMeans.js:172](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L172)
 
-Serialization helper
+The fitted model as a plain object; `KMeans.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'KMeans'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
+`any`
 
 #### Overrides
 
@@ -614,7 +620,7 @@ Serialization helper
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -628,14 +634,40 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Estimator._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `KMeans`
 
-Defined in: [ml/estimators/KMeans.js:172](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/KMeans.js#L172)
+Defined in: [ml/estimators/KMeans.js:181](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/KMeans.js#L181)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -655,7 +687,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

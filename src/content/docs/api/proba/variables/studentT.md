@@ -2,9 +2,20 @@
 title: "studentT"
 ---
 
-> `const` **studentT**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"studentT"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dnu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **studentT**: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `nu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dnu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>
 
-Defined in: [studentt.js:40](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/studentt.js#L40)
+Defined in: [studentt.js:50](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/studentt.js#L50)
 
-Student's t distribution, parameterized {nu} with degrees of freedom nu > 0.
-Support is the whole real line.
+Student's t distribution with `nu` > 0 degrees of freedom, location `mu` and
+scale `sigma` > 0 (not the standard deviation).
+
+Support: the real line. The mean is NaN for nu <= 1; the variance, sigma^2
+nu/(nu-2), is Infinity for 1 < nu <= 2 and NaN for nu <= 1. A
+`Distribution`: logpdf, pdf, cdf, quantile, dlogpdf, logDensity, sample,
+sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+studentT.quantile(0.975, { nu: 10, mu: 0, sigma: 1 }); // 2.228138851986275
+```

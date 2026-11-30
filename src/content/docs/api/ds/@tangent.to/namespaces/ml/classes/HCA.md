@@ -2,7 +2,14 @@
 title: "HCA"
 ---
 
-Defined in: [ml/estimators/HCA.js:11](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L11)
+Defined in: [ml/estimators/HCA.js:19](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L19)
+
+Agglomerative hierarchical clustering on Euclidean distances.
+
+Fit on numeric rows, `fit(X)`, or on a table (an array of row objects, or an
+Arquero table), `fit({ data, columns })`. After `fit`: `model` (`{ dendrogram,
+linkage, n }`, each merge `{ cluster1, cluster2, distance, size }`; pass it to
+`plot.plotHCA`), and `labels` when `k` is set. Time grows as n³.
 
 ## Extends
 
@@ -14,11 +21,27 @@ Defined in: [ml/estimators/HCA.js:11](https://github.com/tangent-to/ds/blob/6fbb
 
 > **new HCA**(`params?`): `HCA`
 
-Defined in: [ml/estimators/HCA.js:12](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L12)
+Defined in: [ml/estimators/HCA.js:26](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L26)
 
 #### Parameters
 
 ##### params?
+
+###### k?
+
+`number`
+
+Cut into `k` clusters after fitting, setting `labels`
+
+###### linkage?
+
+`"single"` \| `"average"` \| `"complete"` \| `"ward"`
+
+###### omit_missing?
+
+`boolean`
+
+Table fits: drop rows missing a value in `columns`
 
 #### Returns
 
@@ -34,7 +57,7 @@ Defined in: [ml/estimators/HCA.js:12](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -46,7 +69,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -58,7 +81,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -70,7 +93,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **labels**: `number`[]
 
-Defined in: [ml/estimators/HCA.js:17](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L17)
+Defined in: [ml/estimators/HCA.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L31)
 
 ***
 
@@ -78,7 +101,7 @@ Defined in: [ml/estimators/HCA.js:17](https://github.com/tangent-to/ds/blob/6fbb
 
 > **model**: `any`
 
-Defined in: [ml/estimators/HCA.js:16](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L16)
+Defined in: [ml/estimators/HCA.js:30](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L30)
 
 ***
 
@@ -86,7 +109,7 @@ Defined in: [ml/estimators/HCA.js:16](https://github.com/tangent-to/ds/blob/6fbb
 
 > **params**: `object`
 
-Defined in: [ml/estimators/HCA.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L15)
+Defined in: [ml/estimators/HCA.js:29](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L29)
 
 #### k
 
@@ -110,7 +133,7 @@ Defined in: [ml/estimators/HCA.js:15](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -144,7 +167,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -164,7 +187,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -182,17 +205,23 @@ Clear all warnings
 
 > **cut**(`k`): `number`[]
 
-Defined in: [ml/estimators/HCA.js:76](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L76)
+Defined in: [ml/estimators/HCA.js:95](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L95)
+
+Flat clusters: the dendrogram cut into `k` clusters.
 
 #### Parameters
 
 ##### k
 
-`any`
+`number`
+
+Number of clusters, 1 to n
 
 #### Returns
 
 `number`[]
+
+Cluster label per row
 
 ***
 
@@ -200,17 +229,23 @@ Defined in: [ml/estimators/HCA.js:76](https://github.com/tangent-to/ds/blob/6fbb
 
 > **cutHeight**(`height`): `number`[]
 
-Defined in: [ml/estimators/HCA.js:81](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L81)
+Defined in: [ml/estimators/HCA.js:105](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L105)
+
+Flat clusters: the merges up to distance `height`.
 
 #### Parameters
 
 ##### height
 
-`any`
+`number`
+
+Merge distance threshold
 
 #### Returns
 
 `number`[]
+
+Cluster label per row
 
 ***
 
@@ -218,7 +253,7 @@ Defined in: [ml/estimators/HCA.js:81](https://github.com/tangent-to/ds/blob/6fbb
 
 > **fit**(`X`, `opts?`): `HCA`
 
-Defined in: [ml/estimators/HCA.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L29)
+Defined in: [ml/estimators/HCA.js:43](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L43)
 
 Fit the hierarchical clustering model.
 
@@ -242,9 +277,9 @@ Optional number of clusters to cut the dendrogram into after fitting.
 
 ###### linkage?
 
-`string`
+`"single"` \| `"average"` \| `"complete"` \| `"ward"`
 
-Linkage method (e.g. 'average', 'single', 'complete').
+Linkage method.
 
 ###### omit_missing?
 
@@ -268,7 +303,7 @@ The fitted estimator (for chaining).
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -288,7 +323,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -306,7 +341,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -326,7 +361,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -346,7 +381,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -374,7 +409,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -392,7 +427,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -410,7 +445,7 @@ Check if model is fitted
 
 > **predict**(): `void`
 
-Defined in: [core/estimators/estimator.js:424](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L424)
+Defined in: [core/estimators/estimator.js:470](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L470)
 
 Predict should be implemented by supervised estimators.
 
@@ -428,7 +463,7 @@ Predict should be implemented by supervised estimators.
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -448,7 +483,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `HCA`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -470,64 +505,29 @@ Set parameters (mutates instance).
 
 ### summary()
 
-> **summary**(): `object`
+> **summary**(): `any`
 
-Defined in: [ml/estimators/HCA.js:86](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L86)
+Defined in: [ml/estimators/HCA.js:114](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L114)
+
+The fit in one object: `{ linkage, n, merges, maxDistance }`, and `k`, `nClusters` when `k` is set.
 
 #### Returns
 
-`object`
-
-##### linkage
-
-> **linkage**: `any`
-
-##### maxDistance
-
-> **maxDistance**: `any`
-
-##### merges
-
-> **merges**: `any` = `dendrogram.length`
-
-##### n
-
-> **n**: `any`
+`any`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [ml/estimators/HCA.js:109](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L109)
+Defined in: [ml/estimators/HCA.js:141](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L141)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+The fitted model as a plain object; `HCA.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'HCA'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### labels
-
-> **labels**: `number`[]
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
+`any`
 
 #### Overrides
 
@@ -539,7 +539,7 @@ Subclasses may override to include learned parameters.
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -553,14 +553,40 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Estimator._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `HCA`
 
-Defined in: [ml/estimators/HCA.js:119](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/HCA.js#L119)
+Defined in: [ml/estimators/HCA.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/HCA.js#L151)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -580,7 +606,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

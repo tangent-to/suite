@@ -2,9 +2,9 @@
 title: "dot"
 ---
 
-> **dot**(`uIn`, `vIn`): `Var`
+> **dot**(`uIn`, `vIn`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:803](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L803)
+Defined in: [ops.js:1048](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L1048)
 
 Inner product of two vectors, as a scalar.
 
@@ -12,12 +12,12 @@ Inner product of two vectors, as a scalar.
 
 ### uIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[]
 
 ### vIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[]
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)

@@ -4,7 +4,7 @@ title: "pearsonCorrelation"
 
 > **pearsonCorrelation**(`x`, `y`): `any`
 
-Defined in: [stats/tests.js:646](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L646)
+Defined in: [stats/tests.js:651](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/tests.js#L651)
 
 Pearson correlation coefficient with significance test
 

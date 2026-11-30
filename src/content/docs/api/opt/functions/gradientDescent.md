@@ -2,19 +2,20 @@
 title: "gradientDescent"
 ---
 
-> **gradientDescent**(`f`, `x0`, `options?`): `any`
+> **gradientDescent**(`f`, `x0`, `options?`): `object`
 
-Defined in: [gradient.js:136](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/gradient.js#L136)
+Defined in: [gradient.js:152](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/gradient.js#L152)
 
-Plain gradient descent, with optional backtracking line search.
+Minimize a function by plain gradient descent, with optional backtracking line search.
 
 ## Parameters
 
 ### f
 
-`Function`
+(`x`) => `number` \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `loss`: `number`; \} \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `value`: `number`; \}
 
-Objective: (x) => number or (x) => {loss, gradient}
+Objective: a number, or with its gradient as `{loss, gradient}` or
+  `{value, gradient}`
 
 ### x0
 
@@ -24,12 +25,92 @@ Initial parameters
 
 ### options?
 
-`any` = `{}`
+#### grad?
 
-{grad, learningRate, maxIter, tol, lineSearch, verbose}
+(`x`) => `number`[]
+
+Gradient when `f` returns
+  a number; central differences otherwise
+
+#### h?
+
+`number`
+
+Finite-difference step, without a gradient
+
+#### learningRate?
+
+`number`
+
+Step size
+
+#### lineSearch?
+
+`boolean`
+
+Backtracking (Armijo) line search
+  in place of the fixed learning rate
+
+#### maxIter?
+
+`number`
+
+Maximum iterations
+
+#### tol?
+
+`number`
+
+Convergence tolerance on the gradient norm
+
+#### verbose?
+
+`boolean`
+
+Log progress every 100 iterations
 
 ## Returns
 
-`any`
+`object`
 
-{x, fx, iterations, converged, history}
+`history.learningRate` holds the step size used at each iteration
+
+### converged
+
+> **converged**: `boolean`
+
+### fx
+
+> **fx**: `number`
+
+### history
+
+> **history**: `object`
+
+#### history.gradNorm
+
+> **gradNorm**: `number`[]
+
+#### history.learningRate
+
+> **learningRate**: `number`[]
+
+#### history.loss
+
+> **loss**: `number`[]
+
+### iterations
+
+> **iterations**: `number`
+
+### nfev
+
+> **nfev**: `number`
+
+### success
+
+> **success**: `boolean`
+
+### x
+
+> **x**: `number`[]

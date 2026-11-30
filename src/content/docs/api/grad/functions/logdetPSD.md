@@ -4,7 +4,7 @@ title: "logdetPSD"
 
 > **logdetPSD**(`aIn`): [`Var`](../classes/Var.md)
 
-Defined in: [linalg.js:175](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/linalg.js#L175)
+Defined in: [linalg.js:180](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/linalg.js#L180)
 
 Log-determinant of a symmetric positive-definite matrix.
 

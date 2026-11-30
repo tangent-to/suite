@@ -2,7 +2,16 @@
 title: "LDA"
 ---
 
-Defined in: [mva/estimators/LDA.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L29)
+Defined in: [mva/estimators/LDA.js:40](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L40)
+
+Linear discriminant analysis, as scikit-learn's SVD solver: discriminant
+axes for ordination and nearest-class-mean classification.
+
+Fit a table with `fit({ X: ['a', 'b'], y: 'species', data })` (rows with a
+missing value dropped; string labels are encoded and decoded by `predict`)
+or arrays with `fit(X, y)`. After `fit`, `lda.model` holds `scores`
+(`{ class, ld1, ld2, ... }` per row), `loadings` (`{ variable, ld1, ... }`),
+`eigenvalues`, `classMeans` and `featureNames`; pass it to `plot.ordiplot`.
 
 ## Extends
 
@@ -14,15 +23,23 @@ Defined in: [mva/estimators/LDA.js:29](https://github.com/tangent-to/ds/blob/6fb
 
 > **new LDA**(`params?`): `LDA`
 
-Defined in: [mva/estimators/LDA.js:33](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L33)
+Defined in: [mva/estimators/LDA.js:46](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L46)
 
 #### Parameters
 
 ##### params?
 
-`any` = `{}`
+###### scale?
 
-optional hyperparameters (none required for basic LDA)
+`boolean`
+
+Scale the features to unit variance
+
+###### scaling?
+
+`1` \| `2`
+
+Biplot scaling, as `PCA`'s
 
 #### Returns
 
@@ -38,7 +55,7 @@ optional hyperparameters (none required for basic LDA)
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -50,7 +67,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -62,7 +79,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **classes\_**: `any`
 
-Defined in: [core/estimators/estimator.js:515](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L515)
+Defined in: [core/estimators/estimator.js:561](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L561)
 
 #### Inherited from
 
@@ -74,7 +91,7 @@ Defined in: [core/estimators/estimator.js:515](https://github.com/tangent-to/ds/
 
 > **fitted**: `boolean`
 
-Defined in: [mva/estimators/LDA.js:38](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L38)
+Defined in: [mva/estimators/LDA.js:51](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L51)
 
 #### Inherited from
 
@@ -86,7 +103,7 @@ Defined in: [mva/estimators/LDA.js:38](https://github.com/tangent-to/ds/blob/6fb
 
 > **labelEncoder\_**: `any`
 
-Defined in: [core/estimators/estimator.js:514](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L514)
+Defined in: [core/estimators/estimator.js:560](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L560)
 
 #### Inherited from
 
@@ -98,15 +115,23 @@ Defined in: [core/estimators/estimator.js:514](https://github.com/tangent-to/ds/
 
 > **model**: `any`
 
-Defined in: [mva/estimators/LDA.js:37](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L37)
+Defined in: [mva/estimators/LDA.js:50](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L50)
 
 ***
 
 ### params
 
-> **params**: `any`
+> **params**: `object`
 
-Defined in: [mva/estimators/LDA.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L36)
+Defined in: [mva/estimators/LDA.js:49](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L49)
+
+#### scale
+
+> **scale**: `boolean` = `false`
+
+#### scaling
+
+> **scaling**: `number` = `2`
 
 #### Inherited from
 
@@ -118,7 +143,7 @@ Defined in: [mva/estimators/LDA.js:36](https://github.com/tangent-to/ds/blob/6fb
 
 > **\_accuracy**(`yTrue`, `yPred`): `number`
 
-Defined in: [core/estimators/estimator.js:644](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L644)
+Defined in: [core/estimators/estimator.js:701](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L701)
 
 #### Parameters
 
@@ -144,7 +169,7 @@ Defined in: [core/estimators/estimator.js:644](https://github.com/tangent-to/ds/
 
 > **\_decodeLabels**(`predictions`): `any`[]
 
-Defined in: [core/estimators/estimator.js:606](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L606)
+Defined in: [core/estimators/estimator.js:661](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L661)
 
 Decode numeric predictions to original labels
 
@@ -172,7 +197,7 @@ Decoded labels (or original if no encoder)
 
 > **\_extractLabelEncoder**(`prepared`): `boolean`
 
-Defined in: [core/estimators/estimator.js:541](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L541)
+Defined in: [core/estimators/estimator.js:587](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L587)
 
 Extract and store label encoder from prepared data
 
@@ -200,7 +225,7 @@ True if encoder was found and stored
 
 > **\_getClasses**(`preparedY`, `onlyPresentClasses?`): `any`
 
-Defined in: [core/estimators/estimator.js:563](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L563)
+Defined in: [core/estimators/estimator.js:609](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L609)
 
 Get unique classes from labels (encoded or raw)
 If labelEncoder exists, preparedY is assumed to be numeric indices [0, 1, 2, ...]
@@ -236,7 +261,7 @@ If true, only return classes present in preparedY
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -270,7 +295,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -290,7 +315,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -308,20 +333,17 @@ Clear all warnings
 
 > **fit**(`X`, `y?`, `opts?`): `LDA`
 
-Defined in: [mva/estimators/LDA.js:53](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L53)
+Defined in: [mva/estimators/LDA.js:62](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L62)
 
-Fit the LDA model.
-
-Supports a positional numeric call (`fit(Xarray, yarray)`) or a declarative
-`{ X, y, data }` object (`fit({ X: 'col'|'[cols]', y: 'label', data: tableLike, omit_missing, encoders })`).
+Fit LDA: `fit({ X: ['a', 'b'], y: 'label', data })` on a table, or `fit(X, y)` on arrays.
 
 #### Parameters
 
 ##### X
 
-`any`
+`number`[][] \| \{ `data`: `any`; `omit_missing?`: `boolean`; `scale?`: `boolean`; `scaling?`: `1` \| `2`; `X`: `string`[]; `y`: `string`; \}
 
-Data matrix (n samples × p features), or a declarative `{ data, X, y }` object
+Data matrix (n samples × p features), or `{ X, y, data }`
 
 ##### y?
 
@@ -331,19 +353,15 @@ Class labels, one per sample (positional call form)
 
 ##### opts?
 
-Fitting options (used for the positional call form)
+The constructor's options, with arrays
 
 ###### scale?
 
 `boolean`
 
-Whether to scale columns to unit variance
-
 ###### scaling?
 
-`number`
-
-Ordination scaling convention
+`1` \| `2`
 
 #### Returns
 
@@ -361,7 +379,7 @@ The fitted estimator (for chaining)
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -381,7 +399,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -397,9 +415,9 @@ Get a shallow copy of parameters.
 
 ### getScores()
 
-> **getScores**(`type?`, `scaled?`): `any`
+> **getScores**(`type?`, `scaled?`): `any`[]
 
-Defined in: [mva/estimators/LDA.js:149](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L149)
+Defined in: [mva/estimators/LDA.js:161](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L161)
 
 Retrieve site or variable scores (scaled or raw).
 
@@ -415,7 +433,9 @@ Retrieve site or variable scores (scaled or raw).
 
 #### Returns
 
-`any`
+`any`[]
+
+`{ class, ld1, ... }` per row, or `{ variable, ld1, ... }` per variable
 
 ***
 
@@ -423,7 +443,7 @@ Retrieve site or variable scores (scaled or raw).
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -443,7 +463,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -463,7 +483,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -491,7 +511,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -509,7 +529,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -527,11 +547,12 @@ Check if model is fitted
 
 > **predict**(`X`): `number`[] \| `string`[]
 
-Defined in: [mva/estimators/LDA.js:116](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L116)
+Defined in: [mva/estimators/LDA.js:126](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L126)
 
 Predict class labels for X.
 
-Accepts a numeric array or a declarative object `{ X: cols, data: tableLike }`.
+Accepts a numeric array or a declarative object `{ X: cols, data: tableLike }` (columns default to the
+fitted ones).
 Returns decoded labels if a label encoder is present, otherwise numeric predictions.
 
 #### Parameters
@@ -540,7 +561,7 @@ Returns decoded labels if a label encoder is present, otherwise numeric predicti
 
 `any`
 
-Data matrix (n samples × p features), or a declarative `{ data, X }` object
+Data matrix (n samples × p features), or `{ X: columns, data }`
 
 #### Returns
 
@@ -558,7 +579,7 @@ Predicted class label for each row
 
 > **predictProba**(`_X`): `void`
 
-Defined in: [core/estimators/estimator.js:531](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L531)
+Defined in: [core/estimators/estimator.js:577](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L577)
 
 Predict probabilities - subclasses should override
 Ensures model is fitted before prediction
@@ -583,7 +604,7 @@ Ensures model is fitted before prediction
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -603,7 +624,7 @@ JSON representation of the model
 
 > **score**(`yTrueOrOpts`, `yPred`, `_opts?`, ...`args?`): `number`
 
-Defined in: [core/estimators/estimator.js:622](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L622)
+Defined in: [core/estimators/estimator.js:677](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L677)
 
 Default accuracy scoring:
  - score(yTrue, yPred)
@@ -639,7 +660,7 @@ Default accuracy scoring:
 
 > **setParams**(`params?`): `LDA`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -661,61 +682,31 @@ Set parameters (mutates instance).
 
 ### summary()
 
-> **summary**(): `object`
+> **summary**(): `any`
 
-Defined in: [mva/estimators/LDA.js:130](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L130)
+Defined in: [mva/estimators/LDA.js:141](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L141)
 
-Return a small summary of the fitted model.
+The fit in brief; `classes` are the encoded labels.
 
 #### Returns
 
-`object`
+`any`
 
-##### classes
-
-> **classes**: `any`
-
-##### eigenvalues
-
-> **eigenvalues**: `any`
-
-##### nComponents
-
-> **nComponents**: `any`
-
-##### scaling
-
-> **scaling**: `any`
+`{ classes, nComponents, eigenvalues, scaling }`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [mva/estimators/LDA.js:175](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L175)
+Defined in: [mva/estimators/LDA.js:188](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L188)
 
-JSON serialization helper.
+The fitted estimator as a plain object; `LDA.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'LDA'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
+`any`
 
 #### Overrides
 
@@ -727,11 +718,9 @@ JSON serialization helper.
 
 > **transform**(`X`): `any`[]
 
-Defined in: [mva/estimators/LDA.js:100](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L100)
+Defined in: [mva/estimators/LDA.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L109)
 
-Transform input X to discriminant scores (delegates to functional transform).
-
-Accepts a numeric array or a declarative object `{ X: cols, data: tableLike }`.
+Project new data on the discriminant axes.
 
 #### Parameters
 
@@ -739,7 +728,8 @@ Accepts a numeric array or a declarative object `{ X: cols, data: tableLike }`.
 
 `any`
 
-Data matrix (n samples × p features), or a declarative `{ data, X }` object
+Data matrix (n samples × p features), columns in the fitted order, or a table
+  `{ X: columns, data }` (columns default to the fitted ones)
 
 #### Returns
 
@@ -753,17 +743,44 @@ Discriminant score objects, one per row, keyed by axis (e.g. `ld1`, `ld2`, ...)
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Classifier._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `LDA`
 
-Defined in: [mva/estimators/LDA.js:187](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/LDA.js#L187)
+Defined in: [mva/estimators/LDA.js:202](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/LDA.js#L202)
 
 Restore an instance from JSON produced by toJSON().
 
 #### Parameters
 
 ##### obj?
+
+`any` = `{}`
 
 #### Returns
 
@@ -779,7 +796,7 @@ Restore an instance from JSON produced by toJSON().
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

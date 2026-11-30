@@ -2,9 +2,18 @@
 title: "gamma"
 ---
 
-> `const` **gamma**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"gamma"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **gamma**: [`Distribution`](../interfaces/Distribution.md)\<\{ `alpha`: `number`; `beta`: `number`; \}, \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}\>
 
-Defined in: [gamma.js:65](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/gamma.js#L65)
+Defined in: [gamma.js:73](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/gamma.js#L73)
 
-Gamma distribution, parameterized {alpha, beta} with shape alpha > 0 and
-rate beta > 0. Support is (0, infinity).
+Gamma distribution with shape `alpha` > 0 and rate `beta` > 0 (mean
+alpha/beta; scipy's scale is 1/beta).
+
+Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+gamma.quantile(0.95, { alpha: 2, beta: 0.5 }); // 9.487729036781156
+```

@@ -4,10 +4,10 @@ title: "plotCalibration"
 
 > **plotCalibration**(`yTrue`, `yProb`, `options?`): `any`
 
-Defined in: [plot/classification.js:337](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/classification.js#L337)
+Defined in: [plot/classification.js:337](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/classification.js#L337)
 
-Generate calibration curve plot configuration
-Shows how well predicted probabilities match actual frequencies
+Calibration curve: mean predicted probability against observed frequency
+per bin, as a plot specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -25,12 +25,22 @@ Predicted probabilities
 
 ### options?
 
-`any` = `{}`
+Defaults 500, 500, 10
 
-{width, height, nBins}
+#### height?
+
+`number` = `500`
+
+#### nBins?
+
+`number` = `10`
+
+#### width?
+
+`number` = `500`
 
 ## Returns
 
 `any`
 
-Plot configuration with calibration curve
+Plot specification with a `show(Plot)` method

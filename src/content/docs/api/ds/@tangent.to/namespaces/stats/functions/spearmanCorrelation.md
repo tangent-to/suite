@@ -4,7 +4,7 @@ title: "spearmanCorrelation"
 
 > **spearmanCorrelation**(`x`, `y`): `any`
 
-Defined in: [stats/tests.js:732](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L732)
+Defined in: [stats/tests.js:737](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/tests.js#L737)
 
 Spearman rank correlation coefficient with significance test
 

@@ -2,6 +2,18 @@
 title: "exponential"
 ---
 
-> `const` **exponential**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"exponential"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dlambda`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **exponential**: [`Distribution`](../interfaces/Distribution.md)\<\{ `lambda`: `number`; \}, \{ `dlambda`: `number`; `dx`: `number`; \}\>
 
-Defined in: [exponential.js:24](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/exponential.js#L24)
+Defined in: [exponential.js:32](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/exponential.js#L32)
+
+Exponential distribution with rate `lambda` > 0 (mean 1/lambda; not the
+scale).
+
+Support: [0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+exponential.cdf(1, { lambda: 2 }); // 0.8646647167633873
+```

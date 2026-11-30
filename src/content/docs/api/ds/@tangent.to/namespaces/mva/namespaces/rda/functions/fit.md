@@ -4,7 +4,7 @@ title: "fit"
 
 > **fit**(`Y`, `X`, `options?`): `any`
 
-Defined in: [mva/rda.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/rda.js#L29)
+Defined in: [mva/rda.js:74](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/rda.js#L74)
 
 Fit RDA model.
 

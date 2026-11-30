@@ -4,49 +4,32 @@ title: "recipe"
 
 > **recipe**(`options`): [`Recipe`](../classes/Recipe.md)
 
-Defined in: [ml/recipe.js:71](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/recipe.js#L71)
+Defined in: [ml/recipe.js:71](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/recipe.js#L71)
 
-Create a preprocessing recipe
-
-Factory function to create a new Recipe instance. The recipe defines a sequence
-of preprocessing operations that will be applied to data.
+Create a preprocessing recipe: `new Recipe(spec)`.
 
 ## Parameters
 
 ### options
 
-Initial data descriptor
-
 #### data
 
 `any`[]
 
-Input data as array of objects
+Row objects
 
 #### X
 
 `string` \| `string`[]
 
-Feature column names
+Feature columns
 
-#### y
+#### y?
 
 `string`
 
-Target column name
+Target column
 
 ## Returns
 
 [`Recipe`](../classes/Recipe.md)
-
-A recipe object for chaining preprocessing steps
-
-## Example
-
-```ts
-const recipe = ds.ml.recipe({
-  data: penguins,
-  X: ['bill_length', 'bill_depth', 'flipper_length'],
-  y: 'species'
-});
-```

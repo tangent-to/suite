@@ -4,9 +4,9 @@ title: "plotClusterStability"
 
 > **plotClusterStability**(`model`, `options?`): `any`
 
-Defined in: [plot/plotHDBSCAN.js:242](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotHDBSCAN.js#L242)
+Defined in: [plot/plotHDBSCAN.js:286](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotHDBSCAN.js#L286)
 
-Visualize cluster stability and persistence
+Stability of each selected cluster, as bars.
 
 ## Parameters
 
@@ -14,26 +14,26 @@ Visualize cluster stability and persistence
 
 `any`
 
-HDBSCAN model or result from hdbscan.fit()
+Fitted HDBSCAN model (or result of `ml.hdbscan.fit`).
 
 ### options?
 
-Visualization options
+Visualization options.
 
 #### height?
 
 `number` = `400`
 
-Plot height
+Plot height.
 
 #### width?
 
 `number` = `600`
 
-Plot width
+Plot width.
 
 ## Returns
 
 `any`
 
-Observable Plot-compatible configuration
+Plot specification; `.show(Plot)` renders it.

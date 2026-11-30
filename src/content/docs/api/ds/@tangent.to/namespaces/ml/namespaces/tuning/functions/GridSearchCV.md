@@ -2,52 +2,85 @@
 title: "GridSearchCV"
 ---
 
-> **GridSearchCV**(`fitFn`, `scoreFn`, `X`, `y`, `paramGrid`, `options?`): `any`
+> **GridSearchCV**(`fitFn`, `scoreFn`, `X`, `y`, `paramGrid`, `options?`): [`SearchResult`](../type-aliases/SearchResult.md) \| `Promise`\<[`SearchResult`](../type-aliases/SearchResult.md)\>
 
-Defined in: [ml/tuning.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/tuning.js#L27)
+Defined in: [ml/tuning.js:50](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/tuning.js#L50)
 
-Grid Search Cross-Validation
+Grid search: cross-validates every combination of `paramGrid` on the same
+folds and refits the best (highest mean score) on all the data.
+
+With `workers` (an integer above 1, or 'auto') it returns a Promise of the
+same result, and MLPRegressor fold fits (also in a Pipeline) run in parallel
+through `nn.fitMany` (nn 0.2 or later), bit for bit the sequential fits;
+other estimators fit in this thread.
 
 ## Parameters
 
 ### fitFn
 
-`Function`
+(`X`, `y`, `params`) => `any`
 
-Function (X, y, params) => model
+Fits and returns a model
 
 ### scoreFn
 
-`Function`
+(`model`, `X`, `y`) => `number`
 
-Function (model, X, y) => score
+Higher is better
 
 ### X
 
-`any`[]
+`any`[][] \| \{ `data`: `any`[]; `X`: `string`[]; `y`: `string`; \}
 
-Feature matrix
+Feature matrix, or a table (then `y` is null;
+  a label column reaches `fitFn` and `scoreFn` as the labels, not codes)
 
 ### y
 
 `any`[]
 
-Target values
+Targets
 
 ### paramGrid
 
-`any`
-
-Parameter grid {param1: [values], param2: [values]}
+`{ name: [values] }`
 
 ### options?
 
-`any` = `{}`
+#### folds?
 
-{k, shuffle, seed, folds, verbose}
+`object`[]
+
+Folds to use instead
+
+#### k?
+
+`number`
+
+Folds
+
+#### seed?
+
+`number`
+
+Seeds the fold shuffle (and the random draws)
+
+#### shuffle?
+
+`boolean`
+
+#### verbose?
+
+`boolean`
+
+Log progress to the console
+
+#### workers?
+
+`number` \| `"auto"`
+
+Above 1 or 'auto': returns a Promise
 
 ## Returns
 
-`any`
-
-{bestParams, bestScore, bestModel, results}
+[`SearchResult`](../type-aliases/SearchResult.md) \| `Promise`\<[`SearchResult`](../type-aliases/SearchResult.md)\>

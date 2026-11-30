@@ -2,7 +2,7 @@
 title: "MetropolisHastings"
 ---
 
-Defined in: [samplers/metropolis.js:22](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/metropolis.js#L22)
+Defined in: [samplers/metropolis.js:22](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/metropolis.js#L22)
 
 Metropolis-Hastings MCMC sampler
 
@@ -27,7 +27,7 @@ $$
 
 > **new MetropolisHastings**(`proposalStd?`): `MetropolisHastings`
 
-Defined in: [samplers/metropolis.js:34](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/metropolis.js#L34)
+Defined in: [samplers/metropolis.js:34](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/metropolis.js#L34)
 
 Accepts either a positional argument or a single options object.
 
@@ -60,7 +60,7 @@ new MetropolisHastings({ proposalStd: 0.5 })
 
 > **proposalStd**: `any`
 
-Defined in: [samplers/metropolis.js:38](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/metropolis.js#L38)
+Defined in: [samplers/metropolis.js:38](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/metropolis.js#L38)
 
 ## Methods
 
@@ -68,7 +68,7 @@ Defined in: [samplers/metropolis.js:38](https://github.com/tangent-to/mc/blob/dd
 
 > **getParams**(): `object`
 
-Defined in: [samplers/metropolis.js:45](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/metropolis.js#L45)
+Defined in: [samplers/metropolis.js:45](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/metropolis.js#L45)
 
 Get the sampler's configuration.
 
@@ -86,7 +86,7 @@ Get the sampler's configuration.
 
 > **sample**(`model`, `initialValues`, `nSamples?`, `burnIn?`, `thin?`): `any`
 
-Defined in: [samplers/metropolis.js:73](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/metropolis.js#L73)
+Defined in: [samplers/metropolis.js:76](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/metropolis.js#L76)
 
 Run Metropolis-Hastings sampling.
 
@@ -94,6 +94,11 @@ The sampling controls may be passed positionally or as a single options
 object. When an options object is supplied as the third argument, the
 `burnIn` and `thin` positional arguments are ignored in favour of the
 object's fields.
+
+With `chains > 1`, the model is serialized and sampled on one worker per
+chain: the call returns a Promise of `{ trace, byChain, chains,
+acceptanceRates, seeds, parallel, parallelReason }`, pooled and per chain.
+With one chain, or the positional form, it returns the trace synchronously.
 
 #### Parameters
 
@@ -111,7 +116,7 @@ Initial parameter values
 
 ##### nSamples?
 
-`any` = `1000`
+`number` \| \{ `burnIn?`: `number`; `chains?`: `number`; `nSamples?`: `number`; `nWarmup?`: `number`; `thin?`: `number`; `verbose?`: `boolean`; \}
 
 Number of samples, or an options object
 
@@ -119,7 +124,7 @@ Number of samples, or an options object
 
 `number` = `500`
 
-Number of burn-in samples to discard (positional form)
+Burn-in samples to discard (positional form)
 
 ##### thin?
 
@@ -131,7 +136,7 @@ Thinning interval, keep every nth sample (positional form)
 
 `any`
 
-Trace object with samples and diagnostics
+Trace, or a Promise of the pooled and per-chain results when `chains > 1`
 
 #### Examples
 
@@ -143,13 +148,17 @@ mh.sample(model, { mu: 0 }, 1000, 500, 1)
 mh.sample(model, { mu: 0 }, { nSamples: 1000, burnIn: 500, thin: 1 })
 ```
 
+```ts
+const fit = await mh.sample(model, { mu: 0 }, { chains: 4 })
+```
+
 ***
 
 ### tuneProposal()
 
 > **tuneProposal**(`currentAcceptanceRate`): `number`
 
-Defined in: [samplers/metropolis.js:157](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/metropolis.js#L157)
+Defined in: [samplers/metropolis.js:160](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/metropolis.js#L160)
 
 Tune the proposal standard deviation to achieve target acceptance rate
 

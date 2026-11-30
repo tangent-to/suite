@@ -4,7 +4,7 @@ title: "transform"
 
 > **transform**(`model`, `X`): `any`[]
 
-Defined in: [mva/lda.js:390](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/lda.js#L390)
+Defined in: [mva/lda.js:408](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/lda.js#L408)
 
 Project new data onto the fitted discriminant axes
 
@@ -18,9 +18,10 @@ Fitted LDA model
 
 ### X
 
-`number`[][]
+`any`
 
-New data matrix (n × p)
+New data matrix (n × p), or a table `{ X: columns, data }` (columns
+  default to the fitted ones)
 
 ## Returns
 

@@ -2,7 +2,15 @@
 title: "MLPRegressor"
 ---
 
-Defined in: [ml/estimators/MLPRegressor.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L30)
+Defined in: [ml/estimators/MLPRegressor.js:40](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L40)
+
+Multilayer perceptron regressor (mean squared error), on `@tangent.to/nn`.
+
+Fit on arrays, `fit(X, y)` (y a vector, or rows for several outputs), or on
+a table (an array of row objects, or an Arquero table), `fit({ X: ['x1',
+'x2'], y: 'y', data })`; give `predict` the columns too, `predict({ X, data })`.
+Inside `crossValidate` or a search with `workers`, its fits run in workers.
+After `fit`: `history` (losses), `summary()`, `model` (the nn model).
 
 ## Extends
 
@@ -14,7 +22,7 @@ Defined in: [ml/estimators/MLPRegressor.js:30](https://github.com/tangent-to/ds/
 
 > **new MLPRegressor**(`params?`): `MLPRegressor`
 
-Defined in: [ml/estimators/MLPRegressor.js:45](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L45)
+Defined in: [ml/estimators/MLPRegressor.js:55](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L55)
 
 #### Parameters
 
@@ -24,7 +32,7 @@ Defined in: [ml/estimators/MLPRegressor.js:45](https://github.com/tangent-to/ds/
 
 `string`
 
-of the hidden layers
+of the hidden layers: an nn activation ('relu', 'tanh', 'sigmoid', ...)
 
 ###### batchSize?
 
@@ -87,7 +95,7 @@ for initialization, shuffles and masks
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -99,7 +107,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -111,7 +119,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -123,7 +131,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **history**: `any`
 
-Defined in: [ml/estimators/MLPRegressor.js:50](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L50)
+Defined in: [ml/estimators/MLPRegressor.js:60](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L60)
 
 ***
 
@@ -131,7 +139,7 @@ Defined in: [ml/estimators/MLPRegressor.js:50](https://github.com/tangent-to/ds/
 
 > **model**: `any`
 
-Defined in: [ml/estimators/MLPRegressor.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L49)
+Defined in: [ml/estimators/MLPRegressor.js:59](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L59)
 
 ***
 
@@ -139,7 +147,7 @@ Defined in: [ml/estimators/MLPRegressor.js:49](https://github.com/tangent-to/ds/
 
 > **params**: `object`
 
-Defined in: [ml/estimators/MLPRegressor.js:48](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L48)
+Defined in: [ml/estimators/MLPRegressor.js:58](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L58)
 
 #### activation
 
@@ -195,7 +203,7 @@ Defined in: [ml/estimators/MLPRegressor.js:48](https://github.com/tangent-to/ds/
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -229,7 +237,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_r2**(`yTrue`, `yPred`): `number`
 
-Defined in: [core/estimators/estimator.js:489](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L489)
+Defined in: [core/estimators/estimator.js:535](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L535)
 
 #### Parameters
 
@@ -255,7 +263,7 @@ Defined in: [core/estimators/estimator.js:489](https://github.com/tangent-to/ds/
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -275,7 +283,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -293,7 +301,7 @@ Clear all warnings
 
 > **evaluate**(`X`, `y`): `number`
 
-Defined in: [ml/estimators/MLPRegressor.js:115](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L115)
+Defined in: [ml/estimators/MLPRegressor.js:147](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L147)
 
 Mean squared error on the target scale.
 
@@ -301,11 +309,11 @@ Mean squared error on the target scale.
 
 ##### X
 
-`any`
+`number`[][]
 
 ##### y
 
-`any`
+`number`[] \| `number`[][]
 
 #### Returns
 
@@ -317,7 +325,7 @@ Mean squared error on the target scale.
 
 > **fit**(`X`, `y?`, `opts?`): `MLPRegressor`
 
-Defined in: [ml/estimators/MLPRegressor.js:57](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L57)
+Defined in: [ml/estimators/MLPRegressor.js:70](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L70)
 
 Fit on `(X, y)`, or on a declarative spec `{ X, columns, y, data, omit_missing }`.
 
@@ -327,11 +335,19 @@ Fit on `(X, y)`, or on a declarative spec `{ X, columns, y, data, omit_missing }
 
 `any`
 
+Feature matrix, or the spec (which may also override options)
+
 ##### y?
 
-`any` = `null`
+`number`[] \| `number`[][]
+
+Targets
 
 ##### opts?
+
+`any` = `{}`
+
+Options overriding the constructor's for this fit
 
 #### Returns
 
@@ -347,7 +363,7 @@ Fit on `(X, y)`, or on a declarative spec `{ X, columns, y, data, omit_missing }
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -367,7 +383,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -385,7 +401,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -405,7 +421,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -425,7 +441,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -453,7 +469,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -471,7 +487,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -487,9 +503,9 @@ Check if model is fitted
 
 ### predict()
 
-> **predict**(`X`, `options`): `any`
+> **predict**(`X`, `options?`): `any`
 
-Defined in: [ml/estimators/MLPRegressor.js:99](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L99)
+Defined in: [ml/estimators/MLPRegressor.js:122](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L122)
 
 Predict: a flat array for one output, rows otherwise. With
 `{ samples: k }` and a dropout rate, Monte Carlo dropout's
@@ -501,9 +517,13 @@ Predict: a flat array for one output, rows otherwise. With
 
 `any`
 
-##### options
+Feature matrix, or `{ X: columns, data }`
+
+##### options?
 
 `any`
+
+Passed to the nn model's `predict`, e.g. `{ samples }`
 
 #### Returns
 
@@ -519,7 +539,7 @@ Predict: a flat array for one output, rows otherwise. With
 
 > **predictGradient**(`x`): `any`
 
-Defined in: [ml/estimators/MLPRegressor.js:109](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L109)
+Defined in: [ml/estimators/MLPRegressor.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L136)
 
 d prediction / d x at one row, on the target scale.
 
@@ -527,7 +547,7 @@ d prediction / d x at one row, on the target scale.
 
 ##### x
 
-`any`
+`number`[]
 
 #### Returns
 
@@ -539,7 +559,7 @@ d prediction / d x at one row, on the target scale.
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -559,7 +579,7 @@ JSON representation of the model
 
 > **score**(`yTrueOrOpts`, `yPred`, `_opts?`, ...`args?`): `number`
 
-Defined in: [core/estimators/estimator.js:461](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L461)
+Defined in: [core/estimators/estimator.js:507](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L507)
 
 Default R^2 scoring implementation:
   1 - SS_res / SS_tot
@@ -598,7 +618,7 @@ Accepts either:
 
 > **setParams**(`params?`): `MLPRegressor`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -620,76 +640,29 @@ Set parameters (mutates instance).
 
 ### summary()
 
-> **summary**(): `object`
+> **summary**(): `any`
 
-Defined in: [ml/estimators/MLPRegressor.js:125](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L125)
+Defined in: [ml/estimators/MLPRegressor.js:161](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L161)
+
+The training run: `{ epochs, layerSizes, finalLoss, initialLoss, losses, stopped, network }`.
 
 #### Returns
 
-`object`
-
-##### epochs
-
-> **epochs**: `any`
-
-##### finalLoss
-
-> **finalLoss**: `any`
-
-##### initialLoss
-
-> **initialLoss**: `any`
-
-##### layerSizes
-
-> **layerSizes**: `any`
-
-##### losses
-
-> **losses**: `any` = `loss`
-
-##### network
-
-> **network**: `any`
-
-##### stopped
-
-> **stopped**: `any`
+`any`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [ml/estimators/MLPRegressor.js:134](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L134)
+Defined in: [ml/estimators/MLPRegressor.js:174](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L174)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+The fitted network as a plain object; `MLPRegressor.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'MLPRegressor'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### history
-
-> **history**: `any`
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
+`any`
 
 #### Overrides
 
@@ -701,7 +674,7 @@ Subclasses may override to include learned parameters.
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -715,14 +688,40 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Regressor._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `MLPRegressor`
 
-Defined in: [ml/estimators/MLPRegressor.js:138](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/MLPRegressor.js#L138)
+Defined in: [ml/estimators/MLPRegressor.js:178](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/MLPRegressor.js#L178)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -742,7 +741,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

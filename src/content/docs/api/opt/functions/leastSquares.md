@@ -2,11 +2,11 @@
 title: "leastSquares"
 ---
 
-> **leastSquares**(`spec?`): `any`
+> **leastSquares**(`spec?`): `object`
 
-Defined in: [leastsq.js:165](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/leastsq.js#L165)
+Defined in: [leastsq.js:174](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/leastsq.js#L174)
 
-Minimize 0.5 * sum(r(p)^2) with Levenberg-Marquardt.
+Minimize a sum of squared residuals, 0.5 * sum(r(p)^2), with Levenberg-Marquardt.
 
 ## Parameters
 
@@ -14,10 +14,10 @@ Minimize 0.5 * sum(r(p)^2) with Levenberg-Marquardt.
 
 #### bounds?
 
-`number`[][]
+\[`number`, `number`\][]
 
-Per-parameter [lo, hi] box
-  bounds (MINUIT transform; null/±Infinity for unbounded sides)
+Per-parameter
+  [lo, hi] box bounds (MINUIT transform; null/±Infinity for unbounded sides)
 
 #### fScale?
 
@@ -46,10 +46,10 @@ Record {cost, lambda} per accepted iteration
 
 #### jacobian?
 
-`Function`
+(`p`) => `number`[][]
 
-(p) => m-by-n Array<Array<number>>;
-  central finite differences on the residuals otherwise
+m-by-n Jacobian of
+  the residuals; central finite differences otherwise
 
 #### lambda0?
 
@@ -71,10 +71,10 @@ Damping increase factor on rejection
 
 #### loss?
 
-`string`
+`"linear"` \| `"huber"` \| `"soft_l1"` \| `"cauchy"`
 
-'linear' | 'huber' | 'soft_l1' | 'cauchy';
-  robust losses down-weight outliers (IRLS, scipy least_squares semantics)
+Robust
+  losses down-weight outliers (IRLS, scipy least_squares semantics)
 
 #### maxIter?
 
@@ -84,9 +84,9 @@ Maximum accepted iterations
 
 #### residuals
 
-`Function`
+(`p`) => `number`[]
 
-(p) => Array<number> of length m
+Residual vector, length m
 
 #### x0
 
@@ -102,6 +102,50 @@ Max relative step component on an accepted step
 
 ## Returns
 
-`any`
+`object`
 
-{x, fx, residuals, iterations, fevals, converged, history?}
+`fx` is the cost, 0.5 * sum(r^2) (with a robust loss, 0.5 * fScale^2 *
+  sum(rho)); `residuals` are at `x`; `bounded` is set with `bounds`
+
+### bounded?
+
+> `optional` **bounded?**: `boolean`
+
+### converged
+
+> **converged**: `boolean`
+
+### fevals
+
+> **fevals**: `number`
+
+### fx
+
+> **fx**: `number`
+
+### history?
+
+> `optional` **history?**: `object`[]
+
+### iterations
+
+> **iterations**: `number`
+
+### residuals
+
+> **residuals**: `number`[]
+
+### x
+
+> **x**: `number`[]
+
+## Example
+
+```ts
+const r = leastSquares({
+  residuals: ([a, b]) => [10 * (b - a * a), 1 - a],
+  x0: [-1.2, 1],
+});
+r.x;  // ≈ [1, 1]
+r.fx; // ≈ 0
+```

@@ -4,15 +4,16 @@ title: "uniform"
 
 > `const` **uniform**: `object`
 
-Defined in: [stats/distribution.js:58](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/distribution.js#L58)
+Defined in: [stats/distribution.js:69](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/distribution.js#L69)
+
+Uniform distribution's `pdf`, `cdf` and `quantile`, with parameters `{ min = 0, max = 1 }`; computed by
+`@tangent.to/proba`.
 
 ## Type Declaration
 
-### cdf()
+### cdf
 
-> **cdf**(`x`, `params?`): `number`
-
-Cumulative distribution function
+> **cdf**: (`x`, `params?`) => `number`
 
 #### Parameters
 
@@ -20,25 +21,23 @@ Cumulative distribution function
 
 `number`
 
-Value
-
 ##### params?
 
-`any` = `{}`
+###### max?
 
-{min, max}
+`number`
+
+###### min?
+
+`number`
 
 #### Returns
 
 `number`
 
-Cumulative probability
+### pdf
 
-### pdf()
-
-> **pdf**(`x`, `params?`): `number`
-
-Probability density function
+> **pdf**: (`x`, `params?`) => `number`
 
 #### Parameters
 
@@ -46,25 +45,23 @@ Probability density function
 
 `number`
 
-Value
-
 ##### params?
 
-`any` = `{}`
+###### max?
 
-{min, max}
+`number`
+
+###### min?
+
+`number`
 
 #### Returns
 
 `number`
 
-Probability density
+### quantile
 
-### quantile()
-
-> **quantile**(`p`, `params?`): `number`
-
-Quantile function
+> **quantile**: (`p`, `params?`) => `number`
 
 #### Parameters
 
@@ -72,16 +69,16 @@ Quantile function
 
 `number`
 
-Probability
-
 ##### params?
 
-`any` = `{}`
+###### max?
 
-{min, max}
+`number`
+
+###### min?
+
+`number`
 
 #### Returns
 
 `number`
-
-Quantile

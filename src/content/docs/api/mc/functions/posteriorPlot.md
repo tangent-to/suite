@@ -4,7 +4,7 @@ title: "posteriorPlot"
 
 > **posteriorPlot**(`trace`, `variables?`, `options?`): `any`
 
-Defined in: [utils/visualize.js:106](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/utils/visualize.js#L106)
+Defined in: [utils/visualize.js:106](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/utils/visualize.js#L106)
 
 Generate posterior distribution plot specification
 Shows histograms and KDE of posterior samples

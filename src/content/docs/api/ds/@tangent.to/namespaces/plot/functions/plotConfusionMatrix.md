@@ -4,9 +4,9 @@ title: "plotConfusionMatrix"
 
 > **plotConfusionMatrix**(`yTrue`, `yPred`, `options?`): `any`
 
-Defined in: [plot/classification.js:230](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/classification.js#L230)
+Defined in: [plot/classification.js:229](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/classification.js#L229)
 
-Generate confusion matrix plot configuration
+Confusion matrix heatmap, as a plot specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -24,12 +24,27 @@ Predicted labels
 
 ### options?
 
-`any` = `{}`
+Defaults 500,
+  500, false (counts; true: proportions per true class); `labels` renames the sorted classes
 
-{width, height, normalize, labels}
+#### height?
+
+`number` = `500`
+
+#### labels?
+
+`any`[] = `null`
+
+#### normalize?
+
+`boolean` = `false`
+
+#### width?
+
+`number` = `500`
 
 ## Returns
 
 `any`
 
-Plot configuration with confusion matrix
+Plot specification with a `show(Plot)` method

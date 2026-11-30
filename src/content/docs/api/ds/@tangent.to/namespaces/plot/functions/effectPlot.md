@@ -4,9 +4,10 @@ title: "effectPlot"
 
 > **effectPlot**(`model`, `variable`, `data`, `options?`): `any`
 
-Defined in: [plot/diagnostics.js:209](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/diagnostics.js#L209)
+Defined in: [plot/diagnostics.js:255](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/diagnostics.js#L255)
 
-Generate effect plot for a specific predictor
+Predicted response across one predictor, the others at their means, over
+the observed data, as a plot specification like `residualPlot`'s.
 
 ## Parameters
 
@@ -14,28 +15,29 @@ Generate effect plot for a specific predictor
 
 `any`
 
-Fitted GLM model
+Fitted `stats.GLM` (numeric predictors)
 
 ### variable
 
 `string`
 
-Variable name
+Predictor name
 
 ### data
 
-`any`
+`any`[]
 
-Original data
+Rows the model was fitted on
 
 ### options?
 
 `any` = `{}`
 
-Plot options
+Merged into the specification, as `residualPlot`'s; `grid` (50) is the number of
+  predictor values predicted
 
 ## Returns
 
 `any`
 
-Observable Plot specification
+Plot specification with a `show(Plot)` method

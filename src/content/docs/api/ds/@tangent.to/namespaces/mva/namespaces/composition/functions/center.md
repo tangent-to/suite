@@ -4,7 +4,7 @@ title: "center"
 
 > **center**(`mat`): `any`[] \| `any`[][]
 
-Defined in: [mva/composition.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/composition.js#L201)
+Defined in: [mva/composition.js:194](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/composition.js#L194)
 
 Centers compositions by geometric mean
 

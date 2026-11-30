@@ -4,7 +4,7 @@ title: "erfc"
 
 > **erfc**(`x`): `number`
 
-Defined in: [special.js:360](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/special.js#L360)
+Defined in: [special.js:360](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/special.js#L360)
 
 Complementary error function erfc(x) = 1 - erf(x), computed without
 cancellation for large positive x.

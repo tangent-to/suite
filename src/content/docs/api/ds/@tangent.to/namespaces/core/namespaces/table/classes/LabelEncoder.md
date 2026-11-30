@@ -2,19 +2,21 @@
 title: "LabelEncoder"
 ---
 
-Defined in: [core/table.js:226](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L226)
+Defined in: [core/table.js:260](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L260)
 
 Simple Label Encoder for categorical labels -> integers
 
 Note: this is the internal encoder used by prepareX/prepareXY and
-persisted with fitted models (classes keep first-seen order). The
-user-facing ml.preprocessing.LabelEncoder is a separate class with
-different semantics (sorted classes, table-descriptor support).
+persisted with fitted models. Its classes are sorted as `sortedLabels`
+(scikit-learn's `classes_`, R's factor levels), so class `k` is the k-th
+label in that order. The user-facing ml.preprocessing.LabelEncoder is a
+separate class (table-descriptor support).
 
 handleUnknown controls what transform() does with categories not seen
 during fit: 'error' (default) throws, 'ignore' maps them to NaN, and
-'extend' registers them as new classes (legacy behaviour; unsafe at
-predict time because indices grow past the fitted class set).
+'extend' registers them as new classes, after the fitted ones (legacy
+behaviour; unsafe at predict time because indices grow past the fitted
+class set).
 
 ## Constructors
 
@@ -22,7 +24,7 @@ predict time because indices grow past the fitted class set).
 
 > **new LabelEncoder**(`__namedParameters?`): `LabelEncoder`
 
-Defined in: [core/table.js:227](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L227)
+Defined in: [core/table.js:261](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L261)
 
 #### Parameters
 
@@ -42,7 +44,7 @@ Defined in: [core/table.js:227](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **classes\_**: `any`[]
 
-Defined in: [core/table.js:228](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L228)
+Defined in: [core/table.js:262](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L262)
 
 ***
 
@@ -50,7 +52,7 @@ Defined in: [core/table.js:228](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **classIndex**: `Map`\<`any`, `any`\>
 
-Defined in: [core/table.js:229](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L229)
+Defined in: [core/table.js:263](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L263)
 
 ***
 
@@ -58,7 +60,7 @@ Defined in: [core/table.js:229](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **handleUnknown**: `string`
 
-Defined in: [core/table.js:230](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L230)
+Defined in: [core/table.js:264](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L264)
 
 ## Methods
 
@@ -66,7 +68,7 @@ Defined in: [core/table.js:230](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **fit**(`values?`): `LabelEncoder`
 
-Defined in: [core/table.js:233](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L233)
+Defined in: [core/table.js:267](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L267)
 
 #### Parameters
 
@@ -84,7 +86,7 @@ Defined in: [core/table.js:233](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **fitTransform**(`values?`): `any`[]
 
-Defined in: [core/table.js:266](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L266)
+Defined in: [core/table.js:293](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L293)
 
 #### Parameters
 
@@ -102,7 +104,7 @@ Defined in: [core/table.js:266](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **inverseTransform**(`indices?`): `any`[]
 
-Defined in: [core/table.js:271](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L271)
+Defined in: [core/table.js:298](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L298)
 
 #### Parameters
 
@@ -120,7 +122,7 @@ Defined in: [core/table.js:271](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **toJSON**(): `object`
 
-Defined in: [core/table.js:275](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L275)
+Defined in: [core/table.js:302](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L302)
 
 #### Returns
 
@@ -144,7 +146,7 @@ Defined in: [core/table.js:275](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **transform**(`values?`): `any`[]
 
-Defined in: [core/table.js:246](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L246)
+Defined in: [core/table.js:273](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L273)
 
 #### Parameters
 
@@ -162,7 +164,7 @@ Defined in: [core/table.js:246](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > `static` **fromJSON**(`obj?`): `LabelEncoder`
 
-Defined in: [core/table.js:283](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/table.js#L283)
+Defined in: [core/table.js:310](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/table.js#L310)
 
 #### Parameters
 

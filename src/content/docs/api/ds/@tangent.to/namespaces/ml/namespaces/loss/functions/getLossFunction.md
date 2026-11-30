@@ -4,7 +4,7 @@ title: "getLossFunction"
 
 > **getLossFunction**(`name`): `Function`
 
-Defined in: [ml/loss.js:143](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/loss.js#L143)
+Defined in: [ml/loss.js:143](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/loss.js#L143)
 
 Get loss function by name
 

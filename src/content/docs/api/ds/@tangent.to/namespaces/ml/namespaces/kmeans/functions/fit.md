@@ -4,7 +4,7 @@ title: "fit"
 
 > **fit**(`X`, `options?`): `any`
 
-Defined in: [ml/kmeans.js:166](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kmeans.js#L166)
+Defined in: [ml/kmeans.js:167](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kmeans.js#L167)
 
 Fit k-means clustering model
 

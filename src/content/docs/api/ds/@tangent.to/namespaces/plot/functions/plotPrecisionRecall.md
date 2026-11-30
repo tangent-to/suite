@@ -4,9 +4,10 @@ title: "plotPrecisionRecall"
 
 > **plotPrecisionRecall**(`yTrue`, `yProb`, `options?`): `any`
 
-Defined in: [plot/classification.js:125](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/classification.js#L125)
+Defined in: [plot/classification.js:123](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/classification.js#L123)
 
-Generate precision-recall curve plot configuration
+Precision-recall curve of a binary classifier, with its average precision,
+as a plot specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -24,12 +25,22 @@ Predicted probabilities for positive class
 
 ### options?
 
-`any` = `{}`
+Defaults 500, 500, true
 
-{width, height, showBaseline}
+#### height?
+
+`number` = `500`
+
+#### showBaseline?
+
+`boolean` = `true`
+
+#### width?
+
+`number` = `500`
 
 ## Returns
 
 `any`
 
-Plot configuration with precision-recall curve and average precision
+Plot specification with a `show(Plot)` method

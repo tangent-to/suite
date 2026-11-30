@@ -2,9 +2,18 @@
 title: "beta"
 ---
 
-> `const` **beta**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"beta"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **beta**: [`Distribution`](../interfaces/Distribution.md)\<\{ `alpha`: `number`; `beta`: `number`; \}, \{ `dalpha`: `number`; `dbeta`: `number`; `dx`: `number`; \}\>
 
-Defined in: [beta.js:41](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/beta.js#L41)
+Defined in: [beta.js:49](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/beta.js#L49)
 
-Beta distribution, parameterized {alpha, beta} with shape parameters
-alpha > 0 and beta > 0. Support is the open interval (0, 1).
+Beta distribution with shape parameters `alpha` > 0 and `beta` > 0 (mean
+alpha/(alpha+beta)).
+
+Support: (0, 1). A `Distribution`: logpdf, pdf, cdf, quantile, dlogpdf,
+logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+beta.cdf(0.5, { alpha: 2, beta: 3 }); // 0.6875000000000007
+```

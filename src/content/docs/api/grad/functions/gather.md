@@ -2,9 +2,9 @@
 title: "gather"
 ---
 
-> **gather**(`tableIn`, `indexIn`): `Var`
+> **gather**(`tableIn`, `indexIn`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:1128](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L1128)
+Defined in: [ops.js:1377](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L1377)
 
 Pick entries along the first axis of a table by index:
 `out[i] = table[index[i]]`. The result has the index's shape followed by
@@ -21,19 +21,19 @@ table, so an entry picked twice receives both contributions.
 
 ### tableIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 rank 1 or more
 
 ### indexIn
 
-`any`
+`number` \| [`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 integers in [0, rows)
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)
 
 ## Example
 

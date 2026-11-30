@@ -2,19 +2,17 @@
 title: "sigmoid"
 ---
 
-> `const` **sigmoid**: (`aIn`, ...`rest`) => [`Var`](../classes/Var.md)
+> `const` **sigmoid**: (`a`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:340](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L340)
+Defined in: [ops.js:446](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L446)
+
+Logistic function `1 / (1 + exp(-a))`, elementwise.
 
 ## Parameters
 
-### aIn
+### a
 
-`any`
-
-### rest
-
-...`any`[]
+`Operand`
 
 ## Returns
 

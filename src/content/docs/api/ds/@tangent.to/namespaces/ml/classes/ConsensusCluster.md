@@ -2,7 +2,18 @@
 title: "ConsensusCluster"
 ---
 
-Defined in: [clustering/ConsensusCluster.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L29)
+Defined in: [clustering/ConsensusCluster.js:67](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L67)
+
+Consensus of several clusterings by evidence accumulation (Fred & Jain 2005).
+
+Each estimator is fitted to the same numeric rows: `fit(X)` on a matrix, or
+on a table, `fit({ data, columns })` (rows or an Arquero table; without
+`columns`, its numeric columns), rows with a missing value dropped. Pairs of
+rows clustered together by at least a `threshold` share of them are linked,
+and the connected groups are the consensus clusters. After `fit`: `labels`,
+`coAssocMatrix`, `nClusters`, `agreementScore`, and `getConsensusStrength()`,
+`getClusterStrength()`, `getEstimatorAgreement()`, `summary()`. Example
+estimators: `[new ml.KMeans({ k: 3, seed: 1 }), new ml.HCA({ k: 3 })]`.
 
 ## Extends
 
@@ -14,7 +25,7 @@ Defined in: [clustering/ConsensusCluster.js:29](https://github.com/tangent-to/ds
 
 > **new ConsensusCluster**(`options?`): `ConsensusCluster`
 
-Defined in: [clustering/ConsensusCluster.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L36)
+Defined in: [clustering/ConsensusCluster.js:74](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L74)
 
 #### Parameters
 
@@ -22,21 +33,21 @@ Defined in: [clustering/ConsensusCluster.js:36](https://github.com/tangent-to/ds
 
 ###### estimators
 
-`any`[] = `[]`
+`any`[]
 
-Array of clustering estimators
+Clustering estimators (each with `labels` after `fit`, or `predict`)
 
 ###### linkage?
 
-`string` = `'single'`
+`string`
 
-Linkage for final clustering
+Stored only; the final step is always connected components (single linkage)
 
 ###### threshold?
 
-`number` = `0.5`
+`number`
 
-Minimum co-association for same cluster (0-1)
+Share of estimators (0-1) that must cluster two rows together to link them
 
 #### Returns
 
@@ -52,7 +63,7 @@ Minimum co-association for same cluster (0-1)
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -64,7 +75,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -76,7 +87,23 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **coAssocMatrix**: `any`[][]
 
-Defined in: [clustering/ConsensusCluster.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L49)
+Defined in: [clustering/ConsensusCluster.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L88)
+
+***
+
+### estimatorLabels
+
+> **estimatorLabels**: `any`[]
+
+Defined in: [clustering/ConsensusCluster.js:93](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L93)
+
+***
+
+### estimatorNames
+
+> **estimatorNames**: `any`[]
+
+Defined in: [clustering/ConsensusCluster.js:92](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L92)
 
 ***
 
@@ -84,7 +111,7 @@ Defined in: [clustering/ConsensusCluster.js:49](https://github.com/tangent-to/ds
 
 > **estimators**: `any`[]
 
-Defined in: [clustering/ConsensusCluster.js:46](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L46)
+Defined in: [clustering/ConsensusCluster.js:85](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L85)
 
 ***
 
@@ -92,7 +119,7 @@ Defined in: [clustering/ConsensusCluster.js:46](https://github.com/tangent-to/ds
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -104,7 +131,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **labels**: `any`[]
 
-Defined in: [clustering/ConsensusCluster.js:50](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L50)
+Defined in: [clustering/ConsensusCluster.js:89](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L89)
 
 ***
 
@@ -112,7 +139,7 @@ Defined in: [clustering/ConsensusCluster.js:50](https://github.com/tangent-to/ds
 
 > **linkage**: `string`
 
-Defined in: [clustering/ConsensusCluster.js:48](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L48)
+Defined in: [clustering/ConsensusCluster.js:87](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L87)
 
 ***
 
@@ -120,7 +147,7 @@ Defined in: [clustering/ConsensusCluster.js:48](https://github.com/tangent-to/ds
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -132,7 +159,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **threshold**: `number`
 
-Defined in: [clustering/ConsensusCluster.js:47](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L47)
+Defined in: [clustering/ConsensusCluster.js:86](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L86)
 
 ***
 
@@ -140,7 +167,7 @@ Defined in: [clustering/ConsensusCluster.js:47](https://github.com/tangent-to/ds
 
 > **X\_train**: `any`
 
-Defined in: [clustering/ConsensusCluster.js:51](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L51)
+Defined in: [clustering/ConsensusCluster.js:90](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L90)
 
 ## Accessors
 
@@ -150,7 +177,7 @@ Defined in: [clustering/ConsensusCluster.js:51](https://github.com/tangent-to/ds
 
 > **get** **agreementScore**(): `number`
 
-Defined in: [clustering/ConsensusCluster.js:265](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L265)
+Defined in: [clustering/ConsensusCluster.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L306)
 
 Get overall agreement score
 Measures how consistent the input clusterings are
@@ -169,7 +196,7 @@ Score between 0 (no agreement) and 1 (perfect agreement)
 
 > **get** **nClusters**(): `number`
 
-Defined in: [clustering/ConsensusCluster.js:247](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L247)
+Defined in: [clustering/ConsensusCluster.js:288](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L288)
 
 Get number of clusters (excluding noise)
 
@@ -185,7 +212,7 @@ Get number of clusters (excluding noise)
 
 > **get** **nNoise**(): `number`
 
-Defined in: [clustering/ConsensusCluster.js:255](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L255)
+Defined in: [clustering/ConsensusCluster.js:296](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L296)
 
 Get number of noise points
 
@@ -199,7 +226,7 @@ Get number of noise points
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -233,7 +260,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -253,7 +280,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -271,7 +298,7 @@ Clear all warnings
 
 > **fit**(`X`): `ConsensusCluster`
 
-Defined in: [clustering/ConsensusCluster.js:59](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L59)
+Defined in: [clustering/ConsensusCluster.js:101](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L101)
 
 Fit consensus clustering
 
@@ -281,7 +308,7 @@ Fit consensus clustering
 
 `any`
 
-Data to cluster (raw array or {data, columns})
+Data to cluster: numeric rows, `{ data, columns }`, row objects or an Arquero table
 
 #### Returns
 
@@ -297,7 +324,7 @@ Data to cluster (raw array or {data, columns})
 
 > **getClusterStrength**(): `any`
 
-Defined in: [clustering/ConsensusCluster.js:221](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L221)
+Defined in: [clustering/ConsensusCluster.js:262](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L262)
 
 Get average consensus strength per cluster
 
@@ -313,7 +340,7 @@ Get average consensus strength per cluster
 
 > **getConsensusStrength**(): `number`[]
 
-Defined in: [clustering/ConsensusCluster.js:186](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L186)
+Defined in: [clustering/ConsensusCluster.js:227](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L227)
 
 Get consensus strength for each sample
 Higher values = stronger agreement across models
@@ -330,10 +357,12 @@ Strength scores between 0 and 1
 
 > **getEstimatorAgreement**(): `object`[]
 
-Defined in: [clustering/ConsensusCluster.js:286](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L286)
+Defined in: [clustering/ConsensusCluster.js:330](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L330)
 
-Get detailed comparison of input clusterings
-Shows how each estimator contributed
+Each estimator's agreement with the consensus: `ari` is the adjusted Rand
+index (Hubert & Arabie 1985, as scikit-learn's `adjusted_rand_score`),
+noise (-1) counted as one more cluster; 1 is the same partition, 0 the
+agreement expected by chance.
 
 #### Returns
 
@@ -345,7 +374,7 @@ Shows how each estimator contributed
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -365,7 +394,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -383,7 +412,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -403,7 +432,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -423,7 +452,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -451,7 +480,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -469,7 +498,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -487,7 +516,7 @@ Check if model is fitted
 
 > **predict**(): `void`
 
-Defined in: [core/estimators/estimator.js:424](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L424)
+Defined in: [core/estimators/estimator.js:470](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L470)
 
 Predict should be implemented by supervised estimators.
 
@@ -505,7 +534,7 @@ Predict should be implemented by supervised estimators.
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -525,7 +554,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `ConsensusCluster`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -547,57 +576,30 @@ Set parameters (mutates instance).
 
 ### summary()
 
-> **summary**(): \{ `avgConsensusStrength?`: `undefined`; `clusterStrengths?`: `undefined`; `fitted`: `boolean`; `nClusters?`: `undefined`; `nEstimators`: `number`; `nNoise?`: `undefined`; `noiseRatio?`: `undefined`; `nSamples?`: `undefined`; `overallAgreement?`: `undefined`; `threshold`: `number`; \} \| \{ `avgConsensusStrength`: `number`; `clusterStrengths`: `any`; `fitted`: `boolean`; `nClusters`: `number`; `nEstimators`: `number`; `nNoise`: `number`; `noiseRatio`: `number`; `nSamples`: `number`; `overallAgreement`: `number`; `threshold`: `number`; \}
+> **summary**(): `any`
 
-Defined in: [clustering/ConsensusCluster.js:341](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L341)
+Defined in: [clustering/ConsensusCluster.js:355](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L355)
 
-Summary statistics
+Counts and agreement of the fit.
 
 #### Returns
 
-\{ `avgConsensusStrength?`: `undefined`; `clusterStrengths?`: `undefined`; `fitted`: `boolean`; `nClusters?`: `undefined`; `nEstimators`: `number`; `nNoise?`: `undefined`; `noiseRatio?`: `undefined`; `nSamples?`: `undefined`; `overallAgreement?`: `undefined`; `threshold`: `number`; \} \| \{ `avgConsensusStrength`: `number`; `clusterStrengths`: `any`; `fitted`: `boolean`; `nClusters`: `number`; `nEstimators`: `number`; `nNoise`: `number`; `noiseRatio`: `number`; `nSamples`: `number`; `overallAgreement`: `number`; `threshold`: `number`; \}
+`any`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [clustering/ConsensusCluster.js:370](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L370)
+Defined in: [clustering/ConsensusCluster.js:386](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L386)
 
-Serialization (simplified)
+Labels, co-association matrix and each estimator's labels as a plain
+object (the estimators themselves are not saved).
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'ConsensusCluster'`
-
-##### coAssocMatrix
-
-> **coAssocMatrix**: `any`[][]
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### labels
-
-> **labels**: `any`[]
-
-##### linkage
-
-> **linkage**: `string`
-
-##### nEstimators
-
-> **nEstimators**: `number`
-
-##### threshold
-
-> **threshold**: `number`
+`any`
 
 #### Overrides
 
@@ -609,7 +611,7 @@ Serialization (simplified)
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -623,14 +625,39 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Estimator._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj`): `ConsensusCluster`
 
-Defined in: [clustering/ConsensusCluster.js:382](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/clustering/ConsensusCluster.js#L382)
+Defined in: [clustering/ConsensusCluster.js:406](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/clustering/ConsensusCluster.js#L406)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+Restore the results of `toJSON()`: labels, strengths, agreement and
+summary work; `fit` does not, the estimators not being saved.
 
 #### Parameters
 
@@ -652,7 +679,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

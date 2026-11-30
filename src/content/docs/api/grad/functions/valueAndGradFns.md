@@ -4,7 +4,7 @@ title: "valueAndGradFns"
 
 > **valueAndGradFns**(`f`, `options?`): `object`
 
-Defined in: [api.js:265](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/api.js#L265)
+Defined in: [api.js:267](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/api.js#L267)
 
 Split an objective into the SEPARATE value and gradient functions that an
 API taking a `(fn, gradFn)` pair expects — `@tangent.to/mc`'s

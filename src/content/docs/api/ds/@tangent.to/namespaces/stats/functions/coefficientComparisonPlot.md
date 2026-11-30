@@ -4,9 +4,12 @@ title: "coefficientComparisonPlot"
 
 > **coefficientComparisonPlot**(`models`, `options?`): `any`
 
-Defined in: [stats/model\_comparison.js:369](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/model_comparison.js#L369)
+Defined in: [stats/model\_comparison.js:417](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/model_comparison.js#L417)
 
-Generate coefficient comparison plot across models
+Dot-and-interval plot specification comparing coefficients across models:
+each model's coefficients (mixed models: fixed effects), named as in its
+summary, with `confint()`'s Wald intervals. Multiclass models, which have
+no single coefficient vector, are left out.
 
 ## Parameters
 
@@ -14,16 +17,20 @@ Generate coefficient comparison plot across models
 
 `any`[]
 
-Array of fitted models
+Fitted `stats.GLM` models
 
 ### options?
 
-`any` = `{}`
+#### height?
 
-Plot options
+`number`
+
+#### width?
+
+`number`
 
 ## Returns
 
 `any`
 
-Observable Plot specification
+Plot specification (`{ marks, ... }`)

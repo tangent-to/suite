@@ -2,23 +2,21 @@
 title: "div"
 ---
 
-> `const` **div**: (`aIn`, `bIn`, ...`rest`) => [`Var`](../classes/Var.md)
+> `const` **div**: (`a`, `b`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:292](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L292)
+Defined in: [ops.js:332](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L332)
+
+Quotient `a / b`, elementwise, broadcasting by numpy's rules. Binary only.
 
 ## Parameters
 
-### aIn
+### a
 
-`any`
+`Operand`
 
-### bIn
+### b
 
-`any`
-
-### rest
-
-...`any`[]
+`Operand`
 
 ## Returns
 

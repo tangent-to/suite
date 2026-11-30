@@ -2,19 +2,19 @@
 title: "strongWolfeLineSearch"
 ---
 
-> **strongWolfeLineSearch**(`evaluate`, `x`, `p`, `f0`, `g0`, `options?`): `any`
+> **strongWolfeLineSearch**(`evaluate`, `x`, `p`, `f0`, `g0`, `options?`): `object`
 
-Defined in: [linesearch.js:56](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/linesearch.js#L56)
+Defined in: [linesearch.js:58](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/linesearch.js#L58)
 
-Strong Wolfe line search along direction p from x.
+Find a step along direction p from x that satisfies the strong Wolfe conditions.
 
 ## Parameters
 
 ### evaluate
 
-`Function`
+(`x`) => `object`
 
-(x) => {loss, gradient}
+Objective and gradient
 
 ### x
 
@@ -36,7 +36,7 @@ f(x)
 
 ### g0
 
-`number`[]
+`ArrayLike`\<`number`\>
 
 gradient at x
 
@@ -74,6 +74,31 @@ Maximum step
 
 ## Returns
 
-`any`
+`object`
 
-{success, t, fx, gradient, xNew, fevals}
+The step `t`, and f and its gradient at `xNew = x + t * p`; on failure,
+  `t = 0` and the starting values
+
+### fevals
+
+> **fevals**: `number`
+
+### fx
+
+> **fx**: `number`
+
+### gradient
+
+> **gradient**: `ArrayLike`\<`number`\>
+
+### success
+
+> **success**: `boolean`
+
+### t
+
+> **t**: `number`
+
+### xNew
+
+> **xNew**: `number`[]

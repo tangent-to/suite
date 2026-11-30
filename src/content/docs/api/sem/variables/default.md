@@ -4,7 +4,7 @@ title: "default"
 
 > **default**: `object`
 
-Defined in: [index.js:119](https://github.com/tangent-to/sem/blob/b576802250ac549a7b2f70307d7d21b4a1858e4b/src/index.js#L119)
+Defined in: [index.js:119](https://github.com/tangent-to/sem/blob/2f3dd4bb1e65673e6608a0b40a5a8eb8c2314d22/src/index.js#L119)
 
 Default export bundling the primary entry points ([sem](../functions/sem.md), [cfa](cfa.md), [parseModel](../functions/parseModel.md)).
 

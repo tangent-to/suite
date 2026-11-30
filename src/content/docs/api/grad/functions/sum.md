@@ -2,9 +2,9 @@
 title: "sum"
 ---
 
-> **sum**(`aIn`, `options?`): `Var`
+> **sum**(`aIn`, `options?`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:581](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L581)
+Defined in: [ops.js:703](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L703)
 
 Sum every element to a scalar, or sum along one axis.
 
@@ -17,7 +17,7 @@ matrix it came from — what a softmax or a per-row normalization needs.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 ### options?
 
@@ -31,7 +31,7 @@ matrix it came from — what a softmax or a per-row normalization needs.
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)
 
 ## Example
 

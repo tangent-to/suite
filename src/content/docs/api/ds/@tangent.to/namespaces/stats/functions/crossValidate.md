@@ -2,40 +2,82 @@
 title: "crossValidate"
 ---
 
-> **crossValidate**(`modelFactory`, `X`, `y`, `options?`): `any`
+> **crossValidate**(`modelFactory`, `X`, `y`, `options?`): `object`
 
-Defined in: [stats/model\_comparison.js:467](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/model_comparison.js#L467)
+Defined in: [stats/model\_comparison.js:524](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/model_comparison.js#L524)
 
-K-fold cross-validation for model selection
+K-fold prediction error (lower is better) of `modelFactory()`'s models,
+fitted with `fit(X, y)`; `ml.validation.crossValidate` takes any score.
 
 ## Parameters
 
 ### modelFactory
 
-`Function`
+() => `object`
 
-Function that creates and returns a model
+Returns a new unfitted model, such as `() => new stats.GLM()`
 
 ### X
 
-`any`[]
+`any`[][]
 
 Predictor matrix
 
 ### y
 
-`any`[]
+`number`[]
 
-Response variable
+Response
 
 ### options?
 
-`any` = `{}`
+#### folds?
 
-CV options
+(`number`[] \| \{ `testIndices`: `number`[]; `trainIndices`: `number`[]; \})[]
+
+Folds to use
+  instead (an array of test indices, or index pairs)
+
+#### k?
+
+`number`
+
+Folds
+
+#### metric?
+
+`"mse"` \| `"mae"` \| `"rmse"` \| `"deviance"`
+
+`'deviance'` is the sum of squared errors
+
+#### seed?
+
+`number`
+
+#### shuffle?
+
+`boolean`
 
 ## Returns
 
-`any`
+`object`
 
-Cross-validation results
+### k
+
+> **k**: `number`
+
+### mean
+
+> **mean**: `number`
+
+### metric
+
+> **metric**: `string`
+
+### scores
+
+> **scores**: `number`[]
+
+### std
+
+> **std**: `number`

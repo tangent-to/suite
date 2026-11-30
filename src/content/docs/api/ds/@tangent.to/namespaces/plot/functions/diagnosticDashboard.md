@@ -4,9 +4,11 @@ title: "diagnosticDashboard"
 
 > **diagnosticDashboard**(`model`, `options?`): `any`[]
 
-Defined in: [plot/diagnostics.js:192](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/diagnostics.js#L192)
+Defined in: [plot/diagnostics.js:233](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/diagnostics.js#L233)
 
-Generate all diagnostic plots in a dashboard
+The four diagnostic plots of a fitted `stats.GLM`: residual, Q-Q,
+scale-location and residuals-leverage (R's `plot.lm` panel 5)
+descriptions, in that order.
 
 ## Parameters
 
@@ -14,16 +16,20 @@ Generate all diagnostic plots in a dashboard
 
 `any`
 
-Fitted GLM model
+Fitted `stats.GLM`
 
 ### options?
 
-`any` = `{}`
+#### height?
 
-Options for individual plots
+`number`
+
+#### width?
+
+`number`
 
 ## Returns
 
 `any`[]
 
-Array of Plot specifications
+Four plot specifications, each with a `show(Plot)` method

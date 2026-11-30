@@ -4,7 +4,7 @@ title: "numericalGradient"
 
 > **numericalGradient**(`f`, `x`, `options?`): `number`[]
 
-Defined in: [numdiff.js:14](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/numdiff.js#L14)
+Defined in: [numdiff.js:16](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/numdiff.js#L16)
 
 Approximate the gradient of a scalar function by central finite differences.
 
@@ -12,9 +12,9 @@ Approximate the gradient of a scalar function by central finite differences.
 
 ### f
 
-`Function`
+(`x`) => `number`
 
-Scalar function (x: Array<number>) => number
+Scalar function
 
 ### x
 
@@ -28,10 +28,16 @@ Point at which to evaluate the gradient
 
 `number`
 
-Step size
+Absolute step size
 
 ## Returns
 
 `number`[]
 
 Gradient approximation
+
+## Example
+
+```ts
+numericalGradient(([a, b]) => a * a + 3 * b, [1, 2]); // ≈ [2, 3]
+```

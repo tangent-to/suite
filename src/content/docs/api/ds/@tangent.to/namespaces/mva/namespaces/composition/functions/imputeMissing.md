@@ -4,19 +4,15 @@ title: "imputeMissing"
 
 > **imputeMissing**(`mat`, `opts?`): `number`[][]
 
-Defined in: [mva/composition.js:486](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/composition.js#L486)
+Defined in: [mva/composition.js:475](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/composition.js#L475)
 
 Impute missing values in compositional data, respecting the simplex.
 
 Missing cells (`null`, `undefined` or `NaN`) are filled by an EM-style
-iteration in centred-log-ratio (CLR) space: each incomplete row is updated so
-that its CLR coordinates on the missing parts match the compositional
-(CLR) mean of the complete observations, while the observed parts are
-preserved. This is the log-ratio analogue of mean imputation and keeps the
-imputed values strictly positive and coherent with the observed
-sub-composition (cf. Martín-Fernández et al.; Palarea-Albaladejo &
-Martín-Fernández, 2008). Combine with [multiplicativeReplacement](multiplicativeReplacement.md) to
-additionally handle essential zeros.
+iteration in CLR space toward the CLR mean of the complete rows (all rows
+when fewer than two), the observed parts kept; imputed values are strictly
+positive. Zeros are not touched: see
+[multiplicativeReplacement](multiplicativeReplacement.md).
 
 ## Parameters
 

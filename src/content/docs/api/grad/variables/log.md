@@ -2,19 +2,17 @@
 title: "log"
 ---
 
-> `const` **log**: (`aIn`, ...`rest`) => [`Var`](../classes/Var.md)
+> `const` **log**: (`a`) => [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:316](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L316)
+Defined in: [ops.js:374](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L374)
+
+Natural logarithm, elementwise. Gives `-Infinity` at 0 and `NaN` below.
 
 ## Parameters
 
-### aIn
+### a
 
-`any`
-
-### rest
-
-...`any`[]
+`Operand`
 
 ## Returns
 

@@ -2,7 +2,15 @@
 title: "BranchPipeline"
 ---
 
-Defined in: [pipeline/BranchPipeline.js:18](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L18)
+Defined in: [pipeline/BranchPipeline.js:45](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L45)
+
+Ensemble of named estimators fitted on the same data, their predictions combined per row.
+
+`fit(X, y)` fits every branch; `predict(X)` combines their predictions;
+`predictAll(X)` returns them by branch name, `agreementScore(X)` and
+`confidence(X)` measure how much the branches agree. The vote combiners
+return the branches' labels, strings or numbers; a tie goes to the first
+label in sort order, as in scikit-learn's VotingClassifier.
 
 ## Extends
 
@@ -14,29 +22,30 @@ Defined in: [pipeline/BranchPipeline.js:18](https://github.com/tangent-to/ds/blo
 
 > **new BranchPipeline**(`options?`): `BranchPipeline`
 
-Defined in: [pipeline/BranchPipeline.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L25)
+Defined in: [pipeline/BranchPipeline.js:53](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L53)
 
 #### Parameters
 
 ##### options?
 
-###### branches
+###### branches?
 
 \{ \} = `{}`
 
 Named branches (estimators or pipelines)
 
-###### combiner
+###### combiner?
 
-`string` \| `Function` = `'vote'`
+`Function` \| `"vote"` \| `"weighted_vote"` \| `"average"` \| `"max"` \| `"min"` = `'vote'`
 
-How to combine results: 'vote', 'average', 'max', or custom function
+How to combine
+  per row; a function receives `[{ name, predictions }]` and returns the combined array
 
-###### weights
+###### weights?
 
 `number`[] = `null`
 
-Optional weights for each branch (for weighted voting)
+One weight per branch, for `'weighted_vote'`
 
 #### Returns
 
@@ -52,7 +61,7 @@ Optional weights for each branch (for weighted voting)
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -64,7 +73,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -76,7 +85,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **branches**: `object`
 
-Defined in: [pipeline/BranchPipeline.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L27)
+Defined in: [pipeline/BranchPipeline.js:55](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L55)
 
 ***
 
@@ -84,15 +93,15 @@ Defined in: [pipeline/BranchPipeline.js:27](https://github.com/tangent-to/ds/blo
 
 > **branchNames**: `string`[]
 
-Defined in: [pipeline/BranchPipeline.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L30)
+Defined in: [pipeline/BranchPipeline.js:58](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L58)
 
 ***
 
 ### combiner
 
-> **combiner**: `string` \| `Function`
+> **combiner**: `Function` \| `"vote"` \| `"weighted_vote"` \| `"average"` \| `"max"` \| `"min"`
 
-Defined in: [pipeline/BranchPipeline.js:28](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L28)
+Defined in: [pipeline/BranchPipeline.js:56](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L56)
 
 ***
 
@@ -100,7 +109,7 @@ Defined in: [pipeline/BranchPipeline.js:28](https://github.com/tangent-to/ds/blo
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -112,7 +121,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -124,7 +133,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **weights**: `number`[]
 
-Defined in: [pipeline/BranchPipeline.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L29)
+Defined in: [pipeline/BranchPipeline.js:57](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L57)
 
 ## Methods
 
@@ -132,7 +141,7 @@ Defined in: [pipeline/BranchPipeline.js:29](https://github.com/tangent-to/ds/blo
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -166,7 +175,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -186,7 +195,7 @@ HTML representation
 
 > **agreementScore**(`X`): `number`
 
-Defined in: [pipeline/BranchPipeline.js:255](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L255)
+Defined in: [pipeline/BranchPipeline.js:276](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L276)
 
 Get agreement score (how often branches agree)
 
@@ -210,7 +219,7 @@ Agreement score between 0 and 1
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -228,7 +237,7 @@ Clear all warnings
 
 > **confidence**(`X`): `number`[]
 
-Defined in: [pipeline/BranchPipeline.js:275](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L275)
+Defined in: [pipeline/BranchPipeline.js:296](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L296)
 
 Get per-sample confidence (based on branch agreement)
 
@@ -252,7 +261,7 @@ Confidence scores between 0 and 1
 
 > **fit**(`X`, `y?`): `BranchPipeline`
 
-Defined in: [pipeline/BranchPipeline.js:44](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L44)
+Defined in: [pipeline/BranchPipeline.js:72](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L72)
 
 Fit all branches
 
@@ -284,7 +293,7 @@ Target labels (optional)
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -304,7 +313,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -322,7 +331,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -342,7 +351,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -362,7 +371,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -390,7 +399,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -408,7 +417,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -426,7 +435,7 @@ Check if model is fitted
 
 > **predict**(`X`): `any`[]
 
-Defined in: [pipeline/BranchPipeline.js:62](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L62)
+Defined in: [pipeline/BranchPipeline.js:90](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L90)
 
 Predict using all branches and combine results
 
@@ -454,7 +463,7 @@ Combined predictions
 
 > **predictAll**(`X`): `object`
 
-Defined in: [pipeline/BranchPipeline.js:88](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L88)
+Defined in: [pipeline/BranchPipeline.js:116](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L116)
 
 Get predictions from all branches without combining
 
@@ -478,7 +487,7 @@ Predictions keyed by branch name
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -498,7 +507,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `BranchPipeline`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -522,7 +531,7 @@ Set parameters (mutates instance).
 
 > **summary**(): `any`
 
-Defined in: [pipeline/BranchPipeline.js:300](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L300)
+Defined in: [pipeline/BranchPipeline.js:321](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L321)
 
 Summary statistics
 
@@ -534,37 +543,23 @@ Summary statistics
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [pipeline/BranchPipeline.js:313](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/pipeline/BranchPipeline.js#L313)
+Defined in: [core/estimators/estimator.js:320](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L320)
 
-Serialization
+The estimator, fitted or not, as a plain object for `JSON.stringify`;
+the class's `fromJSON` restores it, predicting as before. Every field is
+saved (nested estimators, trees and encoders included), as are numbers
+JSON cannot hold (NaN, ±Infinity). A parameter that is a function (a
+custom metric or criterion) cannot be saved and throws; `random`, used
+only when fitting, is left out. Subclasses with their own format override
+this and `fromJSON`.
 
 #### Returns
 
-`object`
+`any`
 
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'BranchPipeline'`
-
-##### branches
-
-> **branches**: `string`[]
-
-##### combiner
-
-> **combiner**: `string`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### weights
-
-> **weights**: `number`[]
-
-#### Overrides
+#### Inherited from
 
 `Estimator.toJSON`
 
@@ -574,7 +569,7 @@ Serialization
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -588,14 +583,39 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `BranchPipeline`
+
+Defined in: [pipeline/BranchPipeline.js:335](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/pipeline/BranchPipeline.js#L335)
+
+For `fromJSON`, which then restores the branches and weights.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`BranchPipeline`
+
+#### Overrides
+
+`Estimator._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:317](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L317)
+Defined in: [core/estimators/estimator.js:347](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L347)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -617,7 +637,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

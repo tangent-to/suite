@@ -4,27 +4,39 @@ title: "plotScree"
 
 > **plotScree**(`result`, `options?`): `any`
 
-Defined in: [plot/plotScree.js:11](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotScree.js#L11)
+Defined in: [plot/plotScree.js:14](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotScree.js#L14)
 
-Generate scree plot configuration for PCA/ordination results
-Shows variance explained by each component
+Scree plot: percent of variance explained per component, as a plot
+specification; `.show(Plot)` renders it with Observable Plot.
 
 ## Parameters
 
 ### result
 
-`any`
+A fitted model's `.model`, e.g. `pca.model`
 
-PCA/LDA/RDA result with varianceExplained
+#### varianceExplained
+
+`number`[]
 
 ### options?
 
-`any` = `{}`
+#### cumulative?
 
-{width, height, cumulative}
+`boolean` = `false`
+
+Also draw the cumulative percentage
+
+#### height?
+
+`number` = `300`
+
+#### width?
+
+`number` = `640`
 
 ## Returns
 
 `any`
 
-Plot configuration
+Plot specification with a `show(Plot)` method

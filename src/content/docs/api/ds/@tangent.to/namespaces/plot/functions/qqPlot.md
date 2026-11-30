@@ -4,9 +4,11 @@ title: "qqPlot"
 
 > **qqPlot**(`model`, `options?`): `any`
 
-Defined in: [plot/diagnostics.js:86](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/diagnostics.js#L86)
+Defined in: [plot/diagnostics.js:118](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/diagnostics.js#L118)
 
-Generate Q-Q plot for normality check
+Normal Q-Q plot of a fitted `stats.GLM`, R's `plot.lm` panel 2 for a `glm`:
+the standardized deviance residuals (`rstandard`) against the normal
+quantiles at R's `ppoints(n)`, as a plot specification like `residualPlot`'s.
 
 ## Parameters
 
@@ -14,16 +16,17 @@ Generate Q-Q plot for normality check
 
 `any`
 
-Fitted GLM model
+Fitted `stats.GLM`
 
 ### options?
 
 `any` = `{}`
 
-Plot options
+Merged into the specification, as `residualPlot`'s
 
 ## Returns
 
 `any`
 
-Observable Plot specification
+Plot specification with a `show(Plot)` method; `data.points` holds
+  `{ theoretical, sample, index }` per row, in increasing order

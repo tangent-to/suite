@@ -4,7 +4,7 @@ title: "euler"
 
 > **euler**(`f`, `tSpan`, `y0`, `options`): `object`
 
-Defined in: [fixed.js:129](https://github.com/tangent-to/ode/blob/fa5990adf6915abfe95f8767a2b159eeabde5ff9/src/fixed.js#L129)
+Defined in: [fixed.js:129](https://github.com/tangent-to/ode/blob/f55f6f2aca1f6abc1806494acf059327d1603d02/src/fixed.js#L129)
 
 Integrate y' = f(t, y) with the forward Euler method (1st order).
 

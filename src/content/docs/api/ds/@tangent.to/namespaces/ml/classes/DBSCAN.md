@@ -2,7 +2,14 @@
 title: "DBSCAN"
 ---
 
-Defined in: [ml/estimators/DBSCAN.js:17](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L17)
+Defined in: [ml/estimators/DBSCAN.js:25](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L25)
+
+Density-based clustering (DBSCAN, Euclidean distance): noise is labelled -1.
+
+Fit on numeric rows, `fit(X)`, or on a table (an array of row objects, or an
+Arquero table), `fit({ data, columns })`. After `fit`: `labels`,
+`nClusters`, `nNoise`, `coreSampleIndices`, `coreSampleMask`, `components`
+(the core points).
 
 ## Extends
 
@@ -14,25 +21,23 @@ Defined in: [ml/estimators/DBSCAN.js:17](https://github.com/tangent-to/ds/blob/6
 
 > **new DBSCAN**(`params?`): `DBSCAN`
 
-Defined in: [ml/estimators/DBSCAN.js:23](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L23)
+Defined in: [ml/estimators/DBSCAN.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L31)
 
 #### Parameters
 
 ##### params?
 
-{ eps, minSamples }
-
-###### eps
+###### eps?
 
 `number` = `0.5`
 
-Maximum distance between two points for neighborhood (default: 0.5)
+Neighbourhood radius
 
-###### minSamples
+###### minSamples?
 
 `number` = `5`
 
-Minimum number of points to form a dense region (default: 5)
+Points within `eps` (the point included) that make a core point
 
 #### Returns
 
@@ -48,7 +53,7 @@ Minimum number of points to form a dense region (default: 5)
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -60,7 +65,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -72,7 +77,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **coreSampleIndices**: `any`
 
-Defined in: [ml/estimators/DBSCAN.js:93](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L93)
+Defined in: [ml/estimators/DBSCAN.js:95](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L95)
 
 ***
 
@@ -80,7 +85,7 @@ Defined in: [ml/estimators/DBSCAN.js:93](https://github.com/tangent-to/ds/blob/6
 
 > **eps**: `number`
 
-Defined in: [ml/estimators/DBSCAN.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L25)
+Defined in: [ml/estimators/DBSCAN.js:33](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L33)
 
 ***
 
@@ -88,7 +93,7 @@ Defined in: [ml/estimators/DBSCAN.js:25](https://github.com/tangent-to/ds/blob/6
 
 > **fitted**: `boolean`
 
-Defined in: [ml/estimators/DBSCAN.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L30)
+Defined in: [ml/estimators/DBSCAN.js:38](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L38)
 
 #### Inherited from
 
@@ -100,7 +105,7 @@ Defined in: [ml/estimators/DBSCAN.js:30](https://github.com/tangent-to/ds/blob/6
 
 > **labels**: `any`
 
-Defined in: [ml/estimators/DBSCAN.js:90](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L90)
+Defined in: [ml/estimators/DBSCAN.js:92](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L92)
 
 ***
 
@@ -108,7 +113,7 @@ Defined in: [ml/estimators/DBSCAN.js:90](https://github.com/tangent-to/ds/blob/6
 
 > **minSamples**: `number`
 
-Defined in: [ml/estimators/DBSCAN.js:26](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L26)
+Defined in: [ml/estimators/DBSCAN.js:34](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L34)
 
 ***
 
@@ -116,7 +121,7 @@ Defined in: [ml/estimators/DBSCAN.js:26](https://github.com/tangent-to/ds/blob/6
 
 > **model**: `any`
 
-Defined in: [ml/estimators/DBSCAN.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L29)
+Defined in: [ml/estimators/DBSCAN.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L37)
 
 ***
 
@@ -124,7 +129,7 @@ Defined in: [ml/estimators/DBSCAN.js:29](https://github.com/tangent-to/ds/blob/6
 
 > **nClusters**: `any`
 
-Defined in: [ml/estimators/DBSCAN.js:91](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L91)
+Defined in: [ml/estimators/DBSCAN.js:93](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L93)
 
 ***
 
@@ -132,7 +137,7 @@ Defined in: [ml/estimators/DBSCAN.js:91](https://github.com/tangent-to/ds/blob/6
 
 > **nNoise**: `any`
 
-Defined in: [ml/estimators/DBSCAN.js:92](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L92)
+Defined in: [ml/estimators/DBSCAN.js:94](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L94)
 
 ***
 
@@ -140,7 +145,7 @@ Defined in: [ml/estimators/DBSCAN.js:92](https://github.com/tangent-to/ds/blob/6
 
 > **params**: `any`
 
-Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L24)
+Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L36)
 
 #### Inherited from
 
@@ -152,7 +157,7 @@ Defined in: [core/estimators/estimator.js:24](https://github.com/tangent-to/ds/b
 
 > **X\_train**: `any`
 
-Defined in: [ml/estimators/DBSCAN.js:31](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L31)
+Defined in: [ml/estimators/DBSCAN.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L39)
 
 ## Accessors
 
@@ -160,15 +165,15 @@ Defined in: [ml/estimators/DBSCAN.js:31](https://github.com/tangent-to/ds/blob/6
 
 #### Get Signature
 
-> **get** **components**(): `any`
+> **get** **components**(): `number`[][]
 
-Defined in: [ml/estimators/DBSCAN.js:147](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L147)
+Defined in: [ml/estimators/DBSCAN.js:149](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L149)
 
-Get components (core samples) - returns array of core sample data points
+The core points' rows.
 
 ##### Returns
 
-`any`
+`number`[][]
 
 ***
 
@@ -176,23 +181,43 @@ Get components (core samples) - returns array of core sample data points
 
 #### Get Signature
 
-> **get** **coreSampleMask**(): `any`[]
+> **get** **coreSampleMask**(): `boolean`[]
 
-Defined in: [ml/estimators/DBSCAN.js:135](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L135)
+Defined in: [ml/estimators/DBSCAN.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L136)
 
-Get core sample mask (boolean array indicating which samples are core points)
+Per training row, whether it is a core point.
 
 ##### Returns
 
-`any`[]
+`boolean`[]
 
 ## Methods
+
+### \_fitParam()
+
+> **\_fitParam**(`name`): `any`
+
+Defined in: [ml/estimators/DBSCAN.js:128](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L128)
+
+The value of `eps` or `minSamples` the model was fit with (a model saved without them: the constructor's).
+
+#### Parameters
+
+##### name
+
+`any`
+
+#### Returns
+
+`any`
+
+***
 
 ### \_prepareArgsForFit()
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -226,7 +251,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -246,7 +271,7 @@ HTML representation
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -264,15 +289,10 @@ Clear all warnings
 
 > **fit**(`X`, `opts?`): `DBSCAN`
 
-Defined in: [ml/estimators/DBSCAN.js:48](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L48)
+Defined in: [ml/estimators/DBSCAN.js:49](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L49)
 
-Fit the DBSCAN model.
-
-Accepts:
- - numeric input: fit(Xarray, { eps, minSamples })
- - declarative input: fit({ data: tableLike, columns: ['c1','c2'], eps, ... })
-
-Returns this.
+Fit the model: `fit(X)` on numeric rows, or `fit({ data, columns })` on a table
+(rows missing a value in `columns` are dropped).
 
 #### Parameters
 
@@ -280,29 +300,23 @@ Returns this.
 
 `any`
 
-Feature matrix (n samples × p features), or a declarative options object ({ data, columns, eps, ... }).
+Numeric rows, or `{ data, columns }` (may also override `eps`, `minSamples`)
 
 ##### opts?
 
-Optional fitting overrides for the positional numeric form.
+Overrides, with numeric rows
 
 ###### eps?
 
 `number`
 
-Maximum distance between two points for them to be neighbors.
-
 ###### minSamples?
 
 `number`
 
-Minimum number of points to form a dense region.
-
 #### Returns
 
 `DBSCAN`
-
-The fitted estimator (for chaining).
 
 #### Overrides
 
@@ -314,7 +328,7 @@ The fitted estimator (for chaining).
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -334,7 +348,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -352,7 +366,7 @@ Get a shallow copy of parameters.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -372,7 +386,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -392,7 +406,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -420,7 +434,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -438,7 +452,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -456,17 +470,10 @@ Check if model is fitted
 
 > **predict**(`X`): `number`[]
 
-Defined in: [ml/estimators/DBSCAN.js:113](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L113)
+Defined in: [ml/estimators/DBSCAN.js:108](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L108)
 
-Predict cluster labels for new data.
-
-Note: DBSCAN doesn't naturally support prediction on new points.
-This assigns new points to the cluster of their nearest core point
-if within eps distance, otherwise marks as noise (-1).
-
-Accepts:
- - numeric array: predict([[x1,x2], [x1,x2], ...])
- - declarative: predict({ data: tableLike, columns: ['c1','c2'], omit_missing: true })
+Assign new points to the cluster of their nearest core point within `eps`,
+else noise (-1).
 
 #### Parameters
 
@@ -474,13 +481,13 @@ Accepts:
 
 `any`
 
-Feature matrix to assign, or a declarative options object ({ data, columns, ... }).
+Numeric rows, or `{ data, columns }`
 
 #### Returns
 
 `number`[]
 
-Predicted cluster labels (cluster id >= 0, or -1 for noise) for each sample.
+Cluster labels, -1 for noise
 
 #### Overrides
 
@@ -492,7 +499,7 @@ Predicted cluster labels (cluster id >= 0, or -1 for noise) for each sample.
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -512,7 +519,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `DBSCAN`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -536,9 +543,9 @@ Set parameters (mutates instance).
 
 > **summary**(): `object`
 
-Defined in: [ml/estimators/DBSCAN.js:155](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L155)
+Defined in: [ml/estimators/DBSCAN.js:159](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L159)
 
-Convenience: return summary stats for fitted model
+Counts of the fit.
 
 #### Returns
 
@@ -558,15 +565,15 @@ Convenience: return summary stats for fitted model
 
 ##### nClusters
 
-> **nClusters**: `any`
+> **nClusters**: `number`
 
 ##### nCore
 
-> **nCore**: `any`
+> **nCore**: `number`
 
 ##### nNoise
 
-> **nNoise**: `any`
+> **nNoise**: `number`
 
 ##### noiseRatio
 
@@ -574,41 +581,21 @@ Convenience: return summary stats for fitted model
 
 ##### nSamples
 
-> **nSamples**: `any`
+> **nSamples**: `number`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [ml/estimators/DBSCAN.js:178](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L178)
+Defined in: [ml/estimators/DBSCAN.js:183](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L183)
 
-Serialization helper
+The fitted model, training rows included, as a plain object; `DBSCAN.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'DBSCAN'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
-
-##### X\_train
-
-> **X\_train**: `any`
+`any`
 
 #### Overrides
 
@@ -620,7 +607,7 @@ Serialization helper
 
 > **transform**(): `void`
 
-Defined in: [core/estimators/estimator.js:431](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L431)
+Defined in: [core/estimators/estimator.js:477](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L477)
 
 Transform should be implemented by transformers.
 
@@ -634,14 +621,40 @@ Transform should be implemented by transformers.
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Estimator._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `DBSCAN`
 
-Defined in: [ml/estimators/DBSCAN.js:188](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/estimators/DBSCAN.js#L188)
+Defined in: [ml/estimators/DBSCAN.js:193](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/estimators/DBSCAN.js#L193)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+An estimator from `toJSON()`'s object: built with its parameters, then
+given the saved fields. (An object from an older version, with `state`
+instead of `fields`, restores the parameters and that state only.)
 
 #### Parameters
 
@@ -661,7 +674,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

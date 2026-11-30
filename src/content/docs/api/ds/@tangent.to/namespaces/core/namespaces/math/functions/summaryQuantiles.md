@@ -4,7 +4,7 @@ title: "summaryQuantiles"
 
 > **summaryQuantiles**(`arr`, `probs?`, `options?`): `any`
 
-Defined in: [core/math.js:276](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/math.js#L276)
+Defined in: [core/math.js:279](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/math.js#L279)
 
 Compute a set of quantiles keyed by probability
 

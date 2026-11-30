@@ -4,7 +4,7 @@ title: "svd"
 
 > **svd**(`data`): `any`
 
-Defined in: [core/linalg.js:85](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L85)
+Defined in: [core/linalg.js:85](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L85)
 
 Singular Value Decomposition (thin: U is m×k, V is n×k, k = min(m, n))
 

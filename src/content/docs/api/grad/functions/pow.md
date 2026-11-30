@@ -2,9 +2,9 @@
 title: "pow"
 ---
 
-> **pow**(`aIn`, `k`): `Var`
+> **pow**(`aIn`, `k`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:482](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L482)
+Defined in: [ops.js:598](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L598)
 
 Raise elementwise to a CONSTANT power. The exponent is not differentiated —
 for a variable exponent write `exp(mul(k, log(x)))`, which carries both
@@ -14,7 +14,7 @@ partials and makes the domain restriction on `x` explicit.
 
 ### aIn
 
-`any`
+`number` \| [`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 ### k
 
@@ -22,4 +22,4 @@ partials and makes the domain restriction on `x` explicit.
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)

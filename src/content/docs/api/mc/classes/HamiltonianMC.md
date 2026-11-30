@@ -2,7 +2,7 @@
 title: "HamiltonianMC"
 ---
 
-Defined in: [samplers/hmc.js:26](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L26)
+Defined in: [samplers/hmc.js:26](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L26)
 
 Hamiltonian Monte Carlo (HMC) sampler
 
@@ -30,7 +30,7 @@ where $\theta$ is position (parameters), $p$ is momentum.
 
 > **new HamiltonianMC**(`stepSize?`, `nSteps?`): `HamiltonianMC`
 
-Defined in: [samplers/hmc.js:39](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L39)
+Defined in: [samplers/hmc.js:39](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L39)
 
 Accepts either positional arguments or a single options object.
 
@@ -69,7 +69,7 @@ new HamiltonianMC({ stepSize: 0.01, nSteps: 10 })
 
 > **nSteps**: `number`
 
-Defined in: [samplers/hmc.js:46](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L46)
+Defined in: [samplers/hmc.js:46](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L46)
 
 ***
 
@@ -77,7 +77,7 @@ Defined in: [samplers/hmc.js:46](https://github.com/tangent-to/mc/blob/dda37c2af
 
 > **stepSize**: `any`
 
-Defined in: [samplers/hmc.js:45](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L45)
+Defined in: [samplers/hmc.js:45](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L45)
 
 ## Methods
 
@@ -85,7 +85,7 @@ Defined in: [samplers/hmc.js:45](https://github.com/tangent-to/mc/blob/dda37c2af
 
 > **getParams**(): `object`
 
-Defined in: [samplers/hmc.js:53](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L53)
+Defined in: [samplers/hmc.js:53](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L53)
 
 Get the sampler's configuration.
 
@@ -107,7 +107,7 @@ Get the sampler's configuration.
 
 > **hamiltonian**(`position`, `momentum`, `model`): `number`
 
-Defined in: [samplers/hmc.js:115](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L115)
+Defined in: [samplers/hmc.js:115](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L115)
 
 Compute Hamiltonian (total energy)
 
@@ -143,7 +143,7 @@ Hamiltonian value
 
 > **leapfrog**(`position`, `momentum`, `model`): `any`
 
-Defined in: [samplers/hmc.js:64](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L64)
+Defined in: [samplers/hmc.js:64](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L64)
 
 Leapfrog integrator for Hamiltonian dynamics
 
@@ -179,7 +179,7 @@ New position and momentum
 
 > **sample**(`userModel`, `userInitialValues`, `nSamples?`, `burnIn?`, `thin?`): `any`
 
-Defined in: [samplers/hmc.js:143](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/hmc.js#L143)
+Defined in: [samplers/hmc.js:146](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/hmc.js#L146)
 
 Run HMC sampling.
 
@@ -187,6 +187,11 @@ The sampling controls may be passed positionally or as a single options
 object. When an options object is supplied as the third argument, the
 `burnIn` and `thin` positional arguments are ignored in favour of the
 object's fields.
+
+With `chains > 1`, the model is serialized and sampled on one worker per
+chain: the call returns a Promise of `{ trace, byChain, chains,
+acceptanceRates, seeds, parallel, parallelReason }`, pooled and per chain.
+With one chain, or the positional form, it returns the trace synchronously.
 
 #### Parameters
 
@@ -200,7 +205,7 @@ object's fields.
 
 ##### nSamples?
 
-`any` = `1000`
+`number` \| \{ `burnIn?`: `number`; `chains?`: `number`; `nSamples?`: `number`; `nWarmup?`: `number`; `thin?`: `number`; `verbose?`: `boolean`; \}
 
 Number of samples, or an options object
 
@@ -208,7 +213,7 @@ Number of samples, or an options object
 
 `number` = `500`
 
-Number of burn-in samples to discard (positional form)
+Burn-in samples to discard (positional form)
 
 ##### thin?
 
@@ -220,7 +225,7 @@ Thinning interval (positional form)
 
 `any`
 
-Trace object with samples and diagnostics
+Trace, or a Promise of the pooled and per-chain results when `chains > 1`
 
 #### Examples
 
@@ -230,4 +235,8 @@ hmc.sample(model, { mu: 0 }, 1000, 500, 1)
 
 ```ts
 hmc.sample(model, { mu: 0 }, { nSamples: 1000, burnIn: 500, thin: 1 })
+```
+
+```ts
+const fit = await hmc.sample(model, { mu: 0 }, { chains: 4 })
 ```

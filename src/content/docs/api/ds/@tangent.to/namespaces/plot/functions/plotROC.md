@@ -4,9 +4,10 @@ title: "plotROC"
 
 > **plotROC**(`yTrue`, `yProb`, `options?`): `any`
 
-Defined in: [plot/classification.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/classification.js#L15)
+Defined in: [plot/classification.js:12](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/classification.js#L12)
 
-Generate ROC curve plot configuration
+ROC curve of a binary classifier, with its AUC, as a plot specification;
+`.show(Plot)` renders it with Observable Plot.
 
 ## Parameters
 
@@ -24,12 +25,22 @@ Predicted probabilities for positive class
 
 ### options?
 
-`any` = `{}`
+Defaults 500, 500, true
 
-{width, height, showDiagonal}
+#### height?
+
+`number` = `500`
+
+#### showDiagonal?
+
+`boolean` = `true`
+
+#### width?
+
+`number` = `500`
 
 ## Returns
 
 `any`
 
-Plot configuration with ROC curve data and AUC
+Plot specification with a `show(Plot)` method

@@ -2,9 +2,10 @@
 title: "RationalQuadratic"
 ---
 
-Defined in: [ml/kernels/rational-quadratic.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L15)
+Defined in: [ml/kernels/rational-quadratic.js:7](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L7)
 
-Abstract base class for GP kernels
+Rational quadratic kernel, a mixture of RBF length scales:
+`variance * (1 + ||x1 - x2||² / (2 alpha lengthScale²))^(-alpha)`; the RBF as alpha → ∞.
 
 ## Extends
 
@@ -16,27 +17,27 @@ Abstract base class for GP kernels
 
 > **new RationalQuadratic**(`lengthScaleOrOpts?`, `alpha?`, `variance?`): `RationalQuadratic`
 
-Defined in: [ml/kernels/rational-quadratic.js:21](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L21)
+Defined in: [ml/kernels/rational-quadratic.js:14](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L14)
 
 #### Parameters
 
 ##### lengthScaleOrOpts?
 
-`any` = `1.0`
+`number` \| \{ `alpha?`: `number`; `amplitude?`: `number`; `lengthScale?`: `number`; `variance?`: `number`; \}
 
-Length scale or options object
+Length scale, or options (`amplitude` is `variance`)
 
 ##### alpha?
 
 `number` = `1.0`
 
-Scale mixture parameter (default: 1.0)
+Mixture parameter
 
 ##### variance?
 
 `number` = `1.0`
 
-Signal variance (default: 1.0)
+Signal variance
 
 #### Returns
 
@@ -50,25 +51,25 @@ Signal variance (default: 1.0)
 
 ### alpha
 
-> **alpha**: `any`
+> **alpha**: `number`
 
-Defined in: [ml/kernels/rational-quadratic.js:32](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L32)
+Defined in: [ml/kernels/rational-quadratic.js:25](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L25)
 
 ***
 
 ### lengthScale
 
-> **lengthScale**: `any`
+> **lengthScale**: `number`
 
-Defined in: [ml/kernels/rational-quadratic.js:31](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L31)
+Defined in: [ml/kernels/rational-quadratic.js:24](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L24)
 
 ***
 
 ### variance
 
-> **variance**: `any`
+> **variance**: `number`
 
-Defined in: [ml/kernels/rational-quadratic.js:33](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L33)
+Defined in: [ml/kernels/rational-quadratic.js:26](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L26)
 
 ## Methods
 
@@ -76,7 +77,7 @@ Defined in: [ml/kernels/rational-quadratic.js:33](https://github.com/tangent-to/
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L31)
 
 Compute covariance matrix between sets of points
 
@@ -110,7 +111,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -130,7 +131,7 @@ New kernel instance
 
 > **compute**(`x1`, `x2`): `number`
 
-Defined in: [ml/kernels/rational-quadratic.js:41](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L41)
+Defined in: [ml/kernels/rational-quadratic.js:34](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L34)
 
 Compute covariance between two points
 
@@ -162,29 +163,13 @@ Covariance value
 
 ### getParams()
 
-> **getParams**(): `object`
+> **getParams**(): `any`
 
-Defined in: [ml/kernels/rational-quadratic.js:51](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L51)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/rational-quadratic.js:45](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L45)
 
 #### Returns
 
-`object`
-
-Hyperparameters
-
-##### alpha
-
-> **alpha**: `any`
-
-##### lengthScale
-
-> **lengthScale**: `any`
-
-##### variance
-
-> **variance**: `any`
+`any`
 
 #### Overrides
 
@@ -196,31 +181,27 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/rational-quadratic.js:59](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rational-quadratic.js#L59)
-
-Set kernel hyperparameters
+Defined in: [ml/kernels/rational-quadratic.js:54](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rational-quadratic.js#L54)
 
 #### Parameters
 
 ##### params
 
-New parameters
+###### alpha?
 
-###### alpha
+`number`
 
-`any`
+###### amplitude?
 
-###### amplitude
+`number`
 
-`any`
+###### lengthScale?
 
-###### lengthScale
+`number`
 
-`any`
+###### variance?
 
-###### variance
-
-`any`
+`number`
 
 #### Returns
 

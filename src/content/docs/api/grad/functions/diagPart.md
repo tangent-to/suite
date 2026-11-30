@@ -2,9 +2,9 @@
 title: "diagPart"
 ---
 
-> **diagPart**(`aIn`): `Var`
+> **diagPart**(`aIn`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:863](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L863)
+Defined in: [ops.js:1107](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L1107)
 
 Diagonal of a square matrix, as a vector.
 
@@ -12,8 +12,8 @@ Diagonal of a square matrix, as a vector.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[][]
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)

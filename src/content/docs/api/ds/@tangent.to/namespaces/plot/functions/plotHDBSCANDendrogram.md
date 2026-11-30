@@ -4,10 +4,10 @@ title: "plotHDBSCANDendrogram"
 
 > **plotHDBSCANDendrogram**(`model`, `options?`): `any`
 
-Defined in: [plot/plotHDBSCAN.js:86](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotHDBSCAN.js#L86)
+Defined in: [plot/plotHDBSCAN.js:170](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotHDBSCAN.js#L170)
 
-Generate dendrogram visualization from HDBSCAN hierarchy
-Similar to HCA dendrogram but for HDBSCAN
+Single-linkage tree of the mutual reachability distances, as a dendrogram
+specification for the dendrogram renderers (same shape as `plotHCA`).
 
 ## Parameters
 
@@ -15,16 +15,32 @@ Similar to HCA dendrogram but for HDBSCAN
 
 `any`
 
-HDBSCAN model or result from hdbscan.fit()
+Fitted HDBSCAN model (or result of `ml.hdbscan.fit`).
 
 ### options?
 
-`any` = `{}`
+Visualization options.
 
-Visualization options
+#### height?
+
+`number` = `400`
+
+Plot height.
+
+#### orientation?
+
+`string` = `'vertical'`
+
+'vertical' or 'horizontal'.
+
+#### width?
+
+`number` = `640`
+
+Plot width.
 
 ## Returns
 
 `any`
 
-Dendrogram configuration
+Dendrogram specification; `.show(renderer)` renders it.

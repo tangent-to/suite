@@ -4,7 +4,7 @@ title: "etaSquared"
 
 > **etaSquared**(`anovaResult`): `number`
 
-Defined in: [stats/tests.js:556](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/tests.js#L556)
+Defined in: [stats/tests.js:561](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/tests.js#L561)
 
 Eta-squared effect size for ANOVA
 Proportion of total variance explained by group differences

@@ -4,17 +4,17 @@ title: "distributions"
 
 > `const` **distributions**: `object`
 
-Defined in: [ml/tuning.js:322](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/tuning.js#L322)
+Defined in: [ml/tuning.js:382](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/tuning.js#L382)
 
-Create parameter distribution objects
+Parameter distributions for `RandomSearchCV`: `uniform(low, high)`,
+`loguniform(low, high)`, `randint(low, high)` (an integer, `high` excluded)
+and `choice(options)`.
 
 ## Type Declaration
 
 ### choice
 
 > **choice**: (`options`) => `any`
-
-Choice from options
 
 #### Parameters
 
@@ -29,8 +29,6 @@ Choice from options
 ### loguniform
 
 > **loguniform**: (`low`, `high`) => `any`
-
-Log-uniform distribution (for learning rates, etc.)
 
 #### Parameters
 
@@ -50,8 +48,6 @@ Log-uniform distribution (for learning rates, etc.)
 
 > **randint**: (`low`, `high`) => `any`
 
-Random integer
-
 #### Parameters
 
 ##### low
@@ -69,8 +65,6 @@ Random integer
 ### uniform
 
 > **uniform**: (`low`, `high`) => `any`
-
-Uniform distribution
 
 #### Parameters
 

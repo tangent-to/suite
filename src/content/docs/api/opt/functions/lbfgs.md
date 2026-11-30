@@ -2,9 +2,9 @@
 title: "lbfgs"
 ---
 
-> **lbfgs**(`f`, `x0`, `options?`): `any`
+> **lbfgs**(`f`, `x0`, `options?`): `object`
 
-Defined in: [lbfgs.js:39](https://github.com/tangent-to/opt/blob/ef719b00d73e8bbdb84b44ca84887d5158edf2e8/src/lbfgs.js#L39)
+Defined in: [lbfgs.js:45](https://github.com/tangent-to/opt/blob/1788b5d2cca6ebeb0c2902a2a5c18e109e914bc1/src/lbfgs.js#L45)
 
 Minimize a function with L-BFGS.
 
@@ -12,9 +12,10 @@ Minimize a function with L-BFGS.
 
 ### f
 
-`Function`
+(`x`) => `number` \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `loss`: `number`; \} \| \{ `gradient`: `number`[] \| `Float64Array`\<`ArrayBufferLike`\>; `value`: `number`; \}
 
-Objective: (x) => number or (x) => {loss, gradient}
+Objective: a number, or with its gradient as `{loss, gradient}` or
+  `{value, gradient}`
 
 ### x0
 
@@ -44,9 +45,16 @@ Relative function-decrease tolerance
 
 #### grad?
 
-`Function`
+(`x`) => `number`[]
 
-Gradient: (x) => Array<number> (finite differences otherwise)
+Gradient when `f` returns
+  a number; central differences otherwise
+
+#### h?
+
+`number`
+
+Finite-difference step, without a gradient
 
 #### maxIter?
 
@@ -70,8 +78,51 @@ Convergence tolerance on the gradient norm
 
 `boolean`
 
+Log progress every 10 iterations
+
 ## Returns
 
-`any`
+`object`
 
-{x, fx, iterations, fevals, converged, history}
+`converged` is false if the line search fails; `fevals` is a deprecated
+  alias of `nfev`; `success` equals `converged`
+
+### converged
+
+> **converged**: `boolean`
+
+### fevals
+
+> **fevals**: `number`
+
+### fx
+
+> **fx**: `number`
+
+### history
+
+> **history**: `object`
+
+#### history.gradNorm
+
+> **gradNorm**: `number`[]
+
+#### history.loss
+
+> **loss**: `number`[]
+
+### iterations
+
+> **iterations**: `number`
+
+### nfev
+
+> **nfev**: `number`
+
+### success
+
+> **success**: `boolean`
+
+### x
+
+> **x**: `number`[]

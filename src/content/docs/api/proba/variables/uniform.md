@@ -2,6 +2,18 @@
 title: "uniform"
 ---
 
-> `const` **uniform**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"uniform"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dhigh`: `number`; `dlow`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `any`; `sample`: `any`; `sampleN`: `any`[]; `support`: `any`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **uniform**: [`Distribution`](../interfaces/Distribution.md)\<\{ `high`: `number`; `low`: `number`; \}, \{ `dhigh`: `number`; `dlow`: `number`; `dx`: `number`; \}\>
 
-Defined in: [uniform.js:24](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/uniform.js#L24)
+Defined in: [uniform.js:32](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/uniform.js#L32)
+
+Continuous uniform distribution on [`low`, `high`], with `low` < `high`.
+
+Support: [low, high], endpoints included. A `Distribution`: logpdf, pdf,
+cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+support, validate.
+
+## Example
+
+```ts
+uniform.quantile(0.25, { low: 0, high: 10 }); // 2.5
+```

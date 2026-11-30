@@ -4,7 +4,7 @@ title: "closure"
 
 > **closure**(`mat`): `any`[] \| `any`[][]
 
-Defined in: [mva/composition.js:89](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/composition.js#L89)
+Defined in: [mva/composition.js:98](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/composition.js#L98)
 
 Normalizes rows to sum to 1 (closure operation)
 

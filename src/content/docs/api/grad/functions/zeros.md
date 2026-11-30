@@ -4,7 +4,7 @@ title: "zeros"
 
 > **zeros**(`shape`): `Tensor`
 
-Defined in: [tensor.js:69](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/tensor.js#L69)
+Defined in: [tensor.js:69](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/tensor.js#L69)
 
 Zero tensor of a given shape.
 

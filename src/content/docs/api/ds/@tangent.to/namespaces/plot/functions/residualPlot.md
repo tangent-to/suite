@@ -4,9 +4,12 @@ title: "residualPlot"
 
 > **residualPlot**(`model`, `options?`): `any`
 
-Defined in: [plot/diagnostics.js:14](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/diagnostics.js#L14)
+Defined in: [plot/diagnostics.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/diagnostics.js#L39)
 
-Generate residual vs fitted plot
+Residuals against predicted values of a fitted `stats.GLM`, R's `plot.lm`
+panel 1 for a `glm`: deviance residuals against the linear predictor
+(the fitted values for a gaussian identity fit), as a plot specification;
+`.show(Plot)` renders it with Observable Plot.
 
 ## Parameters
 
@@ -14,16 +17,17 @@ Generate residual vs fitted plot
 
 `any`
 
-Fitted GLM model
+Fitted `stats.GLM`
 
 ### options?
 
 `any` = `{}`
 
-Plot options
+Merged into the specification: `width` (640), `height` (400), `title`, ...
 
 ## Returns
 
 `any`
 
-Observable Plot specification
+Plot specification with a `show(Plot)` method; `data.points` holds
+  `{ predicted, residual, index }` per row

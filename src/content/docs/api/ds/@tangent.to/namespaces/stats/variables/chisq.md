@@ -4,15 +4,16 @@ title: "chisq"
 
 > `const` **chisq**: `object`
 
-Defined in: [stats/distribution.js:196](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/distribution.js#L196)
+Defined in: [stats/distribution.js:226](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/distribution.js#L226)
+
+Chi-square distribution's `pdf`, `cdf` and `quantile`, with parameter `{ df = 1 }`; computed by
+`@tangent.to/proba`.
 
 ## Type Declaration
 
-### cdf()
+### cdf
 
-> **cdf**(`x`, `params?`): `number`
-
-Cumulative distribution function
+> **cdf**: (`x`, `params?`) => `number`
 
 #### Parameters
 
@@ -20,25 +21,19 @@ Cumulative distribution function
 
 `number`
 
-Value
-
 ##### params?
 
-`any` = `{}`
+###### df?
 
-{df}
+`number`
 
 #### Returns
 
 `number`
 
-Cumulative probability
+### pdf
 
-### pdf()
-
-> **pdf**(`x`, `params?`): `number`
-
-Probability density function
+> **pdf**: (`x`, `params?`) => `number`
 
 #### Parameters
 
@@ -46,25 +41,19 @@ Probability density function
 
 `number`
 
-Value (x > 0)
-
 ##### params?
 
-`any` = `{}`
+###### df?
 
-{df}
+`number`
 
 #### Returns
 
 `number`
 
-Probability density
+### quantile
 
-### quantile()
-
-> **quantile**(`p`, `params?`): `number`
-
-Quantile function (inverse CDF)
+> **quantile**: (`p`, `params?`) => `number`
 
 #### Parameters
 
@@ -72,16 +61,12 @@ Quantile function (inverse CDF)
 
 `number`
 
-Probability
-
 ##### params?
 
-`any` = `{}`
+###### df?
 
-{df}
+`number`
 
 #### Returns
 
 `number`
-
-Quantile

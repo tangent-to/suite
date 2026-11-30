@@ -2,9 +2,9 @@
 title: "matmul"
 ---
 
-> **matmul**(`aIn`, `bIn`): `Var`
+> **matmul**(`aIn`, `bIn`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:663](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L663)
+Defined in: [ops.js:788](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L788)
 
 Matrix product over the last two axes, as in numpy.
 
@@ -20,18 +20,18 @@ Matrix product over the last two axes, as in numpy.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[][]
 
 (…, m, k)
 
 ### bIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 (k, n), (k) or (…, k, n)
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)
 
 (…, m, n), or (…, m) for a vector on the right

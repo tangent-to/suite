@@ -19,6 +19,7 @@ title: "table"
 - [prepareX](functions/prepareX.md)
 - [prepareXY](functions/prepareXY.md)
 - [select](functions/select.md)
+- [sortedLabels](functions/sortedLabels.md)
 - [toColumns](functions/toColumns.md)
 - [toMatrix](functions/toMatrix.md)
 - [toVector](functions/toVector.md)

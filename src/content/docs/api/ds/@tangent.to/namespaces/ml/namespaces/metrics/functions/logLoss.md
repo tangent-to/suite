@@ -4,7 +4,7 @@ title: "logLoss"
 
 > **logLoss**(`yTrue`, `yPred`, `eps?`): `number`
 
-Defined in: [ml/metrics.js:242](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/metrics.js#L242)
+Defined in: [ml/metrics.js:245](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/metrics.js#L245)
 
 Log loss (cross-entropy loss)
 

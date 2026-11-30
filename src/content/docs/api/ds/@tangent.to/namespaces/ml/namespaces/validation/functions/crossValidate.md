@@ -2,35 +2,34 @@
 title: "crossValidate"
 ---
 
-> **crossValidate**(`fitFn`, `scoreFn`, `X`, `y?`, `folds?`): `object`
+> **crossValidate**(`fitFn`, `scoreFn`, `X`, `y?`, `folds?`, `options?`): \{ `meanScore`: `number`; `metadata?`: `any`; `nFolds`: `number`; `scores`: `number`[]; `stdScore`: `number`; `tableFolds?`: `any`[]; \} \| `Promise`\<`any`\>
 
-Defined in: [ml/validation.js:581](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/validation.js#L581)
+Defined in: [ml/validation.js:590](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/validation.js#L590)
 
-Execute cross-validation with a model.
+Cross-validate a model: fit on each fold's training rows, score on its test
+rows (5 unshuffled folds by default).
 
-Array API:
-  crossValidate(fitFn, scoreFn, X, y, folds?)
+Call it as `crossValidate(fitFn, scoreFn, X, y, folds?, options?)` on
+arrays, or `crossValidate(fitFn, scoreFn, { data, X, y }, { k, shuffle,
+folds, workers })` on a table (then `metadata` and `tableFolds` carry the
+encoders and per-fold rows).
 
-Declarative table API:
-  crossValidate(fitFn, scoreFn, { data, X, y, encoders? }, options?)
-Options can include { k, shuffle, folds } when using descriptors.
-
-Returns:
-  { scores, meanScore, stdScore, nFolds, metadata?, tableFolds? }
-When invoked with a descriptor, metadata/tableFolds include the training encoders
-and per-fold table views for further inspection.
+With `workers` (an integer above 1, or 'auto') it returns a Promise of the
+same result: MLPRegressor fold fits (also inside a Pipeline) run in parallel
+through `nn.fitMany` (nn 0.2 or later), bit for bit the sequential results;
+other estimators fit in this thread.
 
 ## Parameters
 
 ### fitFn
 
-`Function`
+(`XTrain`, `yTrain`) => `any`
 
 Fits a model given (XTrain, yTrain) and returns the model
 
 ### scoreFn
 
-`Function`
+(`model`, `XTest`, `yTest`) => `number`
 
 Scores a model given (model, XTest, yTest) and returns a number
 
@@ -48,36 +47,30 @@ Response vector, or options object when X is a table descriptor
 
 ### folds?
 
-`any`[] = `null`
+`any` = `null`
 
-Optional fold definitions (each with trainIndices/testIndices); defaults to k-fold
+Optional fold definitions (each with trainIndices/testIndices), or options; defaults to k-fold
+
+### options?
+
+#### workers?
+
+`number` \| `"auto"`
+
+Fit nn-backed folds in this many workers
 
 ## Returns
 
-`object`
+\{ `meanScore`: `number`; `metadata?`: `any`; `nFolds`: `number`; `scores`: `number`[]; `stdScore`: `number`; `tableFolds?`: `any`[]; \} \| `Promise`\<`any`\>
 
-Cross-validation results
+Cross-validation results (a Promise with `workers`)
 
-### meanScore
+## Example
 
-> **meanScore**: `number`
-
-### metadata?
-
-> `optional` **metadata?**: `any`
-
-### nFolds
-
-> **nFolds**: `number`
-
-### scores
-
-> **scores**: `number`[]
-
-### stdScore
-
-> **stdScore**: `number`
-
-### tableFolds?
-
-> `optional` **tableFolds?**: `any`[]
+```ts
+const fit = (X, y) => new ml.KNNRegressor({ k: 3 }).fit(X, y);
+const score = (model, X, y) => ml.metrics.r2(y, model.predict(X));
+const cv = ml.validation.crossValidate(fit, score, { data: rows, X: ['x1', 'x2'], y: 'y' }, { k: 4, shuffle: true });
+cv.scores;      // 4 R² values, one per fold
+cv.meanScore;   // their mean; cv.stdScore their population sd
+```

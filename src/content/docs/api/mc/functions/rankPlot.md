@@ -4,7 +4,7 @@ title: "rankPlot"
 
 > **rankPlot**(`trace`, `variables?`, `options?`): `any`
 
-Defined in: [utils/visualize.js:489](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/utils/visualize.js#L489)
+Defined in: [utils/visualize.js:489](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/utils/visualize.js#L489)
 
 Generate rank plot specification (for convergence diagnostics)
 Useful for detecting non-stationarity and comparing chains

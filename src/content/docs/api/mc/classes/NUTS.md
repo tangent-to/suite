@@ -2,7 +2,7 @@
 title: "NUTS"
 ---
 
-Defined in: [samplers/nuts.js:30](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L30)
+Defined in: [samplers/nuts.js:30](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L30)
 
 No-U-Turn Sampler (NUTS)
 
@@ -34,7 +34,7 @@ where $\theta^+, p^+$ are the forward endpoint and $\theta^-, p^-$ are the backw
 
 > **new NUTS**(`stepSize?`, `maxTreeDepth?`, `targetAcceptance?`): `NUTS`
 
-Defined in: [samplers/nuts.js:44](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L44)
+Defined in: [samplers/nuts.js:44](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L44)
 
 Accepts either positional arguments or a single options object.
 
@@ -79,7 +79,7 @@ new NUTS({ stepSize: 0.01, maxTreeDepth: 10, targetAcceptance: 0.8 })
 
 > **gamma**: `number`
 
-Defined in: [samplers/nuts.js:57](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L57)
+Defined in: [samplers/nuts.js:57](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L57)
 
 ***
 
@@ -87,7 +87,7 @@ Defined in: [samplers/nuts.js:57](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **kappa**: `number`
 
-Defined in: [samplers/nuts.js:59](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L59)
+Defined in: [samplers/nuts.js:59](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L59)
 
 ***
 
@@ -95,7 +95,7 @@ Defined in: [samplers/nuts.js:59](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **maxTreeDepth**: `number`
 
-Defined in: [samplers/nuts.js:52](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L52)
+Defined in: [samplers/nuts.js:52](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L52)
 
 ***
 
@@ -103,7 +103,7 @@ Defined in: [samplers/nuts.js:52](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **mu**: `number`
 
-Defined in: [samplers/nuts.js:56](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L56)
+Defined in: [samplers/nuts.js:56](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L56)
 
 ***
 
@@ -111,7 +111,7 @@ Defined in: [samplers/nuts.js:56](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **stepSize**: `any`
 
-Defined in: [samplers/nuts.js:51](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L51)
+Defined in: [samplers/nuts.js:51](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L51)
 
 ***
 
@@ -119,7 +119,7 @@ Defined in: [samplers/nuts.js:51](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **t0**: `number`
 
-Defined in: [samplers/nuts.js:58](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L58)
+Defined in: [samplers/nuts.js:58](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L58)
 
 ***
 
@@ -127,7 +127,7 @@ Defined in: [samplers/nuts.js:58](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **targetAcceptance**: `number`
 
-Defined in: [samplers/nuts.js:53](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L53)
+Defined in: [samplers/nuts.js:53](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L53)
 
 ## Methods
 
@@ -135,7 +135,7 @@ Defined in: [samplers/nuts.js:53](https://github.com/tangent-to/mc/blob/dda37c2a
 
 > **buildTree**(`position`, `momentum`, `logSlice`, `direction`, `depth`, `stepSize`, `model`, `H0`, `startGrad?`): `any`
 
-Defined in: [samplers/nuts.js:214](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L214)
+Defined in: [samplers/nuts.js:214](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L214)
 
 Build tree recursively (doubling procedure)
 
@@ -210,7 +210,7 @@ Tree information (also carries `gradMinus`/`gradPlus`, the
 
 > **getParams**(): `object`
 
-Defined in: [samplers/nuts.js:66](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L66)
+Defined in: [samplers/nuts.js:66](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L66)
 
 Get the sampler's configuration.
 
@@ -236,7 +236,7 @@ Get the sampler's configuration.
 
 > **hamiltonian**(`position`, `momentum`, `model`): `number`
 
-Defined in: [samplers/nuts.js:170](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L170)
+Defined in: [samplers/nuts.js:170](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L170)
 
 Compute Hamiltonian (total energy)
 
@@ -272,7 +272,7 @@ Hamiltonian value
 
 > **isUTurn**(`positionMinus`, `positionPlus`, `momentumMinus`, `momentumPlus`): `boolean`
 
-Defined in: [samplers/nuts.js:182](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L182)
+Defined in: [samplers/nuts.js:182](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L182)
 
 Check if trajectory is making a U-turn
 
@@ -314,7 +314,7 @@ True if trajectory is making a U-turn
 
 > **leapfrog**(`position`, `momentum`, `stepSize`, `model`): `any`
 
-Defined in: [samplers/nuts.js:82](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L82)
+Defined in: [samplers/nuts.js:82](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L82)
 
 Single leapfrog step
 
@@ -356,7 +356,7 @@ New position and momentum
 
 > **leapfrogStep**(`position`, `momentum`, `startGrad`, `stepSize`, `model`): `object`
 
-Defined in: [samplers/nuts.js:135](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L135)
+Defined in: [samplers/nuts.js:135](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L135)
 
 Single leapfrog step that REUSES the start gradient and computes the
 endpoint gradient and log-probability in one combined pass.
@@ -426,14 +426,21 @@ New position/momentum, the endpoint gradient (to thread onward), and the
 
 ### sample()
 
-> **sample**(`userModel`, `userInitialValues`, `nSamples?`, `nWarmup?`, `thin?`): `Promise`\<`any`\> \| \{ `acceptanceRate`: `number`; `divergences`: `number`; `divergencesWarmup`: `number`; `nSamples`: `number`; `stepSize`: `any`; `trace`: `any`; \}
+> **sample**(`userModel`, `userInitialValues`, `nSamples?`, `nWarmup?`, `thin?`): `any`
 
-Defined in: [samplers/nuts.js:354](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/samplers/nuts.js#L354)
+Defined in: [samplers/nuts.js:351](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/samplers/nuts.js#L351)
 
-`sample(model, init, { chains: 4, ... })` runs four chains and returns a
-Promise of `{ trace, byChain, chains, acceptanceRates, seeds, parallel,
-parallelReason }`, pooled and per chain. With one chain, or the positional
-form, it returns the trace synchronously as before.
+Run NUTS sampling.
+
+The sampling controls may be passed positionally or as a single options
+object. When an options object is supplied as the third argument, the
+`nWarmup` and `thin` positional arguments are ignored in favour of the
+object's fields.
+
+With `chains > 1`, the model is serialized and sampled on one worker per
+chain: the call returns a Promise of `{ trace, byChain, chains,
+acceptanceRates, seeds, parallel, parallelReason }`, pooled and per chain.
+With one chain, or the positional form, it returns the trace synchronously.
 
 #### Parameters
 
@@ -447,16 +454,38 @@ form, it returns the trace synchronously as before.
 
 ##### nSamples?
 
-`number` = `1000`
+`number` \| \{ `burnIn?`: `number`; `chains?`: `number`; `nSamples?`: `number`; `nWarmup?`: `number`; `quiet?`: `boolean`; `thin?`: `number`; `verbose?`: `boolean`; \}
+
+Number of samples, or an options object
 
 ##### nWarmup?
 
 `number` = `500`
 
+Warmup samples for step-size adaptation (positional form)
+
 ##### thin?
 
 `number` = `1`
 
+Thinning interval (positional form)
+
 #### Returns
 
-`Promise`\<`any`\> \| \{ `acceptanceRate`: `number`; `divergences`: `number`; `divergencesWarmup`: `number`; `nSamples`: `number`; `stepSize`: `any`; `trace`: `any`; \}
+`any`
+
+Trace, or a Promise of the pooled and per-chain results when `chains > 1`
+
+#### Examples
+
+```ts
+nuts.sample(model, { mu: 0 }, 1000, 500, 1)
+```
+
+```ts
+nuts.sample(model, { mu: 0 }, { nSamples: 1000, nWarmup: 500, thin: 1 })
+```
+
+```ts
+const fit = await nuts.sample(model, { mu: 0 }, { chains: 4 })
+```

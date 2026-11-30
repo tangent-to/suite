@@ -2,11 +2,11 @@
 title: "modelSelectionPlot"
 ---
 
-> **modelSelectionPlot**(`models`, `options?`): `any`
+> **modelSelectionPlot**(`models`, `options?`): `object`
 
-Defined in: [stats/model\_comparison.js:247](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/model_comparison.js#L247)
+Defined in: [stats/model\_comparison.js:288](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/model_comparison.js#L288)
 
-Generate model selection plot specification
+Bar-chart specifications of the models' AIC or BIC and of their difference from the best.
 
 ## Parameters
 
@@ -14,16 +14,43 @@ Generate model selection plot specification
 
 `any`[]
 
-Array of fitted models
+Fitted `stats.GLM` models
 
 ### options?
 
-`any` = `{}`
+#### criterion?
 
-Plot options
+`"aic"` \| `"bic"` \| `"both"`
+
+`'both'` plots AIC, as `compareModels` ranks by it
+
+#### height?
+
+`number`
+
+#### width?
+
+`number`
 
 ## Returns
 
-`any`
+`object`
 
-Observable Plot specification
+Two plot specifications
+  (`{ marks: [{ mark: 'barY', ... }], ... }`), their data and `compareModels`'s best
+
+### best
+
+> **best**: `any`
+
+### criterion
+
+> **criterion**: `any`
+
+### data
+
+> **data**: `any`[]
+
+### delta
+
+> **delta**: `any`

@@ -4,7 +4,7 @@ title: "buildModel"
 
 > **buildModel**(`rows`, `observedNames`): `object`
 
-Defined in: [model.js:30](https://github.com/tangent-to/sem/blob/b576802250ac549a7b2f70307d7d21b4a1858e4b/src/model.js#L30)
+Defined in: [model.js:30](https://github.com/tangent-to/sem/blob/2f3dd4bb1e65673e6608a0b40a5a8eb8c2314d22/src/model.js#L30)
 
 Build the model specification from parsed rows.
 

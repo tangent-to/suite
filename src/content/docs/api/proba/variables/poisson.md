@@ -2,9 +2,18 @@
 title: "poisson"
 ---
 
-> `const` **poisson**: `Readonly`\<\{ `kind`: `"discrete"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `name`: `"poisson"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dlambda`: `number`; \}; `logpdf`: `number`; `mean`: `any`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `any`; \}\>
+> `const` **poisson**: [`Distribution`](../interfaces/Distribution.md)\<\{ `lambda`: `number`; \}, \{ `dlambda`: `number`; \}\>
 
-Defined in: [poisson.js:13](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/poisson.js#L13)
+Defined in: [poisson.js:21](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/poisson.js#L21)
 
-Poisson distribution, parameterized {lambda} with rate lambda > 0. Support
-is the non-negative integers {0, 1, 2, ...}.
+Poisson distribution with rate (and mean) `lambda` > 0.
+
+Support: {0, 1, 2, ...}. Discrete: logpdf and pdf are the log pmf and pmf,
+and dlogpdf has no dx. A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+poisson.cdf(2, { lambda: 3 }); // 0.4231900811268444
+```

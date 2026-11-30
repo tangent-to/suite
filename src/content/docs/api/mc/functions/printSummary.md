@@ -4,7 +4,7 @@ title: "printSummary"
 
 > **printSummary**(`trace`): `void`
 
-Defined in: [utils/trace.js:241](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/utils/trace.js#L241)
+Defined in: [utils/trace.js:241](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/utils/trace.js#L241)
 
 Print trace summary for all variables
 

@@ -4,9 +4,9 @@ title: "aicWeightPlot"
 
 > **aicWeightPlot**(`models`, `options?`): `any`
 
-Defined in: [stats/model\_comparison.js:332](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/model_comparison.js#L332)
+Defined in: [stats/model\_comparison.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/model_comparison.js#L375)
 
-Generate AIC weight visualization
+Bar-chart specification of the models' normalized Akaike weights.
 
 ## Parameters
 
@@ -14,16 +14,20 @@ Generate AIC weight visualization
 
 `any`[]
 
-Array of fitted models
+Fitted `stats.GLM` models
 
 ### options?
 
-`any` = `{}`
+#### height?
 
-Plot options
+`number`
+
+#### width?
+
+`number`
 
 ## Returns
 
 `any`
 
-Observable Plot specification
+Plot specification (`{ marks: [{ mark: 'barY', ... }], ... }`)

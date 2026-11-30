@@ -2,7 +2,18 @@
 title: "RDA"
 ---
 
-Defined in: [mva/estimators/RDA.js:57](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L57)
+Defined in: [mva/estimators/RDA.js:69](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L69)
+
+Redundancy analysis: PCA of the responses' fitted values on the predictors,
+as vegan's `rda(Y ~ X)`, with its permutation test (`anova.cca`).
+
+Fit a table with `fit({ data, response: ['sp1', 'sp2'], predictors: ['pH',
+'temp'] })` (rows with a missing value dropped) or matrices with
+`fit(Y, X)`. After `fit`, `rda.model` holds `scores` (`{ rda1, ... }` per
+row), `loadings` (responses, `{ variable, rda1, ... }`), `constraintScores`
+(predictors), `eigenvalues`, `varianceExplained` (share of the constrained
+variance per axis), `constrainedVariance` (proportion of the total
+explained by the predictors) and `coefficients`; pass it to `plot.ordiplot`.
 
 ## Extends
 
@@ -14,11 +25,35 @@ Defined in: [mva/estimators/RDA.js:57](https://github.com/tangent-to/ds/blob/6fb
 
 > **new RDA**(`params?`): `RDA`
 
-Defined in: [mva/estimators/RDA.js:58](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L58)
+Defined in: [mva/estimators/RDA.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L77)
 
 #### Parameters
 
 ##### params?
+
+###### constrained?
+
+`boolean`
+
+Ordinate the fitted values (RDA); `false` the residuals
+
+###### omit_missing?
+
+`boolean`
+
+Drop rows with a missing value (table fits)
+
+###### scale?
+
+`boolean`
+
+Standardize the responses
+
+###### scaling?
+
+`1` \| `2`
+
+Biplot scaling, as `PCA`'s
 
 #### Returns
 
@@ -34,7 +69,7 @@ Defined in: [mva/estimators/RDA.js:58](https://github.com/tangent-to/ds/blob/6fb
 
 > **\_state**: `object`
 
-Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L27)
+Defined in: [core/estimators/estimator.js:39](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L39)
 
 #### Inherited from
 
@@ -46,7 +81,7 @@ Defined in: [core/estimators/estimator.js:27](https://github.com/tangent-to/ds/b
 
 > **\_warnings**: `any`[]
 
-Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L29)
+Defined in: [core/estimators/estimator.js:41](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L41)
 
 #### Inherited from
 
@@ -58,7 +93,7 @@ Defined in: [core/estimators/estimator.js:29](https://github.com/tangent-to/ds/b
 
 > **fitted**: `boolean`
 
-Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L25)
+Defined in: [core/estimators/estimator.js:37](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L37)
 
 #### Inherited from
 
@@ -70,7 +105,7 @@ Defined in: [core/estimators/estimator.js:25](https://github.com/tangent-to/ds/b
 
 > **model**: `any`
 
-Defined in: [mva/estimators/RDA.js:62](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L62)
+Defined in: [mva/estimators/RDA.js:81](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L81)
 
 ***
 
@@ -78,7 +113,7 @@ Defined in: [mva/estimators/RDA.js:62](https://github.com/tangent-to/ds/blob/6fb
 
 > **params**: `object`
 
-Defined in: [mva/estimators/RDA.js:61](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L61)
+Defined in: [mva/estimators/RDA.js:80](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L80)
 
 #### constrained
 
@@ -106,7 +141,7 @@ Defined in: [mva/estimators/RDA.js:61](https://github.com/tangent-to/ds/blob/6fb
 
 > **\_prepareArgsForFit**(`args?`): \{ `columns?`: `undefined`; `columnsX`: `any`[]; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y`: `any`[]; \} \| \{ `columns`: `any`[]; `columnsX?`: `undefined`; `prepared`: `boolean`; `raw?`: `undefined`; `rows`: `any`[]; `X`: `any`[][]; `y?`: `undefined`; \} \| \{ `columns?`: `undefined`; `columnsX?`: `undefined`; `prepared?`: `undefined`; `raw`: `any`[]; `rows?`: `undefined`; `X?`: `undefined`; `y?`: `undefined`; \}
 
-Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L367)
+Defined in: [core/estimators/estimator.js:413](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L413)
 
 Convenience helper: parse arguments passed to fit/predict/transform.
 
@@ -140,7 +175,7 @@ it does not perform encoding of categorical predictors.
 
 > **\_repr\_html\_**(): `string`
 
-Defined in: [core/estimators/estimator.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L201)
+Defined in: [core/estimators/estimator.js:213](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L213)
 
 Observable/Jupyter HTML representation
 
@@ -160,13 +195,21 @@ HTML representation
 
 > **anova**(`options?`): `any`
 
-Defined in: [mva/estimators/RDA.js:219](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L219)
+Defined in: [mva/estimators/RDA.js:239](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L239)
 
 Alias for [RDA#permutationTest](#permutationtest) mirroring R's `anova(rda_model)`.
 
 #### Parameters
 
 ##### options?
+
+###### permutations?
+
+`number`
+
+###### seed?
+
+`number`
 
 #### Returns
 
@@ -178,7 +221,7 @@ Alias for [RDA#permutationTest](#permutationtest) mirroring R's `anova(rda_model
 
 > **clearWarnings**(): `void`
 
-Defined in: [core/estimators/estimator.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L139)
+Defined in: [core/estimators/estimator.js:151](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L151)
 
 Clear all warnings
 
@@ -196,54 +239,40 @@ Clear all warnings
 
 > **fit**(`Y`, `X?`, `opts?`): `RDA`
 
-Defined in: [mva/estimators/RDA.js:79](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L79)
+Defined in: [mva/estimators/RDA.js:93](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L93)
 
-Fit the RDA model, constraining the response table Y by the predictor table X.
-
-Accepts a positional numeric call (`fit(Y, X[, opts])`) or a declarative
-`{ data, response, predictors }` object.
+Fit RDA: `fit({ data, response, predictors })` on a table, or `fit(Y, X, opts)` on matrices.
 
 #### Parameters
 
 ##### Y
 
-`any`
+`number`[][] \| \{ `constrained?`: `boolean`; `data`: `any`; `omit_missing?`: `boolean`; `predictors`: `string` \| `string`[]; `response`: `string` \| `string`[]; `scale?`: `boolean`; `scaling?`: `1` \| `2`; \}
 
-Response matrix (n samples × q responses), or a declarative `{ data, response, predictors }` object
+Response matrix
+  (n samples × q responses), or `{ data, response, predictors }`
 
 ##### X?
 
 `number`[][] = `null`
 
-Predictor/explanatory matrix (n samples × p predictors), for the positional call form
+Predictor matrix (n samples × p predictors), with a response matrix
 
 ##### opts?
 
-Fitting options
+The constructor's options, with matrices
 
 ###### constrained?
 
 `boolean`
 
-Whether to fit the constrained (RDA) rather than unconstrained ordination
-
-###### omit_missing?
-
-`boolean`
-
-Whether to drop rows with missing values (declarative inputs)
-
 ###### scale?
 
 `boolean`
 
-Whether to scale columns to unit variance
-
 ###### scaling?
 
-`number`
-
-Ordination scaling convention
+`1` \| `2`
 
 #### Returns
 
@@ -261,7 +290,7 @@ The fitted estimator (for chaining)
 
 > **fitTransform**(...`args`): `void`
 
-Defined in: [core/estimators/estimator.js:683](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L683)
+Defined in: [core/estimators/estimator.js:740](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L740)
 
 Convenience: fit then transform
 Returns transformed data.
@@ -286,7 +315,7 @@ Returns transformed data.
 
 > **getMemoryUsage**(): `string`
 
-Defined in: [core/estimators/estimator.js:97](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L97)
+Defined in: [core/estimators/estimator.js:109](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L109)
 
 Get memory usage in human-readable format
 
@@ -306,7 +335,7 @@ Memory usage string (e.g., "2.3 MB" or "145 KB")
 
 > **getParams**(): `any`
 
-Defined in: [core/estimators/estimator.js:294](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L294)
+Defined in: [core/estimators/estimator.js:306](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L306)
 
 Get a shallow copy of parameters.
 
@@ -322,9 +351,9 @@ Get a shallow copy of parameters.
 
 ### getScores()
 
-> **getScores**(`type?`, `scaled?`): `any`
+> **getScores**(`type?`, `scaled?`): `any`[]
 
-Defined in: [mva/estimators/RDA.js:228](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L228)
+Defined in: [mva/estimators/RDA.js:249](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L249)
 
 Retrieve site (scores), response loadings, or predictor constraint scores.
 
@@ -340,7 +369,7 @@ Retrieve site (scores), response loadings, or predictor constraint scores.
 
 #### Returns
 
-`any`
+`any`[]
 
 ***
 
@@ -348,7 +377,7 @@ Retrieve site (scores), response loadings, or predictor constraint scores.
 
 > **getState**(): `any`
 
-Defined in: [core/estimators/estimator.js:65](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L65)
+Defined in: [core/estimators/estimator.js:77](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L77)
 
 Get comprehensive model state
 
@@ -368,7 +397,7 @@ State information including fitted status, memory estimate, warnings
 
 > **getWarnings**(): `any`[]
 
-Defined in: [core/estimators/estimator.js:124](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L124)
+Defined in: [core/estimators/estimator.js:136](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L136)
 
 Get all warnings
 
@@ -388,7 +417,7 @@ Array of warning objects
 
 > **getWarningsByType**(`type`): `any`[]
 
-Defined in: [core/estimators/estimator.js:148](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L148)
+Defined in: [core/estimators/estimator.js:160](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L160)
 
 Get warnings of a specific type
 
@@ -416,7 +445,7 @@ Filtered warnings
 
 > **hasWarnings**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:132](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L132)
+Defined in: [core/estimators/estimator.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L144)
 
 Check if model has warnings
 
@@ -434,7 +463,7 @@ Check if model has warnings
 
 > **isFitted**(): `boolean`
 
-Defined in: [core/estimators/estimator.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L36)
+Defined in: [core/estimators/estimator.js:48](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L48)
 
 Check if model is fitted
 
@@ -452,7 +481,7 @@ Check if model is fitted
 
 > **permutationTest**(`options?`): `any`
 
-Defined in: [mva/estimators/RDA.js:211](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L211)
+Defined in: [mva/estimators/RDA.js:228](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L228)
 
 Global permutation test of the constrained ordination (vegan `anova.cca`).
 
@@ -472,7 +501,8 @@ Global permutation test of the constrained ordination (vegan `anova.cca`).
 
 `any`
 
-pseudo-F, permutation p-value, df and inertia decomposition.
+`{ pseudoF, pValue, permutations, dfModel, dfResidual, constrainedInertia,
+  residualInertia, totalInertia, constrainedProportion, eigenvalues }`
 
 ***
 
@@ -480,7 +510,7 @@ pseudo-F, permutation p-value, df and inertia decomposition.
 
 > **predict**(): `void`
 
-Defined in: [core/estimators/estimator.js:424](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L424)
+Defined in: [core/estimators/estimator.js:470](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L470)
 
 Predict should be implemented by supervised estimators.
 
@@ -498,7 +528,7 @@ Predict should be implemented by supervised estimators.
 
 > **save**(): `string`
 
-Defined in: [core/estimators/estimator.js:329](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L329)
+Defined in: [core/estimators/estimator.js:375](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L375)
 
 Save model to JSON string
 
@@ -518,7 +548,7 @@ JSON representation of the model
 
 > **setParams**(`params?`): `RDA`
 
-Defined in: [core/estimators/estimator.js:285](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L285)
+Defined in: [core/estimators/estimator.js:297](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L297)
 
 Set parameters (mutates instance).
 
@@ -540,76 +570,32 @@ Set parameters (mutates instance).
 
 ### summary()
 
-> **summary**(): `object`
+> **summary**(): `any`
 
-Defined in: [mva/estimators/RDA.js:178](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L178)
+Defined in: [mva/estimators/RDA.js:194](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L194)
+
+The fit in brief.
 
 #### Returns
 
-`object`
+`any`
 
-##### constrained
-
-> **constrained**: `any`
-
-##### constrainedVariance
-
-> **constrainedVariance**: `any`
-
-##### eigenvalues
-
-> **eigenvalues**: `any`
-
-##### predictors
-
-> **predictors**: `any` = `p`
-
-##### responses
-
-> **responses**: `any` = `q`
-
-##### samples
-
-> **samples**: `any` = `n`
-
-##### scaling
-
-> **scaling**: `any`
-
-##### varianceExplained
-
-> **varianceExplained**: `any`
+`{ constrainedVariance, eigenvalues, varianceExplained, samples, predictors, responses,
+  scaling, constrained }`
 
 ***
 
 ### toJSON()
 
-> **toJSON**(): `object`
+> **toJSON**(): `any`
 
-Defined in: [mva/estimators/RDA.js:263](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L263)
+Defined in: [mva/estimators/RDA.js:288](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L288)
 
-Serialize minimal model metadata.
-Subclasses may override to include learned parameters.
+The fitted estimator as a plain object; `RDA.fromJSON` restores it.
 
 #### Returns
 
-`object`
-
-##### \_\_class\_\_
-
-> **\_\_class\_\_**: `string` = `'RDA'`
-
-##### fitted
-
-> **fitted**: `boolean`
-
-##### model
-
-> **model**: `any`
-
-##### params
-
-> **params**: `any`
+`any`
 
 #### Overrides
 
@@ -621,12 +607,9 @@ Subclasses may override to include learned parameters.
 
 > **transform**(`Y`, `X?`, `opts?`): `any`[]
 
-Defined in: [mva/estimators/RDA.js:152](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L152)
+Defined in: [mva/estimators/RDA.js:163](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L163)
 
-Transform new data into RDA canonical (site) scores using the fitted model.
-
-Accepts positional numeric matrices (`transform(Y, X)`) or a declarative
-`{ data, response, predictors }` object.
+Site scores of new data: `transform({ data, response, predictors })` or `transform(Y, X)`.
 
 #### Parameters
 
@@ -634,13 +617,13 @@ Accepts positional numeric matrices (`transform(Y, X)`) or a declarative
 
 `any`
 
-Response matrix (n samples × q responses), or a declarative `{ data, response, predictors }` object
+Response matrix, or `{ data, response, predictors }`
 
 ##### X?
 
 `number`[][]
 
-Predictor/explanatory matrix (n samples × p predictors), for the positional call form
+Predictor matrix, with a response matrix
 
 ##### opts?
 
@@ -664,18 +647,44 @@ Canonical score objects, one per row (keyed `rda1`, `rda2`, ...)
 
 ***
 
+### \_fromParams()
+
+> `protected` `static` **\_fromParams**(`params`): `Estimator`
+
+Defined in: [core/estimators/estimator.js:367](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L367)
+
+A new instance from saved parameters, for `fromJSON`; classes whose
+constructor takes other arguments override it.
+
+#### Parameters
+
+##### params
+
+`any`
+
+#### Returns
+
+`Estimator`
+
+#### Inherited from
+
+`Transformer._fromParams`
+
+***
+
 ### fromJSON()
 
 > `static` **fromJSON**(`obj?`): `RDA`
 
-Defined in: [mva/estimators/RDA.js:272](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/estimators/RDA.js#L272)
+Defined in: [mva/estimators/RDA.js:302](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/estimators/RDA.js#L302)
 
-Basic deserialization. Subclasses should override if they need
-to restore learned arrays / matrices.
+Restore an instance from JSON produced by toJSON().
 
 #### Parameters
 
 ##### obj?
+
+`any` = `{}`
 
 #### Returns
 
@@ -691,7 +700,7 @@ to restore learned arrays / matrices.
 
 > `static` **load**(`jsonString`): `Estimator`
 
-Defined in: [core/estimators/estimator.js:346](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/estimators/estimator.js#L346)
+Defined in: [core/estimators/estimator.js:392](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/estimators/estimator.js#L392)
 
 Load model from JSON string
 

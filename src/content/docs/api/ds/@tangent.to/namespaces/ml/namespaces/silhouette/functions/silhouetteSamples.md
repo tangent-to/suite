@@ -4,9 +4,10 @@ title: "silhouetteSamples"
 
 > **silhouetteSamples**(`X`, `labels`): `object`[]
 
-Defined in: [ml/silhouette.js:60](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/silhouette.js#L60)
+Defined in: [ml/silhouette.js:61](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/silhouette.js#L61)
 
-Compute the silhouette value for each sample
+Compute the silhouette value for each sample, as scikit-learn's
+`silhouette_samples` (Euclidean distance; 0 for a row alone in its cluster)
 
 ## Parameters
 

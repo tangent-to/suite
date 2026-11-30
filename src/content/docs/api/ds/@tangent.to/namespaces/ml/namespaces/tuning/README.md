@@ -2,6 +2,10 @@
 title: "tuning"
 ---
 
+## Type Aliases
+
+- [SearchResult](type-aliases/SearchResult.md)
+
 ## Variables
 
 - [distributions](variables/distributions.md)

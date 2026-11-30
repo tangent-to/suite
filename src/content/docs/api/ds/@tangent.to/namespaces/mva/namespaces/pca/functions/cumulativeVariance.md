@@ -4,7 +4,7 @@ title: "cumulativeVariance"
 
 > **cumulativeVariance**(`model`): `number`[]
 
-Defined in: [mva/pca.js:316](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/pca.js#L316)
+Defined in: [mva/pca.js:329](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/pca.js#L329)
 
 Get cumulative variance explained
 

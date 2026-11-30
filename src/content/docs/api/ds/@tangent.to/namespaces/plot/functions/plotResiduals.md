@@ -4,9 +4,9 @@ title: "plotResiduals"
 
 > **plotResiduals**(`residualData`, `options?`): `any`
 
-Defined in: [plot/utils.js:249](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/utils.js#L249)
+Defined in: [plot/utils.js:244](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/utils.js#L244)
 
-Generate residual plot configuration
+Residuals against fitted values, as a plot specification; `.show(Plot)` renders it.
 
 ## Parameters
 
@@ -14,16 +14,26 @@ Generate residual plot configuration
 
 `any`
 
-Result from residualPlotData()
+`ml.interpret.residualPlotData()`'s result
 
 ### options?
 
-`any` = `{}`
+Defaults 640, 400, false
 
-{width, height, standardized}
+#### height?
+
+`number` = `400`
+
+#### standardized?
+
+`boolean` = `false`
+
+#### width?
+
+`number` = `640`
 
 ## Returns
 
 `any`
 
-Plot configuration
+Plot specification with a `show(Plot)` method

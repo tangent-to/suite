@@ -2,52 +2,88 @@
 title: "RandomSearchCV"
 ---
 
-> **RandomSearchCV**(`fitFn`, `scoreFn`, `X`, `y`, `paramDistributions`, `options?`): `any`
+> **RandomSearchCV**(`fitFn`, `scoreFn`, `X`, `y`, `paramDistributions`, `options?`): [`SearchResult`](../type-aliases/SearchResult.md) \| `Promise`\<[`SearchResult`](../type-aliases/SearchResult.md)\>
 
-Defined in: [ml/tuning.js:136](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/tuning.js#L136)
+Defined in: [ml/tuning.js:106](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/tuning.js#L106)
 
-Random Search Cross-Validation
+Random search: cross-validates `nIter` parameter sets drawn from
+`paramDistributions` on the same folds and refits the best (highest mean
+score) on all the data; `workers` as for `GridSearchCV`.
 
 ## Parameters
 
 ### fitFn
 
-`Function`
+(`X`, `y`, `params`) => `any`
 
-Function (X, y, params) => model
+Fits and returns a model
 
 ### scoreFn
 
-`Function`
+(`model`, `X`, `y`) => `number`
 
-Function (model, X, y) => score
+Higher is better
 
 ### X
 
-`any`[]
+`any`[][] \| \{ `data`: `any`[]; `X`: `string`[]; `y`: `string`; \}
 
-Feature matrix
+Feature matrix, or a table (then `y` is null;
+  a label column reaches `fitFn` and `scoreFn` as the labels, not codes)
 
 ### y
 
 `any`[]
 
-Target values
+Targets
 
 ### paramDistributions
 
-`any`
-
-Parameter distributions
+`{ name: [values] }` (drawn uniformly) or
+  `{ name: distributions.loguniform(1e-4, 1e-1) }`
 
 ### options?
 
-`any` = `{}`
+#### folds?
 
-{nIter, k, shuffle, seed, folds, verbose}
+`object`[]
+
+Folds to use instead
+
+#### k?
+
+`number`
+
+Folds
+
+#### nIter?
+
+`number`
+
+Parameter sets to try
+
+#### seed?
+
+`number`
+
+Seeds the fold shuffle (and the random draws)
+
+#### shuffle?
+
+`boolean`
+
+#### verbose?
+
+`boolean`
+
+Log progress to the console
+
+#### workers?
+
+`number` \| `"auto"`
+
+Above 1 or 'auto': returns a Promise
 
 ## Returns
 
-`any`
-
-{bestParams, bestScore, bestModel, results}
+[`SearchResult`](../type-aliases/SearchResult.md) \| `Promise`\<[`SearchResult`](../type-aliases/SearchResult.md)\>

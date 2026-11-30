@@ -4,9 +4,10 @@ title: "plotHCA"
 
 > **plotHCA**(`result`): `any`
 
-Defined in: [plot/plotHCA.js:13](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotHCA.js#L13)
+Defined in: [plot/plotHCA.js:14](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotHCA.js#L14)
 
-Generate dendrogram data structure
+Dendrogram specification of a hierarchical clustering; render it with
+`.show(createD3DendrogramRenderer(d3))`.
 
 ## Parameters
 
@@ -14,10 +15,10 @@ Generate dendrogram data structure
 
 `any`
 
-HCA result from ml.hca.fit()
+`ml.HCA`'s `.model`, or `ml.hca.fit()`'s result
 
 ## Returns
 
 `any`
 
-Dendrogram tree structure
+`{ type: 'dendrogram', data: { nodes, merges }, config }` with a `show(renderer)` method

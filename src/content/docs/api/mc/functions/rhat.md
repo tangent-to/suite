@@ -4,7 +4,7 @@ title: "rhat"
 
 > **rhat**(`chains`): `number`
 
-Defined in: [utils/trace.js:208](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/utils/trace.js#L208)
+Defined in: [utils/trace.js:208](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/utils/trace.js#L208)
 
 Rank-normalized split-R̂ (Vehtari et al. 2021): the larger of the R̂ of the rank-normalized
 split chains and of their folded version (distance to the median), which also catches chains

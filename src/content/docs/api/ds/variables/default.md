@@ -4,7 +4,7 @@ title: "default"
 
 > **default**: `object`
 
-Defined in: [index.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/index.js#L24)
+Defined in: [index.js:26](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/index.js#L26)
 
 Default export bundling every namespace (core, stats, ml, mva, plot) under
 one object for convenient single-import usage.
@@ -16,6 +16,35 @@ one object for convenient single-import usage.
 > **core**: [`core`](../@tangent.to/namespaces/core/README.md)
 
 Core module exports
+
+### help
+
+> **help**: (`name?`) => `Promise`\<`string`\>
+
+This package's documentation, for where the README is out of reach, such
+as a notebook, and for coding assistants.
+
+#### Parameters
+
+##### name?
+
+`string`
+
+an export, such as `'stats.GLM'`, or its last part, `'GLM'`
+
+#### Returns
+
+`Promise`\<`string`\>
+
+its declaration, options and examples; without
+  `name`, the overview and a line per export
+
+#### Example
+
+```ts
+await help();           // overview and index
+await help('GLM');  // one export in full
+```
 
 ### ml
 
@@ -46,3 +75,9 @@ Observable Plot configuration generators for data analysis
 > **stats**: [`stats`](../@tangent.to/namespaces/stats/README.md)
 
 Stats module exports
+
+### version
+
+> **version**: `string`
+
+This package's version.

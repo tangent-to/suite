@@ -4,7 +4,7 @@ title: "inv"
 
 > **inv**(`A`): `number`[][]
 
-Defined in: [lu.js:239](https://github.com/tangent-to/lina/blob/b2d75c870931aa9ccc78651d5f88e37681f92092/src/lu.js#L239)
+Defined in: [lu.js:239](https://github.com/tangent-to/lina/blob/c15858b3a1898561513d669552f0e8c4b80cdd35/src/lu.js#L239)
 
 Matrix inverse via solve(A, I).
 

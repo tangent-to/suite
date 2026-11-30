@@ -2,9 +2,10 @@
 title: "Periodic"
 ---
 
-Defined in: [ml/kernels/periodic.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L15)
+Defined in: [ml/kernels/periodic.js:7](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L7)
 
-Abstract base class for GP kernels
+Periodic kernel for repeating patterns:
+`variance * exp(-2 sin²(π ||x1 - x2|| / period) / lengthScale²)`.
 
 ## Extends
 
@@ -16,7 +17,7 @@ Abstract base class for GP kernels
 
 > **new Periodic**(`lengthScale?`, `period?`, `variance?`): `Periodic`
 
-Defined in: [ml/kernels/periodic.js:21](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L21)
+Defined in: [ml/kernels/periodic.js:13](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L13)
 
 #### Parameters
 
@@ -24,19 +25,19 @@ Defined in: [ml/kernels/periodic.js:21](https://github.com/tangent-to/ds/blob/6f
 
 `number` = `1.0`
 
-Length scale (default: 1.0)
+Smoothness within a period
 
 ##### period?
 
 `number` = `1.0`
 
-Period length (default: 1.0)
+Distance between repetitions
 
 ##### variance?
 
 `number` = `1.0`
 
-Signal variance (default: 1.0)
+Signal variance
 
 #### Returns
 
@@ -52,7 +53,7 @@ Signal variance (default: 1.0)
 
 > **lengthScale**: `number`
 
-Defined in: [ml/kernels/periodic.js:23](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L23)
+Defined in: [ml/kernels/periodic.js:15](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L15)
 
 ***
 
@@ -60,7 +61,7 @@ Defined in: [ml/kernels/periodic.js:23](https://github.com/tangent-to/ds/blob/6f
 
 > **period**: `number`
 
-Defined in: [ml/kernels/periodic.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L24)
+Defined in: [ml/kernels/periodic.js:16](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L16)
 
 ***
 
@@ -68,7 +69,7 @@ Defined in: [ml/kernels/periodic.js:24](https://github.com/tangent-to/ds/blob/6f
 
 > **variance**: `number`
 
-Defined in: [ml/kernels/periodic.js:25](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L25)
+Defined in: [ml/kernels/periodic.js:17](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L17)
 
 ## Methods
 
@@ -76,7 +77,7 @@ Defined in: [ml/kernels/periodic.js:25](https://github.com/tangent-to/ds/blob/6f
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L31)
 
 Compute covariance matrix between sets of points
 
@@ -110,7 +111,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -130,7 +131,7 @@ New kernel instance
 
 > **compute**(`x1`, `x2`): `number`
 
-Defined in: [ml/kernels/periodic.js:28](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L28)
+Defined in: [ml/kernels/periodic.js:20](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L20)
 
 Compute covariance between two points
 
@@ -162,29 +163,13 @@ Covariance value
 
 ### getParams()
 
-> **getParams**(): `object`
+> **getParams**(): `any`
 
-Defined in: [ml/kernels/periodic.js:41](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L41)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/periodic.js:34](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L34)
 
 #### Returns
 
-`object`
-
-Hyperparameters
-
-##### lengthScale
-
-> **lengthScale**: `number`
-
-##### period
-
-> **period**: `number`
-
-##### variance
-
-> **variance**: `number`
+`any`
 
 #### Overrides
 
@@ -196,27 +181,23 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/periodic.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/periodic.js#L49)
-
-Set kernel hyperparameters
+Defined in: [ml/kernels/periodic.js:43](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/periodic.js#L43)
 
 #### Parameters
 
 ##### params
 
-New parameters
+###### lengthScale?
 
-###### lengthScale
+`number`
 
-`any`
+###### period?
 
-###### period
+`number`
 
-`any`
+###### variance?
 
-###### variance
-
-`any`
+`number`
 
 #### Returns
 

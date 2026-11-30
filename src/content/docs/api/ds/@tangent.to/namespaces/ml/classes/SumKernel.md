@@ -2,9 +2,16 @@
 title: "SumKernel"
 ---
 
-Defined in: [ml/kernels/sum.js:11](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L11)
+Defined in: [ml/kernels/sum.js:10](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L10)
 
-Abstract base class for GP kernels
+Sum of kernels, such as `RBF` + `WhiteKernel` (learned noise) or `Matern` +
+`DotProduct` (trend).
+
+## Example
+
+```ts
+new SumKernel({ kernels: [new RBF(1, 1), new WhiteKernel(0.1)] })
+```
 
 ## Extends
 
@@ -16,7 +23,7 @@ Abstract base class for GP kernels
 
 > **new SumKernel**(`opts?`): `SumKernel`
 
-Defined in: [ml/kernels/sum.js:16](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L16)
+Defined in: [ml/kernels/sum.js:15](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L15)
 
 #### Parameters
 
@@ -26,7 +33,7 @@ Defined in: [ml/kernels/sum.js:16](https://github.com/tangent-to/ds/blob/6fbb468
 
 [`Kernel`](Kernel.md)[]
 
-Array of kernel instances to sum
+Kernel instances, at least one
 
 #### Returns
 
@@ -42,36 +49,31 @@ Array of kernel instances to sum
 
 > **kernels**: [`Kernel`](Kernel.md)[]
 
-Defined in: [ml/kernels/sum.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L27)
+Defined in: [ml/kernels/sum.js:26](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L26)
 
 ## Methods
 
 ### call()
 
-> **call**(`X1`, `X2?`): `Matrix`
+> **call**(`X1`, `X2?`): [`Matrix`](../../core/namespaces/linalg/classes/Matrix.md)
 
-Defined in: [ml/kernels/sum.js:42](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L42)
+Defined in: [ml/kernels/sum.js:44](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L44)
 
-Sum the children's covariance MATRICES rather than their pointwise
-`compute()` values. Identical numbers for kernels that are plain functions
-of the input values, but a WhiteKernel is not one: it must know whether the
-matrix being built is K(X, X) or a cross-covariance K(X1, X2), which only
-`call()` can tell it. Delegating per element would silently drop the noise
-term (or, worse, leak it into the train/test block).
+The summed covariance matrix, `K(X1, X1)` when `X2` is omitted.
 
 #### Parameters
 
 ##### X1
 
-`any`
+`number`[][]
 
 ##### X2?
 
-`any` = `null`
+`number`[][] = `null`
 
 #### Returns
 
-`Matrix`
+[`Matrix`](../../core/namespaces/linalg/classes/Matrix.md)
 
 #### Overrides
 
@@ -83,7 +85,7 @@ term (or, worse, leak it into the train/test block).
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -103,7 +105,7 @@ New kernel instance
 
 > **compute**(`x1`, `x2`): `number`
 
-Defined in: [ml/kernels/sum.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L30)
+Defined in: [ml/kernels/sum.js:29](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L29)
 
 Compute covariance between two points
 
@@ -137,15 +139,11 @@ Covariance value
 
 > **getParams**(): `object`
 
-Defined in: [ml/kernels/sum.js:55](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L55)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/sum.js:58](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L58)
 
 #### Returns
 
 `object`
-
-Hyperparameters
 
 ##### kernels
 
@@ -161,17 +159,13 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/sum.js:64](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/sum.js#L64)
+Defined in: [ml/kernels/sum.js:68](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/sum.js#L68)
 
-Set kernel hyperparameters
+Throws if given `kernels`: the children cannot be replaced.
 
 #### Parameters
 
 ##### params
-
-New parameters
-
-###### kernels
 
 `any`
 

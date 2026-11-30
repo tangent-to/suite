@@ -4,9 +4,10 @@ title: "plotClusterMembership"
 
 > **plotClusterMembership**(`model`, `data?`, `options?`): `any`
 
-Defined in: [plot/plotHDBSCAN.js:146](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotHDBSCAN.js#L146)
+Defined in: [plot/plotHDBSCAN.js:225](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotHDBSCAN.js#L225)
 
-Visualize cluster membership probabilities
+Cluster membership: a scatter of the first two coordinates coloured by
+cluster, opacity the membership probability; without data, a bar per point.
 
 ## Parameters
 
@@ -14,44 +15,44 @@ Visualize cluster membership probabilities
 
 `any`
 
-HDBSCAN model or result from hdbscan.fit()
+Fitted HDBSCAN model (or result of `ml.hdbscan.fit`).
 
 ### data?
 
-`number`[][] = `null`
+`any`[] \| `number`[][]
 
-Original data for scatter plot (optional)
+Data the model was fitted on (rows or records).
 
 ### options?
 
-Visualization options
+Visualization options.
 
 #### columns?
 
 `string`[] = `...`
 
-Column names for 2D projection
+Record fields to plot.
 
 #### height?
 
 `number` = `480`
 
-Plot height
+Plot height.
 
 #### showNoise?
 
 `boolean` = `true`
 
-Show noise points
+Show noise points.
 
 #### width?
 
 `number` = `720`
 
-Plot width
+Plot width.
 
 ## Returns
 
 `any`
 
-Observable Plot-compatible configuration
+Plot specification; `.show(Plot)` renders it.

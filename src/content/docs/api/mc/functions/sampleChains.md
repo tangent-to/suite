@@ -4,7 +4,7 @@ title: "sampleChains"
 
 > **sampleChains**(`modelFactory`, `options?`): `Promise`\<\{ `acceptanceRates`: `number`[]; `byChain`: `any`; `chains`: `any`[]; `parallel`: `boolean`; `seeds`: `number`[]; `trace`: `any`; \}\>
 
-Defined in: [parallel.js:297](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/parallel.js#L297)
+Defined in: [parallel.js:297](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/parallel.js#L297)
 
 Sample several MCMC chains in parallel, one worker per chain.
 

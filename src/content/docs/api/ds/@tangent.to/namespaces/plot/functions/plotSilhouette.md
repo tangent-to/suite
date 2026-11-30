@@ -2,22 +2,24 @@
 title: "plotSilhouette"
 ---
 
-> **plotSilhouette**(`options?`, `__namedParameters?`): `any`
+> **plotSilhouette**(`options?`, `layout?`): `any`
 
-Defined in: [plot/plotSilhouette.js:73](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/plotSilhouette.js#L73)
+Defined in: [plot/plotSilhouette.js:79](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/plotSilhouette.js#L79)
 
-Generate silhouette plot configuration displaying per-sample scores.
-Accepts either precomputed samples or raw data/labels for convenience.
+Silhouette plot: a bar per sample and the average per cluster, as a plot
+specification; `.show(Plot)` renders it with Observable Plot.
 
 ## Parameters
 
 ### options?
 
-#### clusterOptions?
+`{ data, labels }`, or precomputed `{ samples }`
 
-`any`
+#### clusters?
 
-Options for cluster summary inset
+`any`[]
+
+Precomputed `ml.silhouette.silhouetteByCluster()`
 
 #### data?
 
@@ -31,18 +33,6 @@ Data matrix used to compute silhouette scores
 
 Cluster labels for each observation
 
-#### maxSilhouette?
-
-`number`
-
-Maximum silhouette value displayed
-
-#### minSilhouette?
-
-`number`
-
-Minimum silhouette value displayed
-
 #### samples?
 
 `any`[]
@@ -53,9 +43,9 @@ Output from ml.silhouette.silhouetteSamples()
 
 `boolean`
 
-Whether to sort samples by silhouette desc
+With `data`: sort samples by silhouette, descending
 
-### \_\_namedParameters?
+### layout?
 
 #### clusterInsetHeight?
 
@@ -73,9 +63,13 @@ Whether to sort samples by silhouette desc
 
 `number` = `1`
 
+Axis maximum
+
 #### minSilhouette?
 
 `number` = `-1`
+
+Axis minimum
 
 #### showAverageLines?
 
@@ -89,4 +83,4 @@ Whether to sort samples by silhouette desc
 
 `any`
 
-Observable Plot-compatible configuration with `.show()`
+Plot specification with a `show(Plot)` method

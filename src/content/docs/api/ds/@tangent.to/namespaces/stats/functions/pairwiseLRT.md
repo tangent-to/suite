@@ -2,11 +2,12 @@
 title: "pairwiseLRT"
 ---
 
-> **pairwiseLRT**(`models`, `_options?`): `any`
+> **pairwiseLRT**(`models`, `_options?`): `object`
 
-Defined in: [stats/model\_comparison.js:179](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/stats/model_comparison.js#L179)
+Defined in: [stats/model\_comparison.js:216](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/stats/model_comparison.js#L216)
 
-Compare multiple models and perform pairwise LRT
+Likelihood ratio tests between every pair of fitted `stats.GLM` models,
+skipping pairs that cannot be tested.
 
 ## Parameters
 
@@ -14,12 +15,23 @@ Compare multiple models and perform pairwise LRT
 
 `any`[]
 
-Array of fitted models (should be nested)
+Fitted GLMs, at least two
 
 ### \_options?
 
+`any` = `{}`
+
 ## Returns
 
-`any`
+`object`
 
-Matrix of pairwise comparisons
+`results`: `likelihoodRatioTest`'s output with the
+  indices `model1`, `model2`, `nested`, `full`
+
+### results
+
+> **results**: `any`[]
+
+### table
+
+> **table**: `any`[]

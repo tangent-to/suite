@@ -4,7 +4,7 @@ title: "cfa"
 
 > `const` **cfa**: (`syntax`, `spec`) => `object` = `sem`
 
-Defined in: [index.js:112](https://github.com/tangent-to/sem/blob/b576802250ac549a7b2f70307d7d21b4a1858e4b/src/index.js#L112)
+Defined in: [index.js:112](https://github.com/tangent-to/sem/blob/2f3dd4bb1e65673e6608a0b40a5a8eb8c2314d22/src/index.js#L112)
 
 Alias: confirmatory factor analysis (same engine, reads better in code).
 

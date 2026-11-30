@@ -4,7 +4,7 @@ title: "setRandomSeed"
 
 > **setRandomSeed**(`seed`): `void`
 
-Defined in: [rng.js:16](https://github.com/tangent-to/mc/blob/dda37c2af05ea0722d546a55a8803c9694c0e8a4/src/rng.js#L16)
+Defined in: [rng.js:16](https://github.com/tangent-to/mc/blob/e23e409f22beb842f52cf551e1848dd6c000eb32/src/rng.js#L16)
 
 Seed the package RNG for reproducible sampling.
 

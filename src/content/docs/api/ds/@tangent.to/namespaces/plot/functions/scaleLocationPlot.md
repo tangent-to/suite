@@ -4,9 +4,12 @@ title: "scaleLocationPlot"
 
 > **scaleLocationPlot**(`model`, `options?`): `any`
 
-Defined in: [plot/diagnostics.js:47](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/plot/diagnostics.js#L47)
+Defined in: [plot/diagnostics.js:89](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/plot/diagnostics.js#L89)
 
-Generate scale-location plot (sqrt of standardized residuals vs fitted)
+Scale-location plot of a fitted `stats.GLM`, R's `plot.lm` panel 3 for a
+`glm`: the square root of the absolute standardized deviance residuals
+(`rstandard`) against the linear predictor, as a plot specification like
+`residualPlot`'s.
 
 ## Parameters
 
@@ -14,16 +17,17 @@ Generate scale-location plot (sqrt of standardized residuals vs fitted)
 
 `any`
 
-Fitted GLM model
+Fitted `stats.GLM`
 
 ### options?
 
 `any` = `{}`
 
-Plot options
+Merged into the specification, as `residualPlot`'s
 
 ## Returns
 
 `any`
 
-Observable Plot specification
+Plot specification with a `show(Plot)` method; `data.points` holds
+  `{ predicted, sqrtAbsStdResid, index }` per row

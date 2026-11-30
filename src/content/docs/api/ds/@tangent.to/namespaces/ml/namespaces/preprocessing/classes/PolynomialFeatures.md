@@ -2,7 +2,7 @@
 title: "PolynomialFeatures"
 ---
 
-Defined in: [ml/preprocessing.js:630](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L630)
+Defined in: [ml/preprocessing.js:632](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L632)
 
 Generate polynomial and interaction features
 
@@ -12,7 +12,7 @@ Generate polynomial and interaction features
 
 > **new PolynomialFeatures**(`__namedParameters?`): `PolynomialFeatures`
 
-Defined in: [ml/preprocessing.js:631](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L631)
+Defined in: [ml/preprocessing.js:633](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L633)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [ml/preprocessing.js:631](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_featurePatterns**: `any`[]
 
-Defined in: [ml/preprocessing.js:636](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L636)
+Defined in: [ml/preprocessing.js:638](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L638)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [ml/preprocessing.js:636](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_tableColumns**: `any`
 
-Defined in: [ml/preprocessing.js:637](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L637)
+Defined in: [ml/preprocessing.js:639](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L639)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: [ml/preprocessing.js:637](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_tableNaOmit**: `boolean`
 
-Defined in: [ml/preprocessing.js:638](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L638)
+Defined in: [ml/preprocessing.js:640](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L640)
 
 ***
 
@@ -60,7 +60,7 @@ Defined in: [ml/preprocessing.js:638](https://github.com/tangent-to/ds/blob/6fbb
 
 > **degree**: `number`
 
-Defined in: [ml/preprocessing.js:632](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L632)
+Defined in: [ml/preprocessing.js:634](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L634)
 
 ***
 
@@ -68,7 +68,7 @@ Defined in: [ml/preprocessing.js:632](https://github.com/tangent-to/ds/blob/6fbb
 
 > **includeBias**: `boolean`
 
-Defined in: [ml/preprocessing.js:633](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L633)
+Defined in: [ml/preprocessing.js:635](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L635)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: [ml/preprocessing.js:633](https://github.com/tangent-to/ds/blob/6fbb
 
 > **nInputFeatures**: `any`
 
-Defined in: [ml/preprocessing.js:634](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L634)
+Defined in: [ml/preprocessing.js:636](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L636)
 
 ***
 
@@ -84,7 +84,7 @@ Defined in: [ml/preprocessing.js:634](https://github.com/tangent-to/ds/blob/6fbb
 
 > **nOutputFeatures**: `number`
 
-Defined in: [ml/preprocessing.js:635](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L635)
+Defined in: [ml/preprocessing.js:637](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L637)
 
 ## Methods
 
@@ -92,7 +92,7 @@ Defined in: [ml/preprocessing.js:635](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_appendDegreePatterns**(`degree`): `void`
 
-Defined in: [ml/preprocessing.js:683](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L683)
+Defined in: [ml/preprocessing.js:685](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L685)
 
 #### Parameters
 
@@ -110,7 +110,7 @@ Defined in: [ml/preprocessing.js:683](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_buildFeatureNames**(`columns?`): `string`[]
 
-Defined in: [ml/preprocessing.js:710](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L710)
+Defined in: [ml/preprocessing.js:712](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L712)
 
 #### Parameters
 
@@ -128,7 +128,7 @@ Defined in: [ml/preprocessing.js:710](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_buildFeaturePatterns**(): `void`
 
-Defined in: [ml/preprocessing.js:666](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L666)
+Defined in: [ml/preprocessing.js:668](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L668)
 
 #### Returns
 
@@ -140,7 +140,7 @@ Defined in: [ml/preprocessing.js:666](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_evaluatePattern**(`pattern`, `row`): `any`
 
-Defined in: [ml/preprocessing.js:702](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L702)
+Defined in: [ml/preprocessing.js:704](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L704)
 
 #### Parameters
 
@@ -162,7 +162,7 @@ Defined in: [ml/preprocessing.js:702](https://github.com/tangent-to/ds/blob/6fbb
 
 > **\_normalizeInput**(`X`, `__namedParameters?`): \{ `matrix`: `any`[][]; `tableInput`: \{ `naOmit`: `boolean`; `prepared`: \{ `columns`: `any`[]; `encoders`: \{ \}; `n`: `number`; `rows`: `any`[]; `sourceLength`: `number`; `validIndices`: `any`[]; `X`: `any`[][]; \}; \}; \} \| \{ `matrix`: `any`[]; `tableInput`: `any`; \}
 
-Defined in: [ml/preprocessing.js:641](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L641)
+Defined in: [ml/preprocessing.js:643](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L643)
 
 #### Parameters
 
@@ -194,7 +194,7 @@ Defined in: [ml/preprocessing.js:641](https://github.com/tangent-to/ds/blob/6fbb
 
 > **fit**(`X`): `PolynomialFeatures`
 
-Defined in: [ml/preprocessing.js:737](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L737)
+Defined in: [ml/preprocessing.js:739](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L739)
 
 Fit by determining input/output dimensions
 
@@ -218,7 +218,7 @@ this
 
 > **fitTransform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:811](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L811)
+Defined in: [ml/preprocessing.js:813](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L813)
 
 Fit and transform in one step
 
@@ -242,7 +242,7 @@ Polynomial features
 
 > **transform**(`X`): `number`[][]
 
-Defined in: [ml/preprocessing.js:763](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/preprocessing.js#L763)
+Defined in: [ml/preprocessing.js:765](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/preprocessing.js#L765)
 
 Transform to polynomial features
 

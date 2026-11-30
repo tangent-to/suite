@@ -2,9 +2,9 @@
 title: "max"
 ---
 
-> **max**(`aIn`, `options?`): `Var`
+> **max**(`aIn`, `options?`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:615](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L615)
+Defined in: [ops.js:737](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L737)
 
 Largest element as a scalar, or the largest along one axis. Options as on
 [sum](sum.md).
@@ -18,7 +18,7 @@ a support still sees it.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[] \| `number`[][]
 
 ### options?
 
@@ -32,7 +32,7 @@ a support still sees it.
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)
 
 ## Example
 

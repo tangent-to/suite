@@ -4,7 +4,7 @@ title: "gower"
 
 > **gower**(`a`, `b`, `options?`): `number`
 
-Defined in: [ml/distances.js:172](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/distances.js#L172)
+Defined in: [ml/distances.js:172](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/distances.js#L172)
 
 Gower distance for mixed-type data (numeric + categorical)
 Handles missing values gracefully

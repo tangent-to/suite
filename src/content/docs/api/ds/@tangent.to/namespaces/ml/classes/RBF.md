@@ -2,9 +2,17 @@
 title: "RBF"
 ---
 
-Defined in: [ml/kernels/rbf.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L15)
+Defined in: [ml/kernels/rbf.js:11](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L11)
 
-Abstract base class for GP kernels
+Radial basis function (squared exponential) kernel for
+`GaussianProcessRegressor`: `variance * exp(-||x1 - x2||² / (2 lengthScale²))`.
+
+## Example
+
+```ts
+new RBF(1.0, 1.0)                               // lengthScale, variance
+new RBF({ lengthScale: [1, 2], variance: 0.5 }) // one length scale per input (ARD)
+```
 
 ## Extends
 
@@ -16,23 +24,23 @@ Abstract base class for GP kernels
 
 > **new RBF**(`lengthScaleOrOpts?`, `variance?`): `RBF`
 
-Defined in: [ml/kernels/rbf.js:36](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L36)
+Defined in: [ml/kernels/rbf.js:19](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L19)
 
 #### Parameters
 
 ##### lengthScaleOrOpts?
 
-`any` = `1.0`
+`number` \| `number`[] \| \{ `amplitude?`: `number`; `blocks?`: `number`[]; `lengthScale?`: `number` \| `number`[]; `lengthScaleBounds?`: `number`[]; `variance?`: `number`; `varianceBounds?`: `number`[]; \}
 
-a length scale, one
-  per input dimension (ARD), or an options object with `lengthScale`,
-  `variance`, and optionally `blocks` (ARD by block, see Matern),
-  `lengthScaleBounds` and `varianceBounds` (`[low, high]`, honoured by
-  hyperparameter optimization)
+Length scale (an array: one
+  per input dimension), or options: `amplitude` is `variance`, `blocks` as in `Matern`, bounds `[low, high]`
+  for `optimize`
 
 ##### variance?
 
 `number` = `1.0`
+
+Signal variance
 
 #### Returns
 
@@ -46,9 +54,9 @@ a length scale, one
 
 ### blocks
 
-> **blocks**: `any`
+> **blocks**: `number`[]
 
-Defined in: [ml/kernels/rbf.js:48](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L48)
+Defined in: [ml/kernels/rbf.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L31)
 
 ***
 
@@ -56,31 +64,31 @@ Defined in: [ml/kernels/rbf.js:48](https://github.com/tangent-to/ds/blob/6fbb468
 
 > **lengthScale**: `any`
 
-Defined in: [ml/kernels/rbf.js:45](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L45)
+Defined in: [ml/kernels/rbf.js:28](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L28)
 
 ***
 
 ### lengthScaleBounds
 
-> **lengthScaleBounds**: `any`
+> **lengthScaleBounds**: `number`[]
 
-Defined in: [ml/kernels/rbf.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L49)
+Defined in: [ml/kernels/rbf.js:32](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L32)
 
 ***
 
 ### variance
 
-> **variance**: `any`
+> **variance**: `number`
 
-Defined in: [ml/kernels/rbf.js:46](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L46)
+Defined in: [ml/kernels/rbf.js:29](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L29)
 
 ***
 
 ### varianceBounds
 
-> **varianceBounds**: `any`
+> **varianceBounds**: `number`[]
 
-Defined in: [ml/kernels/rbf.js:50](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L50)
+Defined in: [ml/kernels/rbf.js:33](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L33)
 
 ## Methods
 
@@ -88,7 +96,7 @@ Defined in: [ml/kernels/rbf.js:50](https://github.com/tangent-to/ds/blob/6fbb468
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L31)
 
 Compute covariance matrix between sets of points
 
@@ -122,7 +130,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -142,7 +150,7 @@ New kernel instance
 
 > **compute**(`x1`, `x2`): `number`
 
-Defined in: [ml/kernels/rbf.js:59](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L59)
+Defined in: [ml/kernels/rbf.js:42](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L42)
 
 Compute covariance between two points
 
@@ -174,25 +182,13 @@ Covariance value
 
 ### getParams()
 
-> **getParams**(): `object`
+> **getParams**(): `any`
 
-Defined in: [ml/kernels/rbf.js:73](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L73)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/rbf.js:57](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L57)
 
 #### Returns
 
-`object`
-
-Hyperparameters
-
-##### lengthScale
-
-> **lengthScale**: `any`
-
-##### variance
-
-> **variance**: `any`
+`any`
 
 #### Overrides
 
@@ -204,27 +200,23 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/rbf.js:81](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/rbf.js#L81)
-
-Set kernel hyperparameters
+Defined in: [ml/kernels/rbf.js:66](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/rbf.js#L66)
 
 #### Parameters
 
 ##### params
 
-New parameters
+###### amplitude?
 
-###### amplitude
+`number`
 
-`any`
+###### lengthScale?
 
-###### lengthScale
+`number` \| `number`[]
 
-`any`
+###### variance?
 
-###### variance
-
-`any`
+`number`
 
 #### Returns
 

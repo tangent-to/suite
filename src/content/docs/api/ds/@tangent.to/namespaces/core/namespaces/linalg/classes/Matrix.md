@@ -2,7 +2,11 @@
 title: "Matrix"
 ---
 
-Defined in: [core/matrix.js:22](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L22)
+Defined in: [core/matrix.js:27](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L27)
+
+Dense matrix over nested row arrays (`m.data`), with the subset of
+ml-matrix's API that ds uses; `add`, `sub`, `mul` and `div` change it in
+place. `to2DArray()` gives plain arrays.
 
 ## Constructors
 
@@ -10,7 +14,7 @@ Defined in: [core/matrix.js:22](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **new Matrix**(`rowsOrData`, `columns?`): `Matrix`
 
-Defined in: [core/matrix.js:28](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L28)
+Defined in: [core/matrix.js:33](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L33)
 
 #### Parameters
 
@@ -37,7 +41,7 @@ Column count when rowsOrData is a number
 
 > **data**: `any`
 
-Defined in: [core/matrix.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L30)
+Defined in: [core/matrix.js:35](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L35)
 
 ## Accessors
 
@@ -47,7 +51,7 @@ Defined in: [core/matrix.js:30](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **get** **columns**(): `any`
 
-Defined in: [core/matrix.js:75](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L75)
+Defined in: [core/matrix.js:80](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L80)
 
 ##### Returns
 
@@ -61,7 +65,7 @@ Defined in: [core/matrix.js:75](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **get** **rows**(): `any`
 
-Defined in: [core/matrix.js:71](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L71)
+Defined in: [core/matrix.js:76](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L76)
 
 ##### Returns
 
@@ -73,7 +77,7 @@ Defined in: [core/matrix.js:71](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **\_elementWise**(`other`, `op`): `Matrix`
 
-Defined in: [core/matrix.js:147](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L147)
+Defined in: [core/matrix.js:152](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L152)
 
 #### Parameters
 
@@ -95,7 +99,7 @@ Defined in: [core/matrix.js:147](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **add**(`other`): `Matrix`
 
-Defined in: [core/matrix.js:162](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L162)
+Defined in: [core/matrix.js:167](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L167)
 
 #### Parameters
 
@@ -113,7 +117,7 @@ Defined in: [core/matrix.js:162](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **clone**(): `Matrix`
 
-Defined in: [core/matrix.js:114](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L114)
+Defined in: [core/matrix.js:119](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L119)
 
 #### Returns
 
@@ -125,7 +129,7 @@ Defined in: [core/matrix.js:114](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **div**(`other`): `Matrix`
 
-Defined in: [core/matrix.js:174](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L174)
+Defined in: [core/matrix.js:179](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L179)
 
 #### Parameters
 
@@ -143,7 +147,7 @@ Defined in: [core/matrix.js:174](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **get**(`i`, `j`): `any`
 
-Defined in: [core/matrix.js:79](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L79)
+Defined in: [core/matrix.js:84](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L84)
 
 #### Parameters
 
@@ -165,7 +169,7 @@ Defined in: [core/matrix.js:79](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **getColumn**(`j`): `any`
 
-Defined in: [core/matrix.js:92](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L92)
+Defined in: [core/matrix.js:97](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L97)
 
 #### Parameters
 
@@ -183,7 +187,7 @@ Defined in: [core/matrix.js:92](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **getRow**(`i`): `any`
 
-Defined in: [core/matrix.js:88](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L88)
+Defined in: [core/matrix.js:93](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L93)
 
 #### Parameters
 
@@ -201,7 +205,7 @@ Defined in: [core/matrix.js:88](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **max**(): `number`
 
-Defined in: [core/matrix.js:201](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L201)
+Defined in: [core/matrix.js:206](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L206)
 
 #### Returns
 
@@ -213,7 +217,7 @@ Defined in: [core/matrix.js:201](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **mean**(`by?`): `number` \| `number`[]
 
-Defined in: [core/matrix.js:183](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L183)
+Defined in: [core/matrix.js:188](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L188)
 
 Mean of all entries, or per-row/per-column means.
 
@@ -237,7 +241,7 @@ Grand mean, or one mean per row/column
 
 > **min**(): `number`
 
-Defined in: [core/matrix.js:209](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L209)
+Defined in: [core/matrix.js:214](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L214)
 
 #### Returns
 
@@ -249,7 +253,7 @@ Defined in: [core/matrix.js:209](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **mmul**(`other`): `Matrix`
 
-Defined in: [core/matrix.js:123](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L123)
+Defined in: [core/matrix.js:128](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L128)
 
 Matrix product; returns a new Matrix.
 
@@ -273,7 +277,7 @@ this * other
 
 > **mul**(`other`): `Matrix`
 
-Defined in: [core/matrix.js:170](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L170)
+Defined in: [core/matrix.js:175](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L175)
 
 #### Parameters
 
@@ -291,7 +295,7 @@ Defined in: [core/matrix.js:170](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **set**(`i`, `j`, `value`): `Matrix`
 
-Defined in: [core/matrix.js:83](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L83)
+Defined in: [core/matrix.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L88)
 
 #### Parameters
 
@@ -317,7 +321,7 @@ Defined in: [core/matrix.js:83](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **setColumn**(`j`, `values`): `Matrix`
 
-Defined in: [core/matrix.js:101](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L101)
+Defined in: [core/matrix.js:106](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L106)
 
 #### Parameters
 
@@ -339,7 +343,7 @@ Defined in: [core/matrix.js:101](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **setRow**(`i`, `values`): `Matrix`
 
-Defined in: [core/matrix.js:96](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L96)
+Defined in: [core/matrix.js:101](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L101)
 
 #### Parameters
 
@@ -361,7 +365,7 @@ Defined in: [core/matrix.js:96](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > **sub**(`other`): `Matrix`
 
-Defined in: [core/matrix.js:166](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L166)
+Defined in: [core/matrix.js:171](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L171)
 
 #### Parameters
 
@@ -379,7 +383,7 @@ Defined in: [core/matrix.js:166](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **subMatrix**(`startRow`, `endRow`, `startColumn`, `endColumn`): `Matrix`
 
-Defined in: [core/matrix.js:139](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L139)
+Defined in: [core/matrix.js:144](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L144)
 
 #### Parameters
 
@@ -409,7 +413,7 @@ Defined in: [core/matrix.js:139](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **to1DArray**(): `any`
 
-Defined in: [core/matrix.js:110](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L110)
+Defined in: [core/matrix.js:115](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L115)
 
 #### Returns
 
@@ -421,7 +425,7 @@ Defined in: [core/matrix.js:110](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **to2DArray**(): `any`
 
-Defined in: [core/matrix.js:106](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L106)
+Defined in: [core/matrix.js:111](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L111)
 
 #### Returns
 
@@ -433,7 +437,7 @@ Defined in: [core/matrix.js:106](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **transpose**(): `Matrix`
 
-Defined in: [core/matrix.js:129](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L129)
+Defined in: [core/matrix.js:134](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L134)
 
 #### Returns
 
@@ -445,7 +449,7 @@ Defined in: [core/matrix.js:129](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > `static` **columnVector**(`values`): `Matrix`
 
-Defined in: [core/matrix.js:63](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L63)
+Defined in: [core/matrix.js:68](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L68)
 
 #### Parameters
 
@@ -463,7 +467,7 @@ Defined in: [core/matrix.js:63](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > `static` **diag**(`values`): `Matrix`
 
-Defined in: [core/matrix.js:56](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L56)
+Defined in: [core/matrix.js:61](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L61)
 
 #### Parameters
 
@@ -481,7 +485,7 @@ Defined in: [core/matrix.js:56](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > `static` **eye**(`rows`, `columns?`): `Matrix`
 
-Defined in: [core/matrix.js:50](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L50)
+Defined in: [core/matrix.js:55](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L55)
 
 #### Parameters
 
@@ -503,7 +507,7 @@ Defined in: [core/matrix.js:50](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > `static` **ones**(`rows`, `columns`): `Matrix`
 
-Defined in: [core/matrix.js:44](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L44)
+Defined in: [core/matrix.js:49](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L49)
 
 #### Parameters
 
@@ -525,7 +529,7 @@ Defined in: [core/matrix.js:44](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > `static` **rowVector**(`values`): `Matrix`
 
-Defined in: [core/matrix.js:67](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L67)
+Defined in: [core/matrix.js:72](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L72)
 
 #### Parameters
 
@@ -543,7 +547,7 @@ Defined in: [core/matrix.js:67](https://github.com/tangent-to/ds/blob/6fbb468362
 
 > `static` **zeros**(`rows`, `columns`): `Matrix`
 
-Defined in: [core/matrix.js:40](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/matrix.js#L40)
+Defined in: [core/matrix.js:45](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/matrix.js#L45)
 
 #### Parameters
 

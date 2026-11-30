@@ -2,9 +2,23 @@
 title: "WhiteKernel"
 ---
 
-Defined in: [ml/kernels/white.js:32](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L32)
+Defined in: [ml/kernels/white.js:18](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L18)
 
-Abstract base class for GP kernels
+White-noise kernel, `noiseLevel` on the diagonal of K(X, X) only: noise
+estimated from the data (with `optimize: true`), where the regressor's
+`alpha` is noise known and fixed, as scikit-learn's `WhiteKernel`.
+
+Being in the kernel, the noise enters `predict(X, { returnStd: true })`:
+the std is that of a new observation, not of the latent function.
+
+## Example
+
+```ts
+new GaussianProcessRegressor({
+  kernel: new SumKernel({ kernels: [new RBF(1.0, 1.0), new WhiteKernel(0.1)] }),
+  optimize: true,
+});
+```
 
 ## Extends
 
@@ -16,31 +30,21 @@ Abstract base class for GP kernels
 
 > **new WhiteKernel**(`noiseLevelOrOpts?`): `WhiteKernel`
 
-Defined in: [ml/kernels/white.js:45](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L45)
+Defined in: [ml/kernels/white.js:24](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L24)
 
 #### Parameters
 
 ##### noiseLevelOrOpts?
 
-`any` = `1.0`
+`number` \| \{ `noiseLevel?`: `number`; `noiseLevelBounds?`: `number`[]; \}
 
-Noise variance, or an options
-  object `{ noiseLevel, noiseLevelBounds }` (aliases: `noise_level`,
-  `variance`, `noise_level_bounds`). `noiseLevelBounds` is `[low, high]`,
-  honoured by hyperparameter optimization; a floor is the usual reason to
-  set it, since marginal likelihood with many ARD length scales can drive
-  the noise to zero and explain everything through the kernel.
+Noise variance, or
+  options (aliases `noise_level`, `variance`, `noise_level_bounds`); `noiseLevelBounds` is `[low, high]` for
+  `optimize`, a floor keeping many ARD length scales from driving the noise to zero
 
 #### Returns
 
 `WhiteKernel`
-
-#### Example
-
-```ts
-new WhiteKernel(0.1)
-new WhiteKernel({ noiseLevel: 0.1, noiseLevelBounds: [0.05, 2] })
-```
 
 #### Overrides
 
@@ -52,7 +56,7 @@ new WhiteKernel({ noiseLevel: 0.1, noiseLevelBounds: [0.05, 2] })
 
 > **noiseLevel**: `any`
 
-Defined in: [ml/kernels/white.js:49](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L49)
+Defined in: [ml/kernels/white.js:28](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L28)
 
 ***
 
@@ -60,7 +64,7 @@ Defined in: [ml/kernels/white.js:49](https://github.com/tangent-to/ds/blob/6fbb4
 
 > **noiseLevelBounds**: `any`
 
-Defined in: [ml/kernels/white.js:54](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L54)
+Defined in: [ml/kernels/white.js:33](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L33)
 
 ## Methods
 
@@ -68,21 +72,19 @@ Defined in: [ml/kernels/white.js:54](https://github.com/tangent-to/ds/blob/6fbb4
 
 > **call**(`X1`, `X2?`): [`Matrix`](../../core/namespaces/linalg/classes/Matrix.md)
 
-Defined in: [ml/kernels/white.js:76](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L76)
+Defined in: [ml/kernels/white.js:58](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L58)
 
-noiseLevel·I for K(X, X), all zeros for a cross-covariance K(X1, X2).
-Overridden rather than left to the base pointwise loop so the distinction
-rests on which matrix is being built, not on row identity.
+`noiseLevel · I` for K(X1, X1) (no `X2`), zeros for a cross-covariance.
 
 #### Parameters
 
 ##### X1
 
-`any`
+`number`[][]
 
 ##### X2?
 
-`any` = `null`
+`number`[][] = `null`
 
 #### Returns
 
@@ -98,7 +100,7 @@ rests on which matrix is being built, not on row identity.
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -116,29 +118,25 @@ New kernel instance
 
 ### compute()
 
-> **compute**(`x1`, `x2`): `any`
+> **compute**(`x1`, `x2`): `number`
 
-Defined in: [ml/kernels/white.js:67](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L67)
+Defined in: [ml/kernels/white.js:46](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L46)
 
-Covariance between two observations. `noiseLevel` only when they are the
-same observation — identified by reference, not by value, since the whole
-point of white noise is that two readings of the same input are still
-independent. Callers that mean "the variance at this point" pass the same
-row twice (`compute(x, x)`), which is exactly the diagonal case.
+`noiseLevel` when `x1` and `x2` are the same array (the same observation), else 0.
 
 #### Parameters
 
 ##### x1
 
-`any`
+`number`[]
 
 ##### x2
 
-`any`
+`number`[]
 
 #### Returns
 
-`any`
+`number`
 
 #### Overrides
 
@@ -148,21 +146,13 @@ row twice (`compute(x, x)`), which is exactly the diagonal case.
 
 ### getParams()
 
-> **getParams**(): `object`
+> **getParams**(): `any`
 
-Defined in: [ml/kernels/white.js:90](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L90)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/white.js:73](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L73)
 
 #### Returns
 
-`object`
-
-Hyperparameters
-
-##### noiseLevel
-
-> **noiseLevel**: `any`
+`any`
 
 #### Overrides
 
@@ -174,27 +164,23 @@ Hyperparameters
 
 > **setParams**(`params`): `void`
 
-Defined in: [ml/kernels/white.js:96](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/white.js#L96)
-
-Set kernel hyperparameters
+Defined in: [ml/kernels/white.js:80](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/white.js#L80)
 
 #### Parameters
 
 ##### params
 
-New parameters
+###### noise_level?
 
-###### noise_level
+`number`
 
-`any`
+###### noiseLevel?
 
-###### noiseLevel
+`number`
 
-`any`
+###### variance?
 
-###### variance
-
-`any`
+`number`
 
 #### Returns
 

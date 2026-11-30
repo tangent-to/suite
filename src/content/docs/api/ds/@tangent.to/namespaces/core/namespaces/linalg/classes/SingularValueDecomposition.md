@@ -2,7 +2,7 @@
 title: "SingularValueDecomposition"
 ---
 
-Defined in: [core/linalg.js:218](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L218)
+Defined in: [core/linalg.js:218](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L218)
 
 SVD with the decomposition-object interface of ml-matrix, for
 least-squares solves and pseudoinverses reusing one factorization.
@@ -13,7 +13,7 @@ least-squares solves and pseudoinverses reusing one factorization.
 
 > **new SingularValueDecomposition**(`data`): `SingularValueDecomposition`
 
-Defined in: [core/linalg.js:222](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L222)
+Defined in: [core/linalg.js:222](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L222)
 
 #### Parameters
 
@@ -33,7 +33,7 @@ Input matrix (any shape)
 
 > **\_m**: `any`
 
-Defined in: [core/linalg.js:227](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L227)
+Defined in: [core/linalg.js:227](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L227)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [core/linalg.js:227](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **\_n**: `any`
 
-Defined in: [core/linalg.js:228](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L228)
+Defined in: [core/linalg.js:228](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L228)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [core/linalg.js:228](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **\_s**: `any`
 
-Defined in: [core/linalg.js:225](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L225)
+Defined in: [core/linalg.js:225](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L225)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: [core/linalg.js:225](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **\_U**: `any`
 
-Defined in: [core/linalg.js:224](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L224)
+Defined in: [core/linalg.js:224](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L224)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: [core/linalg.js:224](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **\_V**: `any`
 
-Defined in: [core/linalg.js:226](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L226)
+Defined in: [core/linalg.js:226](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L226)
 
 ## Accessors
 
@@ -75,7 +75,7 @@ Defined in: [core/linalg.js:226](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **get** **diagonal**(): `any`
 
-Defined in: [core/linalg.js:239](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L239)
+Defined in: [core/linalg.js:239](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L239)
 
 ##### Returns
 
@@ -89,7 +89,7 @@ Defined in: [core/linalg.js:239](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **get** **leftSingularVectors**(): [`Matrix`](Matrix.md)
 
-Defined in: [core/linalg.js:231](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L231)
+Defined in: [core/linalg.js:231](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L231)
 
 ##### Returns
 
@@ -103,7 +103,7 @@ Defined in: [core/linalg.js:231](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **get** **rightSingularVectors**(): [`Matrix`](Matrix.md)
 
-Defined in: [core/linalg.js:235](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L235)
+Defined in: [core/linalg.js:235](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L235)
 
 ##### Returns
 
@@ -115,7 +115,7 @@ Defined in: [core/linalg.js:235](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **\_cutoff**(): `number`
 
-Defined in: [core/linalg.js:243](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L243)
+Defined in: [core/linalg.js:243](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L243)
 
 #### Returns
 
@@ -127,7 +127,7 @@ Defined in: [core/linalg.js:243](https://github.com/tangent-to/ds/blob/6fbb46836
 
 > **inverse**(): [`Matrix`](Matrix.md)
 
-Defined in: [core/linalg.js:269](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L269)
+Defined in: [core/linalg.js:269](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L269)
 
 Pseudoinverse from the computed factorization
 
@@ -143,7 +143,7 @@ Pseudoinverse
 
 > **solve**(`b`): [`Matrix`](Matrix.md)
 
-Defined in: [core/linalg.js:252](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/core/linalg.js#L252)
+Defined in: [core/linalg.js:252](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/core/linalg.js#L252)
 
 Minimum-norm least-squares solution of A x = b
 

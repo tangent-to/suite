@@ -2,9 +2,11 @@
 title: "DotProduct"
 ---
 
-Defined in: [ml/kernels/dot-product.js:15](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/dot-product.js#L15)
+Defined in: [ml/kernels/dot-product.js:8](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/dot-product.js#L8)
 
-Abstract base class for GP kernels
+Dot-product (linear) kernel, `sigma0² + x1 · x2`: added to a `Matern` or
+`RBF` with `SumKernel`, it gives a global linear trend, as scikit-learn's
+`DotProduct`.
 
 ## Extends
 
@@ -16,26 +18,19 @@ Abstract base class for GP kernels
 
 > **new DotProduct**(`sigma0OrOpts?`): `DotProduct`
 
-Defined in: [ml/kernels/dot-product.js:24](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/dot-product.js#L24)
+Defined in: [ml/kernels/dot-product.js:12](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/dot-product.js#L12)
 
 #### Parameters
 
 ##### sigma0OrOpts?
 
-`any` = `1.0`
+`number` \| \{ `sigma_0?`: `number`; `sigma0?`: `number`; \}
 
-Inhomogeneity term, or `{ sigma0 }`.
+Inhomogeneity `sigma0`, or `{ sigma0 }`
 
 #### Returns
 
 `DotProduct`
-
-#### Example
-
-```ts
-new DotProduct(1.0)
-new DotProduct({ sigma0: 1.0 })
-```
 
 #### Overrides
 
@@ -45,9 +40,9 @@ new DotProduct({ sigma0: 1.0 })
 
 ### sigma0
 
-> **sigma0**: `any`
+> **sigma0**: `number` \| \{ `sigma_0?`: `number`; `sigma0?`: `number`; \}
 
-Defined in: [ml/kernels/dot-product.js:27](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/dot-product.js#L27)
+Defined in: [ml/kernels/dot-product.js:15](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/dot-product.js#L15)
 
 ## Methods
 
@@ -55,7 +50,7 @@ Defined in: [ml/kernels/dot-product.js:27](https://github.com/tangent-to/ds/blob
 
 > **call**(`X1`, `X2?`): `Matrix`
 
-Defined in: [ml/kernels/base.js:30](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L30)
+Defined in: [ml/kernels/base.js:31](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L31)
 
 Compute covariance matrix between sets of points
 
@@ -89,7 +84,7 @@ Covariance matrix (n1 x n2)
 
 > **clone**(): [`Kernel`](Kernel.md)
 
-Defined in: [ml/kernels/base.js:87](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/base.js#L87)
+Defined in: [ml/kernels/base.js:88](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/base.js#L88)
 
 Clone the kernel with the same parameters
 
@@ -109,7 +104,7 @@ New kernel instance
 
 > **compute**(`x1`, `x2`): `number`
 
-Defined in: [ml/kernels/dot-product.js:33](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/dot-product.js#L33)
+Defined in: [ml/kernels/dot-product.js:21](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/dot-product.js#L21)
 
 Compute covariance between two points
 
@@ -141,21 +136,13 @@ Covariance value
 
 ### getParams()
 
-> **getParams**(): `object`
+> **getParams**(): `any`
 
-Defined in: [ml/kernels/dot-product.js:39](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/dot-product.js#L39)
-
-Get kernel hyperparameters
+Defined in: [ml/kernels/dot-product.js:28](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/dot-product.js#L28)
 
 #### Returns
 
-`object`
-
-Hyperparameters
-
-##### sigma0
-
-> **sigma0**: `any`
+`any`
 
 #### Overrides
 
@@ -167,15 +154,19 @@ Hyperparameters
 
 > **setParams**(`params?`): `void`
 
-Defined in: [ml/kernels/dot-product.js:43](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/ml/kernels/dot-product.js#L43)
-
-Set kernel hyperparameters
+Defined in: [ml/kernels/dot-product.js:33](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/ml/kernels/dot-product.js#L33)
 
 #### Parameters
 
 ##### params?
 
-New parameters
+###### sigma_0?
+
+`number`
+
+###### sigma0?
+
+`number`
 
 #### Returns
 

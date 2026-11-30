@@ -2,9 +2,9 @@
 title: "transpose"
 ---
 
-> **transpose**(`aIn`, `perm?`): `Var`
+> **transpose**(`aIn`, `perm?`): [`Var`](../classes/Var.md)
 
-Defined in: [ops.js:837](https://github.com/tangent-to/grad/blob/4956767689fc201e722bbf46ba81adcd2ddfe1ff/src/ops.js#L837)
+Defined in: [ops.js:1082](https://github.com/tangent-to/grad/blob/e8ace71a088ab6aee32dd95109d9c52a48b916e9/src/ops.js#L1082)
 
 Permute axes. With no permutation the axes reverse, which for a matrix is
 the transpose; `transpose(x, [0, 2, 1])` swaps the last two axes of a
@@ -15,7 +15,7 @@ permutation, adding into the parent in place.
 
 ### aIn
 
-`any`
+[`Var`](../classes/Var.md) \| `number`[][]
 
 ### perm?
 
@@ -25,4 +25,4 @@ a permutation of `0 … rank − 1`; reversed by default
 
 ## Returns
 
-`Var`
+[`Var`](../classes/Var.md)

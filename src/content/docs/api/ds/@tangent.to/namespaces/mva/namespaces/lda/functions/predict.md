@@ -4,7 +4,7 @@ title: "predict"
 
 > **predict**(`model`, `X`): (`string` \| `number`)[]
 
-Defined in: [mva/lda.js:439](https://github.com/tangent-to/ds/blob/6fbb468362b446f1362dba7fa229fe6353208a0a/src/mva/lda.js#L439)
+Defined in: [mva/lda.js:458](https://github.com/tangent-to/ds/blob/bf8688c441e9345fda9f70f0a626163a1c18c856/src/mva/lda.js#L458)
 
 Predict class labels for new data using nearest class-mean in discriminant space
 
@@ -20,7 +20,8 @@ Fitted LDA model
 
 `any`
 
-New data matrix (n × p), or a declarative config object with data/X
+New data matrix (n × p), or a table `{ X: columns, data }` (columns
+  default to the fitted ones)
 
 ## Returns
 

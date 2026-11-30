@@ -2,9 +2,18 @@
 title: "lognormal"
 ---
 
-> `const` **lognormal**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"lognormal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **lognormal**: [`Distribution`](../interfaces/Distribution.md)\<\{ `mu`: `number`; `sigma`: `number`; \}, \{ `dmu`: `number`; `dsigma`: `number`; `dx`: `number`; \}\>
 
-Defined in: [lognormal.js:31](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/lognormal.js#L31)
+Defined in: [lognormal.js:39](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/lognormal.js#L39)
 
-Log-normal distribution: exp(X) where X ~ Normal(mu, sigma). Parameterized
-{mu, sigma} with sigma > 0. Support is (0, infinity).
+Log-normal distribution: ln X ~ Normal(`mu`, `sigma`), so `mu` and
+`sigma` > 0 are the mean and standard deviation of ln X, not of X.
+
+Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+lognormal.mean({ mu: 0, sigma: 1 }); // 1.6487212707001282, exp(mu + sigma^2/2)
+```

@@ -2,9 +2,18 @@
 title: "halfnormal"
 ---
 
-> `const` **halfnormal**: `Readonly`\<\{ `kind`: `"continuous"`; `logDensity`: (`x`, `__namedParameters`) => `any`; `logpdf`: (`x`, `params`) => `number`; `name`: `"halfnormal"`; `params`: `string`[]; `cdf`: `number`; `dlogpdf`: \{ `dsigma`: `number`; `dx`: `number`; \}; `mean`: `number`; `pdf`: `number`; `quantile`: `number`; `sample`: `number`; `sampleN`: `any`[]; `support`: `number`[]; `validate`: `void`; `variance`: `number`; \}\>
+> `const` **halfnormal**: [`Distribution`](../interfaces/Distribution.md)\<\{ `sigma`: `number`; \}, \{ `dsigma`: `number`; `dx`: `number`; \}\>
 
-Defined in: [halfnormal.js:29](https://github.com/tangent-to/proba/blob/564fad07cbfb5ff21dc5d0b7e325411f287547ef/src/halfnormal.js#L29)
+Defined in: [halfnormal.js:37](https://github.com/tangent-to/proba/blob/eb5bb0852f168aa40ddd27a48748cc7f179485b5/src/halfnormal.js#L37)
 
-Half-normal distribution, the absolute value of a zero-mean normal.
-Parameterized {sigma} with scale sigma > 0. Support is [0, infinity).
+Half-normal distribution: |Z| with Z ~ Normal(0, `sigma`), `sigma` > 0 the
+standard deviation of Z.
+
+Support: [0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+
+## Example
+
+```ts
+halfnormal.mean({ sigma: 1 }); // 0.7978845608028654, sigma * sqrt(2/pi)
+```
